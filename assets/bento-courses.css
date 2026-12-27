@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Time Tale Learning × Agragami Classes
+   High-Class Animated Bento Courses Showcase & Tight Editorial Rhythm
+   Eliminates dead vertical gaps and adds Linear/Brilliant-grade motion:
+     - Rotating conic-gradient border beam on flagship course card
+     - Animated math/science vector illustrations (parabola, atom, geometry)
+     - Cursor-tracking 3D tilt + emerald spotlight sheen
+     - Tight, seamless section spacing (zero blank voids)
+   ========================================================================== */
+
+/* ---------- Eliminate Dead Vertical Blank Space ---------- */
+.ttl-section {
+  padding: clamp(24px, 3.2vw, 40px) 0 !important;
+}
+.ttl-section-heading {
+  margin-bottom: 18px !important;
+  gap: 12px !important;
+}
+.ttl-hero-wrap {
+  padding: 10px 12px 0 !important;
+}
+.ticker-strip {
+  margin-top: 0 !important;
+}
+.ttl-cine-hero {
+  min-height: clamp(540px, 78svh, 690px) !important;
+  padding: clamp(88px, 10.5vh, 110px) clamp(24px, 4.6vw, 66px) 38px !important;
+}
+
+/* ---------- Tight Highlight Metrics Strip Directly Below Hero ---------- */
+.ttl-ribbon-wrap {
+  max-width: 1220px;
+  margin: 14px auto 0;
+  padding: 0 20px;
+}
+.ttl-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #071b13 0%, #0b291e 50%, #05130e 100%);
+  border: 1px solid rgba(8, 223, 156, 0.22);
+  box-shadow: 0 18px 42px -24px rgba(1, 7, 4, 0.55);
+}
+.ttl-ribbon-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-right: 1px solid rgba(161, 184, 178, 0.14);
+}
+.ttl-ribbon-item:last-child { border-right: 0; }
+.ttl-ribbon-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.28);
+  color: #08df9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ttl-ribbon-ico i {
+  display: block;
+  line-height: 1;
+  margin: 0;
+}
+.ttl-ribbon-item > div > strong {
+  display: block;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+.ttl-ribbon-item > div > span {
+  display: block;
+  font-size: 11.5px;
+  color: #9bbcb0;
+}
+
+/* ---------- High-Class Animated Bento Courses Showcase ---------- */
+.ttl-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ttl-bento-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: clamp(22px, 2.8vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transform: perspective(1100px) rotateX(var(--bx-rx, 0deg)) rotateY(var(--bx-ry, 0deg));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease;
+  will-change: transform;
+}
+
+/* Cursor-tracking emerald radial spotlight sheen */
+.ttl-bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 35%), rgba(8, 223, 156, 0.18), transparent 68%);
+  transition: opacity 0.28s ease;
+}
+.ttl-bento-card:hover::before { opacity: 1; }
+.ttl-bento-card > * { position: relative; z-index: 2; }
+
+/* Card placement inside 12-col asymmetric bento */
+.ttl-bento-hero {
+  grid-column: span 7;
+  background:
+    radial-gradient(64% 72% at 88% 16%, rgba(8, 223, 156, 0.26), transparent 62%),
+    radial-gradient(50% 60% at 10% 92%, rgba(14, 77, 55, 0.45), transparent 65%),
+    linear-gradient(155deg, #0b261c 0%, #05110c 58%, #010704 100%);
+  border: 1px solid rgba(8, 223, 156, 0.36);
+  box-shadow: 0 28px 64px -26px rgba(1, 7, 4, 0.68);
+  color: #f1f8f5;
+  min-height: 360px;
+}
+
+/* Subtle animated rotating border shimmer on Flagship card */
+.ttl-bento-beam {
+  position: absolute;
+  inset: -1px;
+  border-radius: 26px;
+  padding: 1.5px;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0deg, transparent 250deg, rgba(8, 223, 156, 0.85) 305deg, rgba(161, 232, 205, 0.9) 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3 !important;
+  animation: ttlBeamSpin 6.5s linear infinite;
+}
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes ttlBeamSpin {
+  to { --beam-angle: 360deg; }
+}
+
+.ttl-bento-stack {
+  grid-column: span 5;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+}
+
+.ttl-bento-dark {
+  background:
+    radial-gradient(60% 70% at 92% 18%, rgba(24, 215, 112, 0.16), transparent 62%),
+    linear-gradient(150deg, #091d16 0%, #040d09 100%);
+  border: 1px solid rgba(161, 184, 178, 0.22);
+  box-shadow: 0 22px 48px -26px rgba(1, 7, 4, 0.58);
+  color: #f1f8f5;
+}
+.ttl-bento-dark:hover { border-color: rgba(8, 223, 156, 0.55); }
+
+.ttl-bento-mint {
+  background:
+    radial-gradient(65% 75% at 90% 10%, rgba(8, 223, 156, 0.2), transparent 65%),
+    linear-gradient(145deg, #ffffff 0%, #edf6f2 100%);
+  border: 1.5px solid #c5dcd2;
+  box-shadow: 0 18px 42px -26px rgba(1, 7, 4, 0.16);
+  color: #07120d;
+}
+.ttl-bento-mint:hover { border-color: #08df9c; }
+
+.ttl-bento-wide {
+  grid-column: span 12;
+  flex-direction: row;
+  align-items: center;
+  padding: clamp(20px, 2.5vw, 28px) clamp(22px, 3vw, 34px);
+  background:
+    radial-gradient(50% 90% at 12% 50%, rgba(8, 223, 156, 0.22), transparent 66%),
+    linear-gradient(115deg, #0b281e 0%, #06140f 55%, #020806 100%);
+  border: 1px solid rgba(8, 223, 156, 0.28);
+  box-shadow: 0 24px 54px -26px rgba(1, 7, 4, 0.62);
+  color: #f1f8f5;
+  gap: 24px;
+}
+
+/* Bento Card Inner Typography */
+.ttl-bento-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ttl-bento-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ttl-bento-hero .ttl-bento-pill,
+.ttl-bento-dark .ttl-bento-pill,
+.ttl-bento-wide .ttl-bento-pill {
+  background: rgba(8, 223, 156, 0.16);
+  border: 1px solid rgba(8, 223, 156, 0.36);
+  color: #6ef5c9;
+}
+.ttl-bento-mint .ttl-bento-pill {
+  background: #e1f8ee;
+  border: 1px solid #9adfc3;
+  color: #095c3f;
+}
+.ttl-bento-price {
+  font-family: 'Geist', 'Sora', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ttl-bento-hero .ttl-bento-price,
+.ttl-bento-dark .ttl-bento-price,
+.ttl-bento-wide .ttl-bento-price { color: #08df9c; }
+.ttl-bento-mint .ttl-bento-price { color: #09241a; }
+.ttl-bento-price small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.ttl-bento-title {
+  margin: 4px 0 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.ttl-bento-hero .ttl-bento-title,
+.ttl-bento-dark .ttl-bento-title,
+.ttl-bento-wide .ttl-bento-title { color: #ffffff; }
+.ttl-bento-mint .ttl-bento-title { color: #07120d; }
+
+.ttl-bento-dark .ttl-bento-title,
+.ttl-bento-mint .ttl-bento-title {
+  font-size: clamp(1.22rem, 1.85vw, 1.52rem);
+}
+
+.ttl-bento-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 46ch;
+}
+.ttl-bento-hero .ttl-bento-desc,
+.ttl-bento-dark .ttl-bento-desc,
+.ttl-bento-wide .ttl-bento-desc { color: #b8d3c8; }
+.ttl-bento-mint .ttl-bento-desc { color: #365047; }
+
+/* Animated Subject Tags */
+.ttl-bento-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ttl-bento-tags span {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.ttl-bento-hero .ttl-bento-tags span,
+.ttl-bento-dark .ttl-bento-tags span,
+.ttl-bento-wide .ttl-bento-tags span {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(161, 184, 178, 0.22);
+  color: #e8f1ed;
+}
+.ttl-bento-mint .ttl-bento-tags span {
+  background: rgba(9, 36, 26, 0.06);
+  border: 1px solid rgba(9, 36, 26, 0.14);
+  color: #09241a;
+}
+
+/* Proof stats inside flagship card */
+.ttl-bento-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  padding: 12px 0 4px;
+  border-top: 1px solid rgba(161, 184, 178, 0.16);
+}
+.ttl-bento-stats div {
+  font-size: 12.5px;
+  color: #9ec0b3;
+}
+.ttl-bento-stats strong {
+  color: #ffffff;
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.ttl-bento-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.ttl-bento-actions .ttl-btn-mint,
+.ttl-bento-actions .ttl-btn-glass,
+.ttl-bento-actions .ttl-btn-dark,
+.ttl-bento-actions .ttl-btn-outline {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 13.5px;
+}
+
+/* Decorative Animated Science/Math SVG Graphics (pure GPU motion!) */
+.ttl-bento-art {
+  position: absolute !important;
+  pointer-events: none;
+  z-index: 0 !important;
+  opacity: 0.72;
+}
+.ttl-bento-art-wave {
+  right: 10px;
+  bottom: 122px;
+  width: 235px;
+  height: 138px;
+  opacity: 0.5;
+}
+.ttl-wave-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: ttlDrawWave 3.8s ease-in-out infinite alternate;
+}
+@keyframes ttlDrawWave {
+  0% { stroke-dashoffset: 420; opacity: 0.45; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.ttl-bento-art-atom {
+  right: 12px;
+  bottom: 10px;
+  width: 112px;
+  height: 112px;
+  animation: ttlSlowSpin 18s linear infinite;
+}
+@keyframes ttlSlowSpin {
+  to { transform: rotate(360deg); }
+}
+.ttl-bento-art-shapes {
+  right: 14px;
+  bottom: 12px;
+  width: 112px;
+  height: 98px;
+}
+.ttl-float-a { animation: ttlFloatA 3.6s ease-in-out infinite; transform-origin: center; }
+.ttl-float-b { animation: ttlFloatB 4.4s ease-in-out infinite; transform-origin: center; }
+@keyframes ttlFloatA {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes ttlFloatB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(6px) rotate(8deg); }
+}
+
+/* Wide bottom online plan layout */
+.ttl-bento-wide-media {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background: rgba(8, 223, 156, 0.12);
+  border: 1px solid rgba(8, 223, 156, 0.28);
+  padding: 6px;
+  flex-shrink: 0;
+}
+.ttl-bento-wide-body {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ttl-bento-wide-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Subtle pulsing dot for live pill */
+.ttl-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #08df9c;
+  box-shadow: 0 0 10px #08df9c;
+  animation: ttlCinePulse 1.8s ease-in-out infinite;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .ttl-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ttl-ribbon-item { border-right: 0; }
+  .ttl-bento-hero { grid-column: span 12; min-height: auto; }
+  .ttl-bento-stack { grid-column: span 12; grid-template-rows: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ttl-bento-wide { flex-direction: column; align-items: flex-start; }
+  .ttl-bento-wide-side { align-items: flex-start; width: 100%; }
+}
+@media (max-width: 640px) {
+  .ttl-section { padding: 20px 0 !important; }
+  .ttl-ribbon-wrap { padding: 0 12px; margin-top: 10px; }
+  .ttl-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border-radius: 16px; }
+  .ttl-ribbon-item { padding: 4px; gap: 8px; }
+  .ttl-ribbon-ico { width: 32px; height: 32px; font-size: 13px; }
+  .ttl-ribbon-item > div > strong { font-size: 13px; }
+  .ttl-ribbon-item > div > span { font-size: 10.5px; }
+  .ttl-bento-stack { grid-template-columns: 1fr; }
+  .ttl-bento-card { border-radius: 20px; padding: 20px 18px; }
+  .ttl-bento-art-wave { width: 160px; opacity: 0.35; }
+  .ttl-bento-art-atom, .ttl-bento-art-shapes { width: 84px; opacity: 0.42; }
+  .ttl-bento-actions .ttl-btn-mint,
+  .ttl-bento-actions .ttl-btn-glass,
+  .ttl-bento-actions .ttl-btn-dark,
+  .ttl-bento-actions .ttl-btn-outline { flex: 1 1 100%; }
+  .ttl-bento-wide-side .ttl-bento-actions { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttl-bento-beam, .ttl-wave-path, .ttl-bento-art-atom, .ttl-float-a, .ttl-float-b, .ttl-live-dot {
+    animation: none !important;
+  }
+  .ttl-bento-card { transform: none !important; }
+}

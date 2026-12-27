@@ -212,13 +212,16 @@
   background: rgba(2, 10, 7, 0.72);
   border: 1px solid rgba(161, 184, 178, 0.18);
   backdrop-filter: blur(14px);
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .ttl-cine-caption-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
 
 .ttl-cine-caption-text {
@@ -226,6 +229,9 @@
   font-weight: 500;
   color: #d7eae3;
   margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.38;
 }
 
 .ttl-cine-caption-idx {
@@ -235,6 +241,7 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
+  padding-right: 2px;
 }
 
 /* Minimal Remotion-style auto timeline bar (hoverable segments, no ugly buttons!) */
@@ -551,7 +558,7 @@
 .ttl-funnel-actions .ttl-btn-mint,
 .ttl-funnel-actions .ttl-btn-glass,
 .ttl-funnel-actions .ttl-btn-dark,
-.ttl-btn-outline {
+.ttl-funnel-actions .ttl-btn-outline {
   flex: 1 1 auto;
   height: 48px;
   box-sizing: border-box;
@@ -562,13 +569,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 18px;
+  width: fit-content;
+  flex: 0 0 auto;
+  padding: 11px 19px;
   border-radius: 999px;
   border: 1.5px solid #bdd2c8;
   background: transparent;
   color: #09241a;
   font-weight: 700;
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
 }

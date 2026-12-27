@@ -1,0 +1,688 @@
+/* ==========================================================================
+   Time Tale Learning × Agragami Classes — Premium Class-Based CSS System
+   Clean, semantic `.ttl-*` classes with ZeBeyond Pine-Obsidian (#010704),
+   Mint Ice (#E8F1ED) & Electric Mint (#08DF9C) theme.
+   Zero inline-style clutter · Simple, fast & mobile-perfect.
+   ========================================================================== */
+
+/* ---------- Utility Classes (replace inline styles) ---------- */
+.ttl-container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.ttl-section {
+  padding: clamp(44px, 6vw, 76px) 0;
+}
+.ttl-section-tight {
+  padding: clamp(20px, 3vw, 36px) 0;
+}
+.ttl-section-surface {
+  background: var(--zb-surface-light, #f7f9f8);
+  border-top: 1px solid var(--zb-line-light, #dce3df);
+  border-bottom: 1px solid var(--zb-line-light, #dce3df);
+}
+.ttl-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.ttl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #0d7a55;
+  margin-bottom: 6px;
+}
+.ttl-kicker-light { color: #6ef5c9; }
+.ttl-heading-lg {
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: #07120d;
+  margin: 0;
+}
+.ttl-lead {
+  font-size: 15.5px;
+  color: #395047;
+  max-width: 56ch;
+  margin: 8px 0 0;
+}
+
+/* ---------- 1. Premium Animated Hero Slider ---------- */
+.ttl-hero-wrap {
+  padding: 14px 14px 0;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+.ttl-slider-shell {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  min-height: clamp(500px, 78svh, 690px);
+  background: #010704;
+  border: 1px solid rgba(161, 184, 178, 0.18);
+  box-shadow: 0 30px 75px -28px rgba(1, 7, 4, 0.65);
+  touch-action: pan-y;
+}
+.ttl-slider-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(161, 184, 178, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(161, 184, 178, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.ttl-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  padding: clamp(90px, 11vh, 118px) clamp(24px, 4.8vw, 68px) 78px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.72s ease;
+  background:
+    radial-gradient(56% 68% at 82% 48%, rgba(8, 223, 156, 0.2), rgba(14, 77, 55, 0.44) 50%, transparent 74%),
+    radial-gradient(48% 58% at 8% 8%, rgba(24, 215, 112, 0.16), transparent 68%),
+    linear-gradient(155deg, #0b2219 0%, #050f0b 52%, #010704 100%);
+  z-index: 1;
+}
+.ttl-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 3;
+}
+.ttl-slide-copy {
+  display: grid;
+  gap: 16px;
+  color: #f1f8f5;
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform 0.72s cubic-bezier(0.19, 1, 0.22, 1) 0.1s,
+              opacity 0.65s ease 0.1s;
+}
+.ttl-slide.is-active .ttl-slide-copy {
+  transform: translateY(0);
+  opacity: 1;
+}
+.ttl-slide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.32);
+  color: #6ef5c9;
+}
+.ttl-slide-title {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.01;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+.ttl-slide-accent {
+  background: linear-gradient(96deg, #08df9c 0%, #47f0b8 55%, #a1e8cd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ttl-slide-desc {
+  margin: 0;
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
+  line-height: 1.56;
+  color: #b7cfc6;
+  max-width: 44ch;
+}
+.ttl-slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.ttl-btn-mint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: #08df9c;
+  color: #010704;
+  font-weight: 700;
+  font-size: 14.5px;
+  border: 0;
+  box-shadow: 0 12px 28px -10px rgba(8, 223, 156, 0.52);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+  cursor: pointer;
+}
+.ttl-btn-mint:hover {
+  background: #18d770;
+  transform: translateY(-2px);
+}
+.ttl-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(161, 184, 178, 0.28);
+  color: #f1f8f5;
+  font-weight: 600;
+  font-size: 14.5px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+  cursor: pointer;
+}
+.ttl-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.17);
+  transform: translateY(-2px);
+}
+.ttl-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #07120d;
+  color: #f1f8f5;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+.ttl-btn-dark:hover {
+  background: #0e4d37;
+  transform: translateY(-2px);
+}
+
+/* Slide Visual Frame with Ken-Burns subtle zoom */
+.ttl-slide-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(161, 184, 178, 0.26);
+  background: #07120d;
+  box-shadow: 0 28px 64px -22px rgba(0, 0, 0, 0.72);
+  aspect-ratio: 16 / 10;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.12s;
+}
+.ttl-slide.is-active .ttl-slide-frame {
+  transform: translateY(0) scale(1);
+}
+.ttl-slide-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1);
+  transition: transform 6.2s ease-out;
+}
+.ttl-slide.is-active .ttl-slide-frame img {
+  transform: scale(1.045);
+}
+.ttl-slide-frame-contain img {
+  object-fit: contain;
+  background: #0a1812;
+  padding: 8px;
+}
+.ttl-slide-frame-banner {
+  aspect-ratio: 16 / 9;
+}
+.ttl-slide-frame-banner img {
+  padding: 0;
+  background: #010704;
+  object-fit: contain;
+}
+.ttl-slide.is-active .ttl-slide-frame-banner img {
+  transform: scale(1);
+}
+.ttl-slide-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 32%, rgba(8, 223, 156, 0.16) 50%, transparent 68%);
+  transform: translateX(-115%);
+}
+.ttl-slide.is-active .ttl-slide-sheen {
+  animation: ttlSlideSheen 2.4s ease-out 0.35s 1;
+}
+@keyframes ttlSlideSheen {
+  to { transform: translateX(125%); }
+}
+
+/* Slider Controls Bar (Dots with animated progress + Arrows) */
+.ttl-slider-controls {
+  position: absolute;
+  left: clamp(24px, 4.8vw, 68px);
+  right: clamp(24px, 4.8vw, 68px);
+  bottom: 22px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ttl-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ttl-slider-dot {
+  position: relative;
+  width: 34px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.25s ease;
+}
+.ttl-slider-dot.is-active {
+  width: 58px;
+  background: rgba(255, 255, 255, 0.32);
+}
+.ttl-slider-dot-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: #08df9c;
+  border-radius: inherit;
+}
+.ttl-slider-dot.is-active .ttl-slider-dot-fill {
+  animation: ttlDotFill 5.5s linear forwards;
+}
+.ttl-slider-shell.is-paused .ttl-slider-dot.is-active .ttl-slider-dot-fill {
+  animation-play-state: paused;
+}
+@keyframes ttlDotFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.ttl-slider-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ttl-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(161, 184, 178, 0.32);
+  background: rgba(7, 17, 13, 0.56);
+  backdrop-filter: blur(8px);
+  color: #f1f8f5;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+.ttl-arrow-btn:hover {
+  background: #08df9c;
+  border-color: #08df9c;
+  color: #010704;
+}
+.ttl-slide-counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a1b8b2;
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- 2. Simple 4-Card Sub-Page Hub Grid ---------- */
+.ttl-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.ttl-hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 22px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #dce3df;
+  box-shadow: 0 4px 16px rgba(1, 7, 4, 0.04);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+}
+.ttl-hub-card:hover {
+  transform: translateY(-6px);
+  border-color: #08df9c;
+  box-shadow: 0 22px 44px -20px rgba(1, 7, 4, 0.16);
+}
+.ttl-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ttl-hub-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #5a6d65;
+  font-variant-numeric: tabular-nums;
+}
+.ttl-hub-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #e8f1ed;
+  color: #0d4a35;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.ttl-hub-card:hover .ttl-hub-icon {
+  background: #08df9c;
+  color: #010704;
+}
+.ttl-hub-title {
+  margin: 4px 0 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #07120d;
+}
+.ttl-hub-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #395047;
+  line-height: 1.5;
+  flex: 1;
+}
+.ttl-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #09241a;
+  margin-top: 6px;
+}
+.ttl-hub-card:hover .ttl-hub-link { color: #0d7a55; }
+.ttl-hub-card:hover .ttl-hub-link i { transform: translateX(4px); }
+.ttl-hub-link i { transition: transform 0.25s ease; }
+
+/* ---------- 3. Premium Location Spotlight Card ---------- */
+.ttl-loc-shell {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(22px, 3vw, 40px);
+  align-items: stretch;
+  color: #f1f8f5;
+  background:
+    radial-gradient(56% 72% at 10% 10%, rgba(8, 223, 156, 0.2), transparent 65%),
+    radial-gradient(55% 65% at 92% 90%, rgba(14, 77, 55, 0.56), transparent 65%),
+    #040b08;
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  box-shadow: 0 28px 68px -28px rgba(1, 7, 4, 0.62);
+}
+.ttl-loc-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ttl-loc-title {
+  margin: 4px 0 8px;
+  font-family: 'Geist', 'Sora', sans-serif;
+  font-size: clamp(1.65rem, 2.9vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+.ttl-loc-address-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 20px 22px;
+  background: rgba(17, 30, 24, 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  display: grid;
+  gap: 12px;
+}
+.ttl-loc-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  color: #d7eae3;
+}
+.ttl-loc-line i {
+  color: #08df9c;
+  margin-top: 4px;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.ttl-loc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ttl-loc-map-wrap {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(161, 184, 178, 0.26);
+  background: #0b1612;
+  min-height: 320px;
+  display: flex;
+}
+.ttl-loc-map-frame {
+  width: 100%;
+  min-height: 320px;
+  flex: 1;
+  border: 0;
+}
+
+/* ---------- 4. Compact Popup-Form CTA Band ---------- */
+.ttl-cta-shell {
+  border-radius: 30px;
+  padding: clamp(36px, 5.5vw, 68px) clamp(24px, 4.5vw, 64px);
+  background:
+    radial-gradient(58% 82% at 88% 48%, rgba(8, 223, 156, 0.34), transparent 62%),
+    linear-gradient(128deg, #0e4d37 0%, #09261c 52%, #030b08 100%);
+  border: 1px solid rgba(8, 223, 156, 0.26);
+  box-shadow: 0 26px 64px -26px rgba(1, 7, 4, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  color: #f1f8f5;
+}
+.ttl-cta-copy { max-width: 560px; }
+.ttl-cta-title {
+  margin: 0 0 10px;
+  font-family: 'Geist', 'Sora', sans-serif;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  color: #ffffff;
+}
+.ttl-cta-sub {
+  margin: 0;
+  font-size: 15.5px;
+  color: #cde5dc;
+}
+.ttl-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ---------- Secondary Sub-page Quick Link Bar ---------- */
+.ttl-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  align-items: center;
+}
+.ttl-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dce3df;
+  color: #09241a;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+.ttl-chip-link:hover {
+  border-color: #08df9c;
+  background: #e6fbf3;
+  transform: translateY(-2px);
+}
+
+/* ---------- Upgrade Popup Modal to ZeBeyond Premium Glass ---------- */
+#lead-modal .modal-dialog,
+#app-modal .modal-dialog {
+  background:
+    radial-gradient(60% 55% at 10% 8%, rgba(8, 223, 156, 0.16), transparent 65%),
+    #06110d;
+  border: 1px solid rgba(161, 184, 178, 0.24);
+  color: #f1f8f5;
+}
+#lead-modal .modal-head h3,
+#app-modal .modal-head h3 { color: #ffffff; }
+#lead-modal .modal-head p,
+#app-modal .modal-head p { color: #a1b8b2 !important; }
+#lead-modal .modal-close,
+#app-modal .modal-close {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f8f5;
+}
+#lead-modal .modal-close:hover,
+#app-modal .modal-close:hover {
+  background: #08df9c;
+  color: #010704;
+}
+#lead-modal .field label { color: #c7dcd4; }
+#lead-modal .field input,
+#lead-modal .field select {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(161, 184, 178, 0.26);
+  color: #ffffff;
+}
+#lead-modal .field select option { color: #010704; background: #fff; }
+#lead-modal .field input:focus,
+#lead-modal .field select:focus {
+  border-color: #08df9c;
+  background: rgba(255, 255, 255, 0.1);
+}
+#lead-modal .mode-opt {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(161, 184, 178, 0.24);
+  color: #c7dcd4;
+}
+#lead-modal .mode-opt.selected {
+  background: #08df9c;
+  border-color: #08df9c;
+  color: #010704;
+}
+#app-modal .install-steps {
+  background: rgba(14, 77, 55, 0.28);
+  border: 1px solid rgba(8, 223, 156, 0.22);
+  color: #d7eae3;
+}
+#app-modal .install-steps i { color: #08df9c; }
+
+/* ---------- Responsive Rules ---------- */
+@media (max-width: 1024px) {
+  .ttl-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 22px;
+    padding-top: 94px;
+    padding-bottom: 84px;
+  }
+  .ttl-slide-frame {
+    width: 100%;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .ttl-slider-shell { min-height: 670px; }
+  .ttl-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ttl-loc-shell { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ttl-hero-wrap { padding: 10px 8px 0; }
+  .ttl-container { padding: 0 14px; }
+  .ttl-slider-shell { border-radius: 22px; min-height: 700px; }
+  .ttl-slide { padding: 80px 18px 92px; gap: 20px; }
+  .ttl-slide-title { font-size: clamp(1.72rem, 7.6vw, 2.25rem); }
+  .ttl-slide-actions .ttl-btn-mint,
+  .ttl-slide-actions .ttl-btn-glass { flex: 1 1 100%; }
+  .ttl-slider-controls { left: 18px; right: 18px; bottom: 16px; gap: 10px; }
+  .ttl-slider-dot { width: 22px; }
+  .ttl-slider-dot.is-active { width: 40px; }
+  .ttl-hub-grid { grid-template-columns: 1fr; }
+  .ttl-loc-shell, .ttl-cta-shell { border-radius: 22px; padding: 22px 18px; }
+  .ttl-cta-actions .ttl-btn-mint,
+  .ttl-cta-actions .ttl-btn-glass { width: 100%; }
+  .ttl-loc-actions .ttl-btn-mint,
+  .ttl-loc-actions .ttl-btn-glass { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttl-slide, .ttl-slide-copy, .ttl-slide-frame, .ttl-slide-frame img { transition: none !important; }
+  .ttl-slider-dot.is-active .ttl-slider-dot-fill,
+  .ttl-slide.is-active .ttl-slide-sheen { animation: none !important; }
+  .ttl-slider-dot.is-active .ttl-slider-dot-fill { width: 100%; }
+}

@@ -140,18 +140,24 @@
     const base = basePath();
     const page = activePage();
     const navItems = [
-      { id: "home", label: "Home", href: base + "index.html" },
-      { id: "offline", label: "Batches", href: base + "offline-batches/" },
-      { id: "notes", label: "Notes & PYQ", href: base + "notes/" },
-      { id: "fees", label: "Fees", href: base + "fees/" },
-      { id: "location", label: "Location", href: base + "location/" }
+      { id: "home", key: "nav.home", label: "Home", href: base + "index.html" },
+      { id: "offline", key: "nav.batches", label: "Batches", href: base + "offline-batches/" },
+      { id: "notes", key: "nav.notes", label: "Notes & PYQ", href: base + "notes/" },
+      { id: "fees", key: "nav.fees", label: "Fees", href: base + "fees/" },
+      { id: "location", key: "nav.location", label: "Location", href: base + "location/" }
     ];
 
     const headerMount = document.getElementById("site-header-mount");
     if (headerMount) {
       const linksHtml = navItems.map(function (it) {
-        return '<a href="' + it.href + '"' + (it.id === page ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a>';
+        return '<a href="' + it.href + '"' + (it.id === page ? ' aria-current="page"' : '') + ' data-i18n="' + it.key + '">' + esc(it.label) + '</a>';
       }).join("");
+
+      const langToggleHtml =
+        '<div class="ttl-lang-toggle" role="group" aria-label="Language">' +
+          '<button type="button" class="ttl-lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>' +
+          '<button type="button" class="ttl-lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>' +
+        '</div>';
 
       headerMount.innerHTML =
         '<div class="topbar"><div class="wrap">' +
@@ -168,15 +174,17 @@
           '</a>' +
           '<nav class="nav-links" aria-label="Primary navigation">' + linksHtml + '</nav>' +
           '<div class="nav-actions">' +
-            '<button type="button" class="btn-app-nav" data-open-app><i class="fa-solid fa-mobile-screen-button"></i> App</button>' +
-            '<button type="button" class="btn btn-primary btn-sm" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
+            langToggleHtml +
+            '<button type="button" class="btn-app-nav" data-open-app><i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="nav.app">App</span></button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-open-lead><i class="fa-solid fa-paper-plane"></i> <span data-i18n="nav.bookDemo">Book Free Demo</span></button>' +
             '<button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>' +
           '</div>' +
         '</div>' +
         '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">' +
+          '<div class="ttl-mobile-lang">' + langToggleHtml + '</div>' +
           linksHtml +
-          '<button type="button" class="btn btn-outline btn-block mobile-cta" data-open-app><i class="fa-solid fa-download"></i> Download App</button>' +
-          '<button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
+          '<button type="button" class="btn btn-outline btn-block mobile-cta" data-open-app><i class="fa-solid fa-download"></i> <span data-i18n="nav.downloadApp">Download App</span></button>' +
+          '<button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" data-open-lead><i class="fa-solid fa-paper-plane"></i> <span data-i18n="nav.bookDemo">Book Free Demo</span></button>' +
         '</nav></header>' +
         '<div class="ticker-strip" aria-label="Highlights"><div class="ticker-track">' +
           '<span class="ticker-item"><i class="fa-solid fa-circle-check"></i> Class 1–10 · WBBSE · CBSE · ICSE</span>' +
@@ -184,13 +192,13 @@
           '<span class="ticker-item"><i class="fa-solid fa-school"></i> Offline Fee Paid = All Online Access Free</span>' +
           '<span class="ticker-item"><i class="fa-solid fa-indian-rupee-sign"></i> Fixed Fees: ₹800 · ₹1,000 · ₹1,500 · Online ₹49/mo</span>' +
           '<span class="ticker-item"><i class="fa-solid fa-users"></i> Max 10 Students / Batch · Naihati Center</span>' +
-          '<span class="ticker-item"><i class="fa-solid fa-calendar-star"></i> Sunday Special Visual Class &amp; Monthly Exam</span>' +
+          '<span class="ticker-item"><i class="fa-solid fa-calendar-star"></i> Weekly Class Tests &amp; Monthly Exams</span>' +
           '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-circle-check"></i> Class 1–10 · WBBSE · CBSE · ICSE</span>' +
           '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-unlock"></i> All Classes Chapter 1 Free</span>' +
           '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-school"></i> Offline Fee Paid = All Online Access Free</span>' +
           '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-indian-rupee-sign"></i> Fixed Fees: ₹800 · ₹1,000 · ₹1,500 · Online ₹49/mo</span>' +
           '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-users"></i> Max 10 Students / Batch · Naihati Center</span>' +
-          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-calendar-star"></i> Sunday Special Visual Class &amp; Monthly Exam</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-calendar-star"></i> Weekly Class Tests &amp; Monthly Exams</span>' +
         '</div></div>';
 
       const headerEl = headerMount.querySelector(".site-header");
@@ -218,19 +226,19 @@
           '<div class="footer-grid">' +
             '<div>' +
               '<h4>' + esc(CFG.BRAND) + ' × Agragami Classes</h4>' +
-              '<p style="font-size:14px;line-height:1.65;max-width:340px;">3D animated Math &amp; Science tuition for Class 1–10 (WBBSE · CBSE · ICSE) by ' + esc(CFG.TEACHER_NAME) + '.</p>' +
+              '<p style="font-size:14px;line-height:1.65;max-width:340px;" data-i18n="footer.desc">Visual animated Math &amp; Science tuition for Class 1–10 (WBBSE · CBSE · ICSE) by ' + esc(CFG.TEACHER_NAME) + '.</p>' +
               '<p style="font-size:13.5px;margin-top:12px;"><i class="fa-solid fa-location-dot" style="color:#0d7a55;margin-right:6px;"></i>' + esc(CFG.ADDRESS) + '</p>' +
             '</div>' +
-            '<div><h4>Pages</h4><ul>' +
-              '<li><a href="' + base + 'index.html">Home</a></li>' +
-              '<li><a href="' + base + 'offline-batches/">Offline Batches</a></li>' +
-              '<li><a href="' + base + 'notes/">Important Notes &amp; PYQ</a></li>' +
-              '<li><a href="' + base + 'fees/">Fixed Fees</a></li>' +
-              '<li><a href="' + base + 'location/">Location &amp; Map</a></li>' +
-              '<li><a href="' + base + 'reviews/">Reviews &amp; Gallery</a></li>' +
-              '<li><a href="' + base + 'contact/">Contact &amp; Status</a></li>' +
+            '<div><h4 data-i18n="footer.pages">Pages</h4><ul>' +
+              '<li><a href="' + base + 'index.html" data-i18n="nav.home">Home</a></li>' +
+              '<li><a href="' + base + 'offline-batches/" data-i18n="nav.batches">Offline Batches</a></li>' +
+              '<li><a href="' + base + 'notes/" data-i18n="funnel.chip.notes">Important Notes &amp; PYQ</a></li>' +
+              '<li><a href="' + base + 'fees/" data-i18n="nav.fees">Fixed Fees</a></li>' +
+              '<li><a href="' + base + 'location/" data-i18n="nav.location">Location &amp; Map</a></li>' +
+              '<li><a href="' + base + 'reviews/" data-i18n="funnel.chip.reviews">Reviews &amp; Gallery</a></li>' +
+              '<li><a href="' + base + 'contact/" data-i18n="funnel.chip.contact">Contact &amp; Status</a></li>' +
             '</ul></div>' +
-            '<div><h4>Connect</h4><ul>' +
+            '<div><h4 data-i18n="footer.connect">Connect</h4><ul>' +
               '<li><a href="tel:+' + CFG.PHONE_RAW + '">' + esc(CFG.PHONE_DISPLAY) + '</a></li>' +
               '<li><a href="' + waUrl() + '" target="_blank" rel="noopener">WhatsApp Chat</a></li>' +
               '<li><a href="' + CFG.MAP_SHARE_URL + '" target="_blank" rel="noopener">Open Google Maps</a></li>' +
@@ -238,7 +246,7 @@
               '<li><a href="' + CFG.INSTAGRAM_URL + '" target="_blank" rel="noopener">Instagram</a></li>' +
               '<li><a href="' + CFG.APP_URL + '" target="_blank" rel="noopener">Download App / Portal</a></li>' +
             '</ul></div>' +
-            '<div><h4>Policies &amp; Portal</h4><ul>' +
+            '<div><h4 data-i18n="footer.policies">Policies &amp; Portal</h4><ul>' +
               '<li><a href="' + base + 'notes/#account">Student / Teacher Login</a></li>' +
               '<li><a href="' + base + 'privacy-policy/">Privacy Policy</a></li>' +
               '<li><a href="' + base + 'terms-and-conditions/">Terms &amp; Conditions</a></li>' +
@@ -259,27 +267,27 @@
     return (
       '<form class="form-grid" id="' + prefix + '-form" novalidate>' +
         '<div class="field">' +
-          '<label>Choose Learning Mode</label>' +
+          '<label data-i18n="modal.modeLabel">Choose Learning Mode</label>' +
           '<div class="mode-toggle" data-mode-group>' +
-            '<label class="mode-opt selected"><input type="radio" name="mode" value="Offline" checked><i class="fa-solid fa-school"></i> Offline (Naihati)</label>' +
-            '<label class="mode-opt"><input type="radio" name="mode" value="Online"><i class="fa-solid fa-laptop"></i> Online Class</label>' +
+            '<label class="mode-opt selected"><input type="radio" name="mode" value="Offline" checked><i class="fa-solid fa-school"></i> <span data-i18n="modal.modeOff">Offline (Naihati)</span></label>' +
+            '<label class="mode-opt"><input type="radio" name="mode" value="Online"><i class="fa-solid fa-laptop"></i> <span data-i18n="modal.modeOn">Online Class</span></label>' +
           '</div>' +
         '</div>' +
         '<div class="form-row">' +
-          '<div class="field"><label for="' + prefix + '-name">Student Name *</label><input id="' + prefix + '-name" name="student_name" required placeholder="e.g. Riya Das"></div>' +
-          '<div class="field"><label for="' + prefix + '-phone">Phone / WhatsApp *</label><input id="' + prefix + '-phone" name="phone" type="tel" required inputmode="tel" placeholder="10-digit mobile number"></div>' +
+          '<div class="field"><label for="' + prefix + '-name" data-i18n="modal.nameLabel">Student Name *</label><input id="' + prefix + '-name" name="student_name" required placeholder="e.g. Riya Das"></div>' +
+          '<div class="field"><label for="' + prefix + '-phone" data-i18n="modal.phoneLabel">Phone / WhatsApp *</label><input id="' + prefix + '-phone" name="phone" type="tel" required inputmode="tel" placeholder="10-digit mobile number"></div>' +
         '</div>' +
         '<div class="form-row">' +
-          '<div class="field"><label for="' + prefix + '-class">Class *</label><select id="' + prefix + '-class" name="class_level" required>' +
+          '<div class="field"><label for="' + prefix + '-class" data-i18n="modal.classLabel">Class *</label><select id="' + prefix + '-class" name="class_level" required>' +
             [1,2,3,4,5,6,7,8,9,10].map(function (c) { return '<option value="' + c + '"' + (c === 10 ? ' selected' : '') + '>Class ' + c + '</option>'; }).join("") +
           '</select></div>' +
-          '<div class="field"><label for="' + prefix + '-board">Board *</label><select id="' + prefix + '-board" name="board" required>' +
+          '<div class="field"><label for="' + prefix + '-board" data-i18n="modal.boardLabel">Board *</label><select id="' + prefix + '-board" name="board" required>' +
             '<option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option>' +
           '</select></div>' +
         '</div>' +
-        '<div class="field"><label for="' + prefix + '-guardian">Parent Name (optional)</label><input id="' + prefix + '-guardian" name="guardian_name" placeholder="Guardian / parent name"></div>' +
+        '<div class="field"><label for="' + prefix + '-guardian" data-i18n="modal.guardianLabel">Parent Name (optional)</label><input id="' + prefix + '-guardian" name="guardian_name" placeholder="Guardian / parent name"></div>' +
         '<div id="' + prefix + '-msg" class="form-msg" hidden></div>' +
-        '<button type="submit" class="btn btn-primary btn-lg btn-block" id="' + prefix + '-submit"><i class="fa-solid fa-paper-plane"></i> Submit Free Demo Request</button>' +
+        '<button type="submit" class="btn btn-primary btn-lg btn-block" id="' + prefix + '-submit"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="modal.submit">Submit Free Demo Request</span></button>' +
       '</form>'
     );
   }
@@ -653,6 +661,9 @@
     injectChrome();
     injectLeadModal();
     injectAppModal();
+    if (window.TTL_I18N && window.TTL_I18N.applyLang) {
+      window.TTL_I18N.applyLang(window.TTL_I18N.getLang());
+    }
     registerServiceWorker();
     initScrollReveal();
     hydrateLottie();

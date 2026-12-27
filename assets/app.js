@@ -163,7 +163,7 @@
         '</div></div>' +
         '<header class="site-header"><div class="wrap nav-inner">' +
           '<a class="brand" href="' + base + 'index.html">' +
-            '<span class="brand-mark" aria-hidden="true">TT</span>' +
+            '<span class="brand-mark"><img src="' + base + 'images/logo.png" alt="Time Tale Learning × Agragami Classes logo"></span>' +
             '<span class="brand-text"><b>' + esc(CFG.BRAND) + '</b><small>' + esc(CFG.SUB_BRAND) + '</small></span>' +
           '</a>' +
           '<nav class="nav-links" aria-label="Primary navigation">' + linksHtml + '</nav>' +

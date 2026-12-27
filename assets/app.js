@@ -205,6 +205,7 @@
       if (toggle && mnav) {
         toggle.addEventListener("click", function () {
           const open = mnav.classList.toggle("open");
+          if (headerEl) headerEl.classList.toggle("menu-open", open);
           toggle.setAttribute("aria-expanded", String(open));
         });
       }

@@ -20,32 +20,42 @@
     {
       icon: "fa-solid fa-earth-asia",
       topic: "Universe · Solar System",
+      topicBn: "মহাবিশ্ব · সৌরজগৎ",
       formula: "F = G·m₁m₂ / r²",
-      caption: "Earth orbits the Sun every 365.25 days while the Moon circles Earth every 27.3 days."
+      caption: "Earth orbits the Sun every 365.25 days while the Moon circles Earth every 27.3 days.",
+      captionBn: "পৃথিবী ৩৬৫.২৫ দিনে সূর্যকে ও চাঁদ ২৭.৩ দিনে পৃথিবীকে প্রদক্ষিণ করে।"
     },
     {
       icon: "fa-solid fa-dna",
       topic: "Biology · DNA Helix",
+      topicBn: "জীববিজ্ঞান · DNA হেলিক্স",
       formula: "A = T (2) · G ≡ C (3)",
-      caption: "Two strands twist together, locked by hydrogen bonds between matching base pairs."
+      caption: "Two strands twist together, locked by hydrogen bonds between matching base pairs.",
+      captionBn: "দুটি সূত্র হাইড্রোজেন বন্ডে যুক্ত হয়ে ডাবল হেলিক্স গঠন তৈরি করে।"
     },
     {
       icon: "fa-solid fa-person-walking",
       topic: "Evolution · 360° Particle Morph",
+      topicBn: "বিবর্তন · ৩৬০° থ্রিডি মডেল",
       formula: "450 cc → 1350 cc",
-      caption: "Watch 3D particles swirl as the 360° camera orbits from early primates to modern humans."
+      caption: "Watch 3D particles swirl as the 360° camera orbits from early primates to modern humans.",
+      captionBn: "আদি প্রাইমেট থেকে আধুনিক মানুষ — ৩৬০° ক্যামেরায় বিবর্তনের ধাপ।"
     },
     {
       icon: "fa-solid fa-shapes",
       topic: "Math · Geometry & পরিমিতি",
+      topicBn: "গণিত · জ্যামিতি ও পরিমিতি",
       formula: "a² + b² = c²  ·  V = ⅓πr²h",
-      caption: "Watch right-triangle squares and 3D cone geometry draw themselves step by step."
+      caption: "Watch right-triangle squares and 3D cone geometry draw themselves step by step.",
+      captionBn: "পিথাগোরাসের প্রমাণ এবং শঙ্কুর ৩ডি গঠন ধাপে ধাপে দেখে শিখুন।"
     },
     {
       icon: "fa-solid fa-atom",
       topic: "Physics · Atom & Wave",
+      topicBn: "ভৌতবিজ্ঞান · পরমাণু ও তরঙ্গ",
       formula: "v = f · λ  ·  K² · L⁸",
-      caption: "Electrons move in quantized 3D shells while energy travels as a smooth wave."
+      caption: "Electrons move in quantized 3D shells while energy travels as a smooth wave.",
+      captionBn: "ইলেকট্রন নির্দিষ্ট কক্ষপথে ঘোরে ও শক্তি তরঙ্গ আকারে প্রবাহিত হয়।"
     }
   ];
 
@@ -292,12 +302,17 @@
     function applySceneMeta(idx) {
       const sc = SCENES[idx];
       if (!sc) return;
-      if (topicEl) topicEl.textContent = sc.topic;
+      const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+      if (topicEl) topicEl.textContent = isBn && sc.topicBn ? sc.topicBn : sc.topic;
       if (iconEl) iconEl.className = sc.icon;
       if (formulaEl) formulaEl.textContent = sc.formula;
-      if (captionEl) captionEl.textContent = sc.caption;
+      if (captionEl) captionEl.textContent = isBn && sc.captionBn ? sc.captionBn : sc.caption;
       if (idxEl) idxEl.textContent = "0" + (idx + 1) + " / 0" + SCENES.length;
     }
+
+    window.addEventListener("ttl:langchange", function () {
+      applySceneMeta(sceneIdx);
+    });
 
     function goToScene(idx) {
       sceneIdx = (idx + SCENES.length) % SCENES.length;

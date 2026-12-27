@@ -870,3 +870,265 @@ button { cursor: pointer; border: 0; background: none; }
   color: var(--ink-secondary);
 }
 .empty-state b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 6px; }
+
+/* ---------- Premium Typography, Motion & Mobile Polish ---------- */
+h1, h2, h3, h4, .brand-text b, .batch-class, .fee-price {
+  font-family: 'Sora', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  letter-spacing: -0.028em;
+}
+body {
+  font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.site-header {
+  transition: box-shadow 0.22s ease, background-color 0.22s ease;
+}
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 28px rgba(33, 17, 87, 0.08);
+}
+
+/* Smooth sliding highlight marquee */
+.ticker-strip {
+  background: linear-gradient(90deg, #1b0e47 0%, #2a176b 50%, #1b0e47 100%);
+  color: #f4f1ff;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 36px;
+  animation: ttlTickerSlide 32s linear infinite;
+  will-change: transform;
+}
+.ticker-strip:hover .ticker-track { animation-play-state: paused; }
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.ticker-item i { color: #fcd34d; }
+@keyframes ttlTickerSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Subtle ambient hero wash (light & premium) */
+.hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 88% 12%, rgba(217, 119, 6, 0.08), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 10% 90%, rgba(33, 17, 87, 0.06), transparent 60%),
+    var(--surface);
+}
+.official-banner-frame {
+  position: relative;
+  animation: ttlBannerRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.official-banner-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: ttlSheen 6.5s ease-in-out 1.2s infinite;
+}
+@keyframes ttlBannerRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ttlSheen {
+  0%, 72% { transform: translateX(-110%); }
+  100% { transform: translateX(135%); }
+}
+
+/* Tactile card lift */
+.card, .batch-card, .gallery-card, .review-card, .fee-card, .note-item {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.card:hover, .batch-card:hover, .gallery-card:hover, .review-card:hover, .fee-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(33, 17, 87, 0.11);
+  border-color: var(--line-strong);
+}
+
+/* Scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.07s; }
+.reveal-delay-2 { transition-delay: 0.14s; }
+.reveal-delay-3 { transition-delay: 0.21s; }
+
+/* Animated Lottie showcase slot */
+.lottie-slot {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  background: var(--brand-tint);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lottie-slot canvas { width: 84px; height: 84px; display: block; }
+
+/* Premium App Download Band */
+.app-band {
+  background: linear-gradient(135deg, #211157 0%, #341d80 60%, #1c1045 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 40px 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 28px;
+  align-items: center;
+  box-shadow: 0 22px 54px rgba(33, 17, 87, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+.app-band::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -70px;
+  top: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
+  pointer-events: none;
+}
+.app-band h2 { color: #fff; font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 10px; }
+.app-band p { color: #e2dcf7; font-size: 15.5px; max-width: 560px; margin-bottom: 22px; }
+.app-band-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  margin-bottom: 10px;
+}
+.app-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.app-band-visual {
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+}
+.app-band-visual canvas {
+  width: 200px;
+  height: 180px;
+  max-width: 100%;
+  display: block;
+}
+
+/* Header compact App button */
+.btn-app-nav {
+  background: var(--brand-tint);
+  color: var(--brand);
+  border: 1.5px solid var(--line-strong);
+  padding: 9px 13px;
+  font-size: 13.5px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 0.16s, border-color 0.16s, transform 0.16s;
+}
+.btn-app-nav:hover {
+  background: #e9e4fa;
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+/* Let sticky .site-header stick relative to the document instead of the mount div */
+#site-header-mount { display: contents; }
+
+/* Smooth swipeable horizontal carousels on mobile */
+@media (max-width: 960px) {
+  .fee-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-band {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+    text-align: left;
+  }
+  .app-band-visual canvas { width: 170px; height: 150px; }
+}
+@media (max-width: 720px) {
+  .btn, .btn-sm, .tab-btn, .mobile-nav a { min-height: 44px; }
+  .btn { white-space: normal; text-align: center; }
+  .fee-card { padding: 22px; min-width: 0; }
+  .btn-app-nav { display: none; }
+  .mobile-carousel {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 10px;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+  .mobile-carousel::-webkit-scrollbar { display: none; }
+  .mobile-carousel > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  .hero-ctas .btn { flex: 1 1 auto; }
+  .app-band-actions .btn { flex: 1 1 100%; }
+  .swipe-hint {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: -18px 0 14px;
+  }
+}
+.swipe-hint { display: none; }
+
+/* Install steps box inside App Modal */
+.install-steps {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--brand-tint);
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+.install-steps div { display: flex; gap: 10px; align-items: flex-start; }
+.install-steps i { color: var(--brand); margin-top: 3px; flex-shrink: 0; }
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .official-banner-frame, .official-banner-frame::after { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .card, .batch-card, .gallery-card, .review-card, .fee-card, .btn { transition: none !important; }
+}

@@ -7,8 +7,12 @@
   <meta name="description" content="Small-batch offline tuition in Naihati (City Plaza, B Block T3) and online classes for Class 1–10 (WBBSE, CBSE, ICSE). Chapter 1 is free for all classes. Fee-paid offline students get full online access free.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="theme-color" content="#211157">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./images/logo.png">
+  <link rel="apple-touch-icon" href="./images/logo.png">
   <link rel="stylesheet" href="./assets/styles.css">
 </head>
 <body data-base="./" data-page="home">
@@ -36,8 +40,11 @@
               <i class="fa-solid fa-paper-plane"></i> Book Free Demo Class
             </button>
             <a class="btn btn-outline btn-lg" href="./offline-batches/">
-              <i class="fa-solid fa-map-location-dot"></i> View Batches &amp; Map
+              <i class="fa-solid fa-map-location-dot"></i> Batches &amp; Map
             </a>
+            <button type="button" class="btn btn-brand btn-lg" data-open-app>
+              <i class="fa-solid fa-download"></i> Download App
+            </button>
           </div>
           <div class="hero-meta">
             <span><i class="fa-solid fa-circle-check"></i> All Classes Ch 1 Free</span>
@@ -148,7 +155,8 @@
           </div>
           <a class="btn btn-outline" href="./offline-batches/">See Full Schedule <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="classroom-gallery">
+        <p class="swipe-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe left/right to see classroom photos</p>
+        <div class="classroom-gallery mobile-carousel reveal">
           <figure class="gallery-card contain-img">
             <img src="./images/offline-batch-interest.jpg" alt="Offline Math batch teaching Simple Interest on projector in Naihati" width="768" height="1024">
             <figcaption><b>Live Projector Classroom</b>Step-by-step visual teaching in our Naihati offline center.</figcaption>
@@ -162,23 +170,24 @@
             <figcaption><b>Offline + Online Learning</b>Notes, slides &amp; practice anytime from phone or PC.</figcaption>
           </figure>
         </div>
-        <div class="batch-grid" id="home-batches-grid">
+        <div class="batch-grid reveal" id="home-batches-grid">
           <div class="empty-state"><b>Loading active offline batches...</b></div>
         </div>
       </div>
     </section>
 
-    <!-- Simple Hub Links (No clutter!) -->
+    <!-- Simple Hub Links with Live Moving Lottie Graphics -->
     <section class="section">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="eyebrow">Simple Site Map</p>
             <h2>Everything Organized in Separate Pages</h2>
           </div>
         </div>
         <div class="grid-3">
-          <article class="card">
+          <article class="card reveal">
+            <div class="lottie-slot" aria-hidden="true"><canvas data-lottie="learning"></canvas></div>
             <span class="badge badge-free" style="margin-bottom:12px;">Ch 1 Free for All</span>
             <h3>Important Notes &amp; Previous Year Questions</h3>
             <p>Open interactive chapter slides and download Class 10 Math Previous Year Questions (2015–2026) in one clean place.</p>
@@ -186,7 +195,8 @@
               <a class="btn btn-brand btn-sm" href="./notes/">Open Notes &amp; PYQ <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
-          <article class="card">
+          <article class="card reveal reveal-delay-1">
+            <div class="lottie-slot" aria-hidden="true"><canvas data-lottie="student"></canvas></div>
             <span class="badge badge-brand" style="margin-bottom:12px;">Offline · Naihati</span>
             <h3>Offline Batches &amp; Location</h3>
             <p>Check class-wise days, timings, seat limits, Google Map directions, and share the center location with parents.</p>
@@ -194,7 +204,8 @@
               <a class="btn btn-outline btn-sm" href="./offline-batches/">View Offline Batches <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </article>
-          <article class="card">
+          <article class="card reveal reveal-delay-2">
+            <div class="lottie-slot" aria-hidden="true"><canvas data-lottie="confetti"></canvas></div>
             <span class="badge badge-amber" style="margin-bottom:12px;">Transparent</span>
             <h3>Fixed Monthly Fees</h3>
             <p>Class 1–7 (All Boards): <strong>₹800</strong> · Class 8–10 WBBSE: <strong>₹1,000</strong> · ICSE/CBSE: <strong>₹1,500</strong> · Online Plan: <strong>₹49/mo</strong>.</p>
@@ -206,16 +217,44 @@
       </div>
     </section>
 
+    <!-- Official Mobile App Download Showcase -->
+    <section class="section" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="app-band reveal">
+          <div>
+            <p class="app-band-eyebrow"><i class="fa-solid fa-mobile-screen-button"></i> Official Mobile App</p>
+            <h2>Install Time Tale Learning App on Your Phone</h2>
+            <p>Access Important Notes &amp; Previous Year Questions, animated class updates, batch timings, and our Naihati Google Map location directly from your home screen.</p>
+            <div class="app-band-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-open-app>
+                <i class="fa-solid fa-download"></i> Download App Now
+              </button>
+              <a class="btn btn-ghost-light btn-lg" href="https://portal.timetalelearning.workers.dev/" target="_blank" rel="noopener">
+                <i class="fa-solid fa-up-right-from-square"></i> Open Official Portal
+              </a>
+              <a class="btn btn-wa btn-lg" href="https://wa.me/918620083601?text=Hello%2C%20please%20send%20me%20the%20Time%20Tale%20Learning%20App%20link." target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp"></i> Get Link on WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="app-band-visual" aria-hidden="true">
+            <canvas data-lottie="online-learning"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Parent Reviews -->
     <section class="section section-alt">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="eyebrow">Trusted by Naihati Parents</p>
             <h2>What Families Say</h2>
           </div>
         </div>
-        <div class="grid-3" id="home-reviews-grid">
+        <p class="swipe-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe left/right to read reviews</p>
+        <div class="grid-3 mobile-carousel reveal" id="home-reviews-grid">
           <article class="review-card">
             <div class="stars">★★★★★</div>
             <p class="review-text">“My son used to memorize formulas blindly. Somenath Sir's animated visual lessons made Quadratic Equations crystal clear in one week!”</p>

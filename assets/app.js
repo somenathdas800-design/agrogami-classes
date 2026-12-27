@@ -168,14 +168,37 @@
           '</a>' +
           '<nav class="nav-links" aria-label="Primary navigation">' + linksHtml + '</nav>' +
           '<div class="nav-actions">' +
+            '<button type="button" class="btn-app-nav" data-open-app><i class="fa-solid fa-mobile-screen-button"></i> App</button>' +
             '<button type="button" class="btn btn-primary btn-sm" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
             '<button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>' +
           '</div>' +
         '</div>' +
         '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">' +
           linksHtml +
-          '<button type="button" class="btn btn-primary btn-block mobile-cta" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
-        '</nav></header>';
+          '<button type="button" class="btn btn-outline btn-block mobile-cta" data-open-app><i class="fa-solid fa-download"></i> Download App</button>' +
+          '<button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
+        '</nav></header>' +
+        '<div class="ticker-strip" aria-label="Highlights"><div class="ticker-track">' +
+          '<span class="ticker-item"><i class="fa-solid fa-circle-check"></i> Class 1–10 · WBBSE · CBSE · ICSE</span>' +
+          '<span class="ticker-item"><i class="fa-solid fa-unlock"></i> All Classes Chapter 1 Free</span>' +
+          '<span class="ticker-item"><i class="fa-solid fa-school"></i> Offline Fee Paid = All Online Access Free</span>' +
+          '<span class="ticker-item"><i class="fa-solid fa-indian-rupee-sign"></i> Fixed Fees: ₹800 · ₹1,000 · ₹1,500 · Online ₹49/mo</span>' +
+          '<span class="ticker-item"><i class="fa-solid fa-users"></i> Max 10 Students / Batch · Naihati Center</span>' +
+          '<span class="ticker-item"><i class="fa-solid fa-calendar-star"></i> Sunday Special Visual Class &amp; Monthly Exam</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-circle-check"></i> Class 1–10 · WBBSE · CBSE · ICSE</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-unlock"></i> All Classes Chapter 1 Free</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-school"></i> Offline Fee Paid = All Online Access Free</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-indian-rupee-sign"></i> Fixed Fees: ₹800 · ₹1,000 · ₹1,500 · Online ₹49/mo</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-users"></i> Max 10 Students / Batch · Naihati Center</span>' +
+          '<span class="ticker-item" aria-hidden="true"><i class="fa-solid fa-calendar-star"></i> Sunday Special Visual Class &amp; Monthly Exam</span>' +
+        '</div></div>';
+
+      const headerEl = headerMount.querySelector(".site-header");
+      if (headerEl) {
+        const onScroll = function () { headerEl.classList.toggle("scrolled", window.scrollY > 12); };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
 
       const toggle = document.getElementById("nav-toggle-btn");
       const mnav = document.getElementById("mobile-nav");
@@ -447,6 +470,165 @@
     }).join("");
   }
 
+  /* ---------- PWA Install / Download App Modal ---------- */
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (ev) {
+    ev.preventDefault();
+    deferredInstallPrompt = ev;
+    document.querySelectorAll("[data-install-status]").forEach(function (el) {
+      el.textContent = "Ready to install directly on this device";
+    });
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    document.querySelectorAll("[data-install-status]").forEach(function (el) {
+      el.textContent = "App installed!";
+    });
+  });
+
+  function registerServiceWorker() {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register(basePath() + "sw.js").catch(function () {});
+    }
+  }
+
+  function injectAppModal() {
+    if (document.getElementById("app-modal")) return;
+    const div = document.createElement("div");
+    div.innerHTML =
+      '<div class="modal-backdrop" id="app-modal" hidden role="dialog" aria-modal="true" aria-labelledby="app-modal-title">' +
+        '<div class="modal-dialog">' +
+          '<div class="modal-head">' +
+            '<div><h3 id="app-modal-title">Download Time Tale Learning App</h3><p style="font-size:13.5px;color:var(--ink-muted);margin-top:2px;">Install on Android, iPhone, or PC in seconds — zero Play Store wait.</p></div>' +
+            '<button type="button" class="modal-close" id="app-modal-close" aria-label="Close app popup">&times;</button>' +
+          '</div>' +
+          '<div class="install-steps">' +
+            '<div><i class="fa-brands fa-android"></i><span><strong>Android (Chrome):</strong> Tap <strong>Install App Now</strong> below, or Menu (⋮) → <em>Install app / Add to Home screen</em>.</span></div>' +
+            '<div><i class="fa-brands fa-apple"></i><span><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> → <em>Add to Home Screen</em>.</span></div>' +
+            '<div><i class="fa-solid fa-desktop"></i><span><strong>Windows / Mac PC:</strong> Click the install icon in the browser address bar.</span></div>' +
+          '</div>' +
+          '<div style="display:grid;gap:10px;">' +
+            '<button type="button" class="btn btn-primary btn-block" id="app-install-now-btn"><i class="fa-solid fa-download"></i> Install App Now</button>' +
+            '<a class="btn btn-brand btn-block" href="' + esc(CFG.APP_URL) + '" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Open Official Portal App</a>' +
+            '<a class="btn btn-wa btn-block" href="' + waUrl("Hello, please send me the Time Tale Learning App link.") + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Get App Link on WhatsApp</a>' +
+          '</div>' +
+          '<p id="app-install-feedback" style="font-size:13px;color:var(--ink-muted);text-align:center;margin-top:12px;" data-install-status></p>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(div.firstElementChild);
+
+    const modal = document.getElementById("app-modal");
+    const closeBtn = document.getElementById("app-modal-close");
+    const installBtn = document.getElementById("app-install-now-btn");
+    const feedback = document.getElementById("app-install-feedback");
+
+    function openAppModal() {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (feedback) {
+        feedback.textContent = deferredInstallPrompt
+          ? "1-tap install is ready on your browser!"
+          : "Follow the quick steps above or open the Official Portal App.";
+      }
+    }
+    function closeAppModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closeAppModal);
+    modal.addEventListener("click", function (ev) { if (ev.target === modal) closeAppModal(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !modal.hidden) closeAppModal(); });
+
+    installBtn.addEventListener("click", async function () {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const res = await deferredInstallPrompt.userChoice;
+          feedback.textContent = res && res.outcome === "accepted"
+            ? "Installing Time Tale Learning on your home screen!"
+            : "Install canceled — you can tap Install App Now anytime.";
+          deferredInstallPrompt = null;
+        } catch {
+          feedback.textContent = "Use browser Menu → Add to Home screen to install.";
+        }
+      } else {
+        feedback.textContent = "Use Chrome Menu (⋮) → Install app, or Safari Share → Add to Home Screen.";
+      }
+    });
+
+    document.addEventListener("click", function (ev) {
+      const trigger = ev.target.closest("[data-open-app]");
+      if (trigger) {
+        ev.preventDefault();
+        openAppModal();
+      }
+    });
+  }
+
+  /* ---------- Local dotLottie Animation Hydrator ---------- */
+  let dlPromise = null;
+  function loadDotLottie(base) {
+    if (dlPromise) return dlPromise;
+    dlPromise = import(new URL(base + "vendor/dotlottie/index.js", window.location.href).href)
+      .then(function (m) {
+        if (m && m.DotLottie && m.DotLottie.setWasmUrl) {
+          m.DotLottie.setWasmUrl(new URL(base + "vendor/dotlottie/dotlottie-player.wasm", window.location.href).href);
+        }
+        return m && m.DotLottie;
+      })
+      .catch(function () { return null; });
+    return dlPromise;
+  }
+
+  async function hydrateLottie() {
+    const els = Array.prototype.slice.call(document.querySelectorAll("canvas[data-lottie]:not([data-ready])"));
+    if (!els.length) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const base = basePath();
+    const DL = await loadDotLottie(base);
+    if (!DL) return;
+    els.forEach(function (c) {
+      if (!c.isConnected || c.dataset.ready) return;
+      c.dataset.ready = "1";
+      const name = c.getAttribute("data-lottie");
+      const src = new URL(base + "animations/" + name + ".json", window.location.href).href;
+      try {
+        new DL({
+          canvas: c,
+          src: src,
+          autoplay: !reduce,
+          loop: !reduce,
+          renderConfig: { autoResize: true }
+        });
+      } catch {}
+    });
+  }
+
+  /* ---------- Smooth Scroll Reveal ---------- */
+  function initScrollReveal() {
+    const targets = document.querySelectorAll(".reveal");
+    if (!targets.length) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+    // Safety fallback so nothing ever stays hidden
+    setTimeout(function () {
+      targets.forEach(function (el) { el.classList.add("is-visible"); });
+    }, 1400);
+  }
+
   window.TTL = {
     config: CFG,
     esc: esc,
@@ -467,5 +649,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     injectChrome();
     injectLeadModal();
+    injectAppModal();
+    registerServiceWorker();
+    initScrollReveal();
+    hydrateLottie();
   });
 })();

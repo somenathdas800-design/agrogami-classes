@@ -1,0 +1,25 @@
+{
+  "name": "Time Tale Learning × Agragami Classes",
+  "short_name": "Time Tale",
+  "description": "Offline & Online Math & Science tuition in Naihati for Class 1–10 (WBBSE, CBSE & ICSE). Free Chapter 1 notes, animated lessons & batch updates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9fc",
+  "theme_color": "#211157",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

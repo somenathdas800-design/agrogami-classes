@@ -1078,3 +1078,138 @@ body.lang-bn {
   .ttl-app-actions .ttl-btn-glass { width: 100%; }
 }
 
+/* ---------- Universal Login / Sign Up / Account Modal & Links ---------- */
+.ttl-login-btn.is-signed-in {
+  background: rgba(8, 223, 156, 0.16) !important;
+  border-color: rgba(8, 223, 156, 0.45) !important;
+  color: #09241a !important;
+}
+.site-header[data-tone="dark"] .ttl-login-btn.is-signed-in {
+  color: #6ef5c9 !important;
+}
+.ttl-mobile-auth-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.ttl-hero-auth-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #9bb8ad;
+  margin-top: 2px;
+}
+.ttl-hero-auth-link {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #08df9c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ttl-hero-auth-link:hover {
+  color: #7cf7cc;
+}
+
+#auth-modal .modal-dialog {
+  background:
+    radial-gradient(60% 55% at 10% 8%, rgba(8, 223, 156, 0.16), transparent 65%),
+    #06110d;
+  border: 1px solid rgba(161, 184, 178, 0.24);
+  color: #f1f8f5;
+  max-width: 440px;
+}
+#auth-modal .modal-head h3 { color: #ffffff; }
+#auth-modal .modal-head p { color: #a1b8b2; font-size: 13.5px; margin: 3px 0 0; }
+#auth-modal .modal-close {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f8f5;
+}
+#auth-modal .modal-close:hover {
+  background: #08df9c;
+  color: #010704;
+}
+.ttl-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(161, 184, 178, 0.18);
+  margin-bottom: 18px;
+}
+.ttl-auth-tab {
+  border: 0;
+  background: transparent;
+  color: #b8d0c7;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+.ttl-auth-tab.is-active {
+  background: #08df9c;
+  color: #010704;
+}
+#auth-modal .field label { color: #c7dcd4; }
+#auth-modal .field input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(161, 184, 178, 0.26);
+  color: #ffffff;
+}
+#auth-modal .field input:focus {
+  border-color: #08df9c;
+  background: rgba(255, 255, 255, 0.1);
+}
+.ttl-account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(8, 223, 156, 0.1);
+  border: 1px solid rgba(8, 223, 156, 0.26);
+  margin-bottom: 16px;
+}
+.ttl-account-avatar {
+  font-size: 36px;
+  color: #08df9c;
+  flex-shrink: 0;
+}
+.ttl-account-card strong {
+  display: block;
+  color: #ffffff;
+  font-size: 15px;
+  word-break: break-all;
+}
+.ttl-account-card small {
+  display: block;
+  color: #b8d0c7;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.ttl-account-actions {
+  display: grid;
+  gap: 10px;
+}
+.ttl-account-actions .ttl-btn-mint,
+.ttl-account-actions .ttl-btn-glass {
+  width: 100%;
+  justify-content: center;
+}
+@media (max-width: 1024px) {
+  .site-header .nav-actions .ttl-login-btn { display: none; }
+}
+
+

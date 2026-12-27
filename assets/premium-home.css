@@ -59,7 +59,22 @@
   margin: 8px 0 0;
 }
 
-/* ---------- 1. Premium Animated Hero Slider ---------- */
+/* ---------- Scroll Progress Hairline ---------- */
+.ttl-scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 9999;
+  pointer-events: none;
+  background: linear-gradient(90deg, #08df9c 0%, #18d770 50%, #a1e8cd 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px rgba(8, 223, 156, 0.55);
+}
+
+/* ---------- 1. Unique 3D Perspective Animated Hero Slider ---------- */
 .ttl-hero-wrap {
   padding: 14px 14px 0;
   max-width: 1480px;
@@ -69,11 +84,13 @@
   position: relative;
   border-radius: 30px;
   overflow: hidden;
-  min-height: clamp(500px, 78svh, 690px);
+  min-height: clamp(520px, 78svh, 700px);
   background: #010704;
-  border: 1px solid rgba(161, 184, 178, 0.18);
-  box-shadow: 0 30px 75px -28px rgba(1, 7, 4, 0.65);
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  box-shadow: 0 32px 80px -28px rgba(1, 7, 4, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   touch-action: pan-y;
+  perspective: 1400px;
+  transform-style: preserve-3d;
 }
 .ttl-slider-grid-bg {
   position: absolute;
@@ -84,6 +101,43 @@
     linear-gradient(to right, rgba(161, 184, 178, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(161, 184, 178, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, #000 35%, transparent 100%);
+}
+/* Subtle ambient rotating Blender-studio geometry rings */
+.ttl-hero-orbit {
+  position: absolute;
+  right: -120px;
+  top: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  border: 1px dashed rgba(8, 223, 156, 0.16);
+  pointer-events: none;
+  z-index: 2;
+  animation: ttlOrbitSpin 38s linear infinite;
+}
+.ttl-hero-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(161, 184, 178, 0.09);
+}
+.ttl-hero-orbit::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #08df9c;
+  box-shadow: 0 0 18px #08df9c;
+}
+@keyframes ttlOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 .ttl-slide {
   position: absolute;
@@ -92,33 +146,41 @@
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(20px, 3vw, 44px);
   align-items: center;
-  padding: clamp(90px, 11vh, 118px) clamp(24px, 4.8vw, 68px) 78px;
+  padding: clamp(92px, 11vh, 118px) clamp(24px, 4.8vw, 68px) 90px;
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.02);
+  transform: translate3d(6%, 0, -120px) rotateY(-8deg) scale(0.95);
+  transform-origin: center center;
+  backface-visibility: hidden;
   transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.92s cubic-bezier(0.16, 1, 0.3, 1),
               visibility 0.72s ease;
   background:
-    radial-gradient(56% 68% at 82% 48%, rgba(8, 223, 156, 0.2), rgba(14, 77, 55, 0.44) 50%, transparent 74%),
+    radial-gradient(56% 68% at 82% 48%, rgba(8, 223, 156, 0.22), rgba(14, 77, 55, 0.46) 50%, transparent 74%),
     radial-gradient(48% 58% at 8% 8%, rgba(24, 215, 112, 0.16), transparent 68%),
     linear-gradient(155deg, #0b2219 0%, #050f0b 52%, #010704 100%);
   z-index: 1;
 }
+.ttl-slide.is-prev {
+  transform: translate3d(-6%, 0, -120px) rotateY(8deg) scale(0.95);
+}
+.ttl-slide.is-next {
+  transform: translate3d(6%, 0, -120px) rotateY(-8deg) scale(0.95);
+}
 .ttl-slide.is-active {
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
   z-index: 3;
 }
 .ttl-slide-copy {
   display: grid;
   gap: 16px;
   color: #f1f8f5;
-  transform: translateY(18px);
+  transform: translateY(22px);
   opacity: 0;
-  transition: transform 0.72s cubic-bezier(0.19, 1, 0.22, 1) 0.1s,
-              opacity 0.65s ease 0.1s;
+  transition: transform 0.76s cubic-bezier(0.19, 1, 0.22, 1) 0.12s,
+              opacity 0.65s ease 0.12s;
 }
 .ttl-slide.is-active .ttl-slide-copy {
   transform: translateY(0);
@@ -225,20 +287,21 @@
   transform: translateY(-2px);
 }
 
-/* Slide Visual Frame with Ken-Burns subtle zoom */
+/* Slide Visual Frame with Ken-Burns zoom + pointer 3D parallax tilt */
 .ttl-slide-frame {
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(161, 184, 178, 0.26);
+  border: 1px solid rgba(161, 184, 178, 0.28);
   background: #07120d;
-  box-shadow: 0 28px 64px -22px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 32px 72px -22px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(8, 223, 156, 0.08);
   aspect-ratio: 16 / 10;
-  transform: translateY(14px) scale(0.97);
-  transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.12s;
+  transform: perspective(1000px) translateY(14px) scale(0.96) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  will-change: transform;
 }
 .ttl-slide.is-active .ttl-slide-frame {
-  transform: translateY(0) scale(1);
+  transform: perspective(1000px) translateY(0) scale(1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 .ttl-slide-frame img {
   width: 100%;
@@ -271,7 +334,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(120deg, transparent 32%, rgba(8, 223, 156, 0.16) 50%, transparent 68%);
+  background: linear-gradient(120deg, transparent 32%, rgba(8, 223, 156, 0.18) 50%, transparent 68%);
   transform: translateX(-115%);
 }
 .ttl-slide.is-active .ttl-slide-sheen {
@@ -281,7 +344,7 @@
   to { transform: translateX(125%); }
 }
 
-/* Slider Controls Bar (Dots with animated progress + Arrows) */
+/* Slider Controls Bar (Labeled topic progress tabs + Pause + Arrows) */
 .ttl-slider-controls {
   position: absolute;
   left: clamp(24px, 4.8vw, 68px);
@@ -296,34 +359,52 @@
 .ttl-slider-dots {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 20px;
+  flex-wrap: nowrap;
 }
 .ttl-slider-dot {
   position: relative;
-  width: 34px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: auto;
+  min-width: 68px;
   border: 0;
-  padding: 0;
+  padding: 2px 4px 2px 0;
+  background: transparent;
   cursor: pointer;
-  transition: width 0.3s ease, background-color 0.25s ease;
+  color: rgba(161, 184, 178, 0.72);
+  transition: min-width 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 }
 .ttl-slider-dot.is-active {
-  width: 58px;
-  background: rgba(255, 255, 255, 0.32);
+  min-width: 102px;
+  color: #ffffff;
+}
+.ttl-dot-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ttl-dot-track {
+  position: relative;
+  width: 100%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
 }
 .ttl-slider-dot-fill {
   position: absolute;
   inset: 0;
   width: 0%;
-  background: #08df9c;
+  background: linear-gradient(90deg, #08df9c 0%, #47f0b8 100%);
   border-radius: inherit;
 }
 .ttl-slider-dot.is-active .ttl-slider-dot-fill {
-  animation: ttlDotFill 5.5s linear forwards;
+  animation: ttlDotFill 5.8s linear forwards;
 }
 .ttl-slider-shell.is-paused .ttl-slider-dot.is-active .ttl-slider-dot-fill {
   animation-play-state: paused;
@@ -342,19 +423,20 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(161, 184, 178, 0.32);
-  background: rgba(7, 17, 13, 0.56);
+  background: rgba(7, 17, 13, 0.62);
   backdrop-filter: blur(8px);
   color: #f1f8f5;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
 }
 .ttl-arrow-btn:hover {
   background: #08df9c;
   border-color: #08df9c;
   color: #010704;
+  transform: translateY(-1px);
 }
 .ttl-slide-counter {
   font-size: 12px;
@@ -374,6 +456,7 @@
 }
 .ttl-hub-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -386,10 +469,22 @@
               border-color 0.3s ease,
               box-shadow 0.35s ease;
 }
+.ttl-hub-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), rgba(8, 223, 156, 0.14), transparent 70%);
+  transition: opacity 0.28s ease;
+}
 .ttl-hub-card:hover {
   transform: translateY(-6px);
   border-color: #08df9c;
   box-shadow: 0 22px 44px -20px rgba(1, 7, 4, 0.16);
+}
+.ttl-hub-card:hover::before {
+  opacity: 1;
 }
 .ttl-hub-top {
   display: flex;
@@ -664,14 +759,19 @@
 @media (max-width: 640px) {
   .ttl-hero-wrap { padding: 10px 8px 0; }
   .ttl-container { padding: 0 14px; }
-  .ttl-slider-shell { border-radius: 22px; min-height: 700px; }
-  .ttl-slide { padding: 80px 18px 92px; gap: 20px; }
+  .ttl-slider-shell { border-radius: 22px; min-height: 710px; }
+  .ttl-hero-orbit { width: 320px; height: 320px; right: -120px; top: -110px; }
+  .ttl-slide { padding: 80px 18px 98px; gap: 20px; }
   .ttl-slide-title { font-size: clamp(1.72rem, 7.6vw, 2.25rem); }
   .ttl-slide-actions .ttl-btn-mint,
   .ttl-slide-actions .ttl-btn-glass { flex: 1 1 100%; }
   .ttl-slider-controls { left: 18px; right: 18px; bottom: 16px; gap: 10px; }
-  .ttl-slider-dot { width: 22px; }
-  .ttl-slider-dot.is-active { width: 40px; }
+  .ttl-slider-dots { gap: 8px; }
+  .ttl-slider-dot { width: 22px; min-width: 0; gap: 0; padding: 0; }
+  .ttl-slider-dot.is-active { width: 40px; min-width: 0; }
+  .ttl-dot-label { display: none; }
+  .ttl-dot-track { height: 5px; }
+  .ttl-arrow-btn { width: 36px; height: 36px; }
   .ttl-hub-grid { grid-template-columns: 1fr; }
   .ttl-loc-shell, .ttl-cta-shell { border-radius: 22px; padding: 22px 18px; }
   .ttl-cta-actions .ttl-btn-mint,
@@ -683,6 +783,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ttl-slide, .ttl-slide-copy, .ttl-slide-frame, .ttl-slide-frame img { transition: none !important; }
   .ttl-slider-dot.is-active .ttl-slider-dot-fill,
-  .ttl-slide.is-active .ttl-slide-sheen { animation: none !important; }
+  .ttl-slide.is-active .ttl-slide-sheen,
+  .ttl-hero-orbit { animation: none !important; }
   .ttl-slider-dot.is-active .ttl-slider-dot-fill { width: 100%; }
 }

@@ -1,5 +1,7 @@
 .git
 .github
+.wrangler
+brand-spec.md
 CLOUDFLARE_DEPLOY.md
 wrangler.toml
 .assetsignore

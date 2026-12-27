@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Batches &amp; Google Map | Time Tale Learning × Agragami Classes, Naihati</title>
+  <meta name="description" content="Check active offline batch timings for Class 1–10 (WBBSE, CBSE, ICSE) at City Plaza, B Block T3, Naihati. Fee-paid offline students get all online notes and chapters free.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-base="../" data-page="offline">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Offline Batches</span></nav>
+        <p class="eyebrow">Naihati Center · Max 10–15 Students per Batch</p>
+        <h1>Offline Batches &amp; Center Location</h1>
+        <p>Personal-attention classroom coaching in Naihati with 3D visual concepts, weekly tests, and full free access to all online notes &amp; chapters whenever your monthly fee is paid.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Schedule</p>
+            <h2>Current Active Batches</h2>
+            <p>Batch timings update automatically from our center schedule. Book a free demo seat for your class.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-lead data-lead-mode="Offline">
+            <i class="fa-solid fa-paper-plane"></i> Book Free Demo Seat
+          </button>
+        </div>
+
+        <div class="batch-grid" id="offline-batches-grid">
+          <div class="empty-state"><b>Loading batch schedule...</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="lead-panel">
+          <div class="map-card">
+            <iframe
+              class="map-frame"
+              title="Time Tale Learning Naihati Center Google Map"
+              src="https://maps.google.com/maps?q=City%20Plaza%20Naihati%20West%20Bengal%20743165&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+            <div class="map-info">
+              <h3>Center Address</h3>
+              <p><strong>Time Tale Learning × Agragami Classes</strong><br>City Plaza, B Block T3, Near Kinesis Knee Clinic<br>Naihati, West Bengal 743165</p>
+              <div class="map-actions">
+                <a class="btn btn-brand btn-sm" href="https://share.google/NYFj6EHA3qu4VUEA6" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-diamond-turn-right"></i> Open Google Map
+                </a>
+                <button type="button" class="btn btn-wa btn-sm" data-share-location>
+                  <i class="fa-solid fa-share-nodes"></i> Share Location
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-address>
+                  <i class="fa-regular fa-copy"></i> Copy Address
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Reserve an Offline Demo Seat</h3>
+            <p class="form-sub">Fill in your details and we'll confirm your exact Naihati batch timing by call or WhatsApp.</p>
+            <div id="offline-lead-mount"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Offline Student Advantage</p>
+            <h2>What Is Included When You Join Offline</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>All Online Chapters Free</h3>
+            <p>When your monthly offline fee is marked Paid, Chapter 1 through the full syllabus opens free online — zero extra charge.</p>
+          </article>
+          <article class="card">
+            <h3>3D Visual Classroom</h3>
+            <p>Math &amp; Science topics are taught using animated simulations and step-by-step interactive slides instead of rote memorization.</p>
+          </article>
+          <article class="card">
+            <h3>Monthly Parent Updates</h3>
+            <p>Small batch size ensures every student gets homework checked, weekly practice tests, and clear parent progress updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const mount = document.getElementById("offline-lead-mount");
+      if (mount && window.TTL) {
+        mount.innerHTML = window.TTL.buildLeadFormHtml("offline-lead");
+        window.TTL.wireLeadForm(
+          document.getElementById("offline-lead-form"),
+          document.getElementById("offline-lead-msg"),
+          document.getElementById("offline-lead-submit"),
+          "Offline"
+        );
+      }
+      try {
+        const batches = await window.TTL.loadActiveBatches();
+        window.TTL.renderBatchCards(document.getElementById("offline-batches-grid"), batches);
+      } catch {
+        window.TTL.renderBatchCards(document.getElementById("offline-batches-grid"), []);
+      }
+    });
+  </script>
+</body>
+</html>

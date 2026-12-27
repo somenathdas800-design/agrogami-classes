@@ -1,0 +1,470 @@
+/* Time Tale Learning × Agragami Classes — Shared Client Logic */
+(function () {
+  const CFG = window.TTL_CONFIG;
+  if (!CFG) return;
+
+  const SESSION_KEY = "ttl_supabase_session_v1";
+
+  function readSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (s && s.expires_at && Date.now() / 1000 > s.expires_at - 30) {
+        localStorage.removeItem(SESSION_KEY);
+        return null;
+      }
+      return s;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveSession(data) {
+    try {
+      if (!data) localStorage.removeItem(SESSION_KEY);
+      else localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+    } catch {}
+  }
+
+  function authHeaders(extra) {
+    const h = Object.assign({ apikey: CFG.SUPABASE_PUBLISHABLE_KEY }, extra || {});
+    const s = readSession();
+    if (s && s.access_token) h.Authorization = "Bearer " + s.access_token;
+    return h;
+  }
+
+  async function sbRest(path, opts) {
+    const res = await fetch(CFG.SUPABASE_URL + path, Object.assign({}, opts, {
+      headers: authHeaders((opts && opts.headers) || {})
+    }));
+    const text = await res.text();
+    let json = null;
+    try { json = text ? JSON.parse(text) : null; } catch { json = text; }
+    if (!res.ok) {
+      const msg = (json && (json.message || json.error_description || json.error)) || ("Request failed (" + res.status + ")");
+      throw new Error(msg);
+    }
+    return json;
+  }
+
+  async function sbRpc(name, body) {
+    return sbRest("/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+  }
+
+  async function sbSignIn(email, password) {
+    const res = await fetch(CFG.SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: {
+        apikey: CFG.SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.access_token) {
+      throw new Error(data.error_description || data.msg || data.message || "Invalid email or password.");
+    }
+    const expires_at = data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600));
+    saveSession({
+      access_token: data.access_token,
+      user: data.user || { email },
+      expires_at
+    });
+    return readSession();
+  }
+
+  function sbSignOut() {
+    saveSession(null);
+  }
+
+  function waUrl(message) {
+    return "https://wa.me/" + CFG.PHONE_RAW + "?text=" + encodeURIComponent(message || "Hello, I want to know about Offline Batches / Online Classes at Time Tale Learning.");
+  }
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function copyText(text, btn, okLabel) {
+    const done = function () {
+      if (!btn) return;
+      const prev = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + (okLabel || "Copied!");
+      setTimeout(function () { btn.innerHTML = prev; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+      done();
+    }
+  }
+
+  function shareLocation(btn) {
+    const shareText = CFG.BRAND + " (" + CFG.SUB_BRAND + ")\nAddress: " + CFG.ADDRESS + "\nGoogle Maps: " + CFG.MAP_SHARE_URL;
+    if (navigator.share) {
+      navigator.share({ title: CFG.BRAND + " — Naihati Center Location", text: shareText, url: CFG.MAP_SHARE_URL }).catch(function () {});
+    } else {
+      window.open(waUrl(shareText), "_blank", "noopener,noreferrer");
+      if (btn) copyText(CFG.MAP_SHARE_URL, btn, "Link Shared");
+    }
+  }
+
+  /* ---------- Build shared Header & Footer ---------- */
+  function basePath() {
+    return document.body.getAttribute("data-base") || "./";
+  }
+
+  function activePage() {
+    return document.body.getAttribute("data-page") || "home";
+  }
+
+  function injectChrome() {
+    const base = basePath();
+    const page = activePage();
+    const navItems = [
+      { id: "home", label: "Home", href: base + "index.html" },
+      { id: "offline", label: "Offline Batches", href: base + "offline-batches/" },
+      { id: "notes", label: "Important Notes & PYQ", href: base + "notes/" },
+      { id: "fees", label: "Fees", href: base + "fees/" },
+      { id: "contact", label: "Contact", href: base + "contact/" }
+    ];
+
+    const headerMount = document.getElementById("site-header-mount");
+    if (headerMount) {
+      const linksHtml = navItems.map(function (it) {
+        return '<a href="' + it.href + '"' + (it.id === page ? ' aria-current="page"' : '') + '>' + esc(it.label) + '</a>';
+      }).join("");
+
+      headerMount.innerHTML =
+        '<div class="topbar"><div class="wrap">' +
+          '<span><i class="fa-solid fa-location-dot"></i> ' + esc(CFG.ADDRESS_SHORT) + '</span>' +
+          '<div class="topbar-links">' +
+            '<a href="tel:+' + CFG.PHONE_RAW + '"><i class="fa-solid fa-phone"></i> ' + esc(CFG.PHONE_DISPLAY) + '</a>' +
+            '<a href="' + CFG.MAP_SHARE_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i> Google Map</a>' +
+          '</div>' +
+        '</div></div>' +
+        '<header class="site-header"><div class="wrap nav-inner">' +
+          '<a class="brand" href="' + base + 'index.html">' +
+            '<span class="brand-mark" aria-hidden="true">TT</span>' +
+            '<span class="brand-text"><b>' + esc(CFG.BRAND) + '</b><small>' + esc(CFG.SUB_BRAND) + '</small></span>' +
+          '</a>' +
+          '<nav class="nav-links" aria-label="Primary navigation">' + linksHtml + '</nav>' +
+          '<div class="nav-actions">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
+            '<button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>' +
+          '</div>' +
+        '</div>' +
+        '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">' +
+          linksHtml +
+          '<button type="button" class="btn btn-primary btn-block mobile-cta" data-open-lead><i class="fa-solid fa-paper-plane"></i> Book Free Demo</button>' +
+        '</nav></header>';
+
+      const toggle = document.getElementById("nav-toggle-btn");
+      const mnav = document.getElementById("mobile-nav");
+      if (toggle && mnav) {
+        toggle.addEventListener("click", function () {
+          const open = mnav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+      }
+    }
+
+    const footerMount = document.getElementById("site-footer-mount");
+    if (footerMount) {
+      footerMount.innerHTML =
+        '<footer class="site-footer"><div class="wrap">' +
+          '<div class="footer-grid">' +
+            '<div>' +
+              '<h4>' + esc(CFG.BRAND) + ' × Agragami Classes</h4>' +
+              '<p style="font-size:14px;line-height:1.65;max-width:340px;">3D animated Math &amp; Science tuition for Class 1–10 (WBBSE · CBSE · ICSE) by ' + esc(CFG.TEACHER_NAME) + '.</p>' +
+              '<p style="font-size:13.5px;margin-top:12px;"><i class="fa-solid fa-location-dot" style="color:#fde68a;margin-right:6px;"></i>' + esc(CFG.ADDRESS) + '</p>' +
+            '</div>' +
+            '<div><h4>Pages</h4><ul>' +
+              '<li><a href="' + base + 'index.html">Home</a></li>' +
+              '<li><a href="' + base + 'offline-batches/">Offline Batches &amp; Map</a></li>' +
+              '<li><a href="' + base + 'notes/">Important Notes &amp; PYQ</a></li>' +
+              '<li><a href="' + base + 'fees/">Fees &amp; Plans</a></li>' +
+              '<li><a href="' + base + 'contact/">Contact &amp; Status</a></li>' +
+            '</ul></div>' +
+            '<div><h4>Connect</h4><ul>' +
+              '<li><a href="tel:+' + CFG.PHONE_RAW + '">' + esc(CFG.PHONE_DISPLAY) + '</a></li>' +
+              '<li><a href="' + waUrl() + '" target="_blank" rel="noopener">WhatsApp Chat</a></li>' +
+              '<li><a href="' + CFG.MAP_SHARE_URL + '" target="_blank" rel="noopener">Open Google Maps</a></li>' +
+              '<li><a href="' + CFG.YOUTUBE_URL + '" target="_blank" rel="noopener">YouTube Channel</a></li>' +
+              '<li><a href="' + CFG.INSTAGRAM_URL + '" target="_blank" rel="noopener">Instagram</a></li>' +
+            '</ul></div>' +
+            '<div><h4>Policies &amp; Portal</h4><ul>' +
+              '<li><a href="' + base + 'notes/#account">Student / Teacher Login</a></li>' +
+              '<li><a href="' + base + 'privacy-policy/">Privacy Policy</a></li>' +
+              '<li><a href="' + base + 'terms-and-conditions/">Terms &amp; Conditions</a></li>' +
+              '<li><a href="' + base + 'refund-policy/">Refund Policy</a></li>' +
+            '</ul></div>' +
+          '</div>' +
+          '<div class="footer-bottom">' +
+            '<span>© ' + new Date().getFullYear() + ' ' + esc(CFG.BRAND) + ' × Agragami Classes · Naihati</span>' +
+            '<span>All Classes Ch 1 Free · Offline Fee Paid = Full Access Free</span>' +
+          '</div>' +
+        '</div></footer>' +
+        '<a class="wa-float" href="' + waUrl() + '" target="_blank" rel="noopener" aria-label="Message on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>';
+    }
+  }
+
+  /* ---------- Lead Form Markup & Submit Handler ---------- */
+  function buildLeadFormHtml(prefix) {
+    return (
+      '<form class="form-grid" id="' + prefix + '-form" novalidate>' +
+        '<div class="field">' +
+          '<label>Choose Learning Mode</label>' +
+          '<div class="mode-toggle" data-mode-group>' +
+            '<label class="mode-opt selected"><input type="radio" name="mode" value="Offline" checked><i class="fa-solid fa-school"></i> Offline (Naihati)</label>' +
+            '<label class="mode-opt"><input type="radio" name="mode" value="Online"><i class="fa-solid fa-laptop"></i> Online Class</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><label for="' + prefix + '-name">Student Name *</label><input id="' + prefix + '-name" name="student_name" required placeholder="e.g. Riya Das"></div>' +
+          '<div class="field"><label for="' + prefix + '-phone">Phone / WhatsApp *</label><input id="' + prefix + '-phone" name="phone" type="tel" required inputmode="tel" placeholder="10-digit mobile number"></div>' +
+        '</div>' +
+        '<div class="form-row">' +
+          '<div class="field"><label for="' + prefix + '-class">Class *</label><select id="' + prefix + '-class" name="class_level" required>' +
+            [1,2,3,4,5,6,7,8,9,10].map(function (c) { return '<option value="' + c + '"' + (c === 10 ? ' selected' : '') + '>Class ' + c + '</option>'; }).join("") +
+          '</select></div>' +
+          '<div class="field"><label for="' + prefix + '-board">Board *</label><select id="' + prefix + '-board" name="board" required>' +
+            '<option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option>' +
+          '</select></div>' +
+        '</div>' +
+        '<div class="field"><label for="' + prefix + '-guardian">Parent Name (optional)</label><input id="' + prefix + '-guardian" name="guardian_name" placeholder="Guardian / parent name"></div>' +
+        '<div id="' + prefix + '-msg" class="form-msg" hidden></div>' +
+        '<button type="submit" class="btn btn-primary btn-lg btn-block" id="' + prefix + '-submit"><i class="fa-solid fa-paper-plane"></i> Submit Free Demo Request</button>' +
+      '</form>'
+    );
+  }
+
+  function wireLeadForm(formEl, msgEl, submitBtn, defaultMode) {
+    if (!formEl) return;
+
+    function syncModeUi(mode) {
+      formEl.querySelectorAll(".mode-opt").forEach(function (lbl) {
+        const inp = lbl.querySelector("input");
+        const active = inp && inp.value === mode;
+        if (inp) inp.checked = active;
+        lbl.classList.toggle("selected", active);
+      });
+    }
+
+    if (defaultMode) syncModeUi(defaultMode);
+
+    formEl.querySelectorAll(".mode-opt").forEach(function (lbl) {
+      lbl.addEventListener("click", function () {
+        const inp = lbl.querySelector("input");
+        if (inp) syncModeUi(inp.value);
+      });
+    });
+
+    formEl.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const fd = new FormData(formEl);
+      const student_name = String(fd.get("student_name") || "").trim();
+      const phone = String(fd.get("phone") || "").replace(/\D/g, "");
+      const class_level = Number(fd.get("class_level") || 10);
+      const board = String(fd.get("board") || "WBBSE");
+      const mode = String(fd.get("mode") || "Offline");
+      const guardian_name = String(fd.get("guardian_name") || "").trim();
+
+      if (student_name.length < 2 || phone.length < 10) {
+        msgEl.hidden = false;
+        msgEl.className = "form-msg err";
+        msgEl.textContent = "Please enter the student's name and a valid 10-digit phone number.";
+        return;
+      }
+
+      const prevHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+      msgEl.hidden = true;
+
+      try {
+        const data = await sbRpc("submit_admission_request", {
+          p_student_name: student_name,
+          p_guardian_name: guardian_name || null,
+          p_phone: phone,
+          p_class_level: class_level,
+          p_board: board,
+          p_mode: mode
+        });
+        const code = (data && (data.tracking_code || data.student_code)) || "RECEIVED";
+        const dup = data && data.duplicate;
+        const waMsg = "Hello, I submitted a " + mode + " demo request.\nName: " + student_name + "\nClass: " + class_level + " (" + board + ")\nPhone: " + phone + "\nRef ID: " + code;
+        msgEl.hidden = false;
+        msgEl.className = "form-msg ok";
+        msgEl.innerHTML =
+          (dup ? "We already have your request! " : "Request submitted! ") +
+          "Your Tracking ID: <strong>" + esc(code) + "</strong>. " +
+          '<a href="' + waUrl(waMsg) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800;margin-left:4px;">Send on WhatsApp →</a>';
+        if (!dup) formEl.reset();
+        syncModeUi(mode);
+      } catch (err) {
+        msgEl.hidden = false;
+        msgEl.className = "form-msg err";
+        msgEl.textContent = (err && err.message) || "Could not submit right now. Please message us on WhatsApp.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = prevHtml;
+      }
+    });
+  }
+
+  /* ---------- Popup Modal ---------- */
+  function injectLeadModal() {
+    if (document.getElementById("lead-modal")) return;
+    const div = document.createElement("div");
+    div.innerHTML =
+      '<div class="modal-backdrop" id="lead-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">' +
+        '<div class="modal-dialog">' +
+          '<div class="modal-head">' +
+            '<div><h3 id="lead-modal-title">Book a Free Demo Class</h3><p style="font-size:13.5px;color:var(--ink-muted);margin-top:2px;">Offline Naihati Batch or Online Portal — we will call you back.</p></div>' +
+            '<button type="button" class="modal-close" id="lead-modal-close" aria-label="Close popup">&times;</button>' +
+          '</div>' +
+          buildLeadFormHtml("popup-lead") +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(div.firstElementChild);
+
+    const modal = document.getElementById("lead-modal");
+    const closeBtn = document.getElementById("lead-modal-close");
+    const form = document.getElementById("popup-lead-form");
+    wireLeadForm(form, document.getElementById("popup-lead-msg"), document.getElementById("popup-lead-submit"), "Offline");
+
+    function openModal(mode) {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (mode) {
+        form.querySelectorAll(".mode-opt").forEach(function (lbl) {
+          const inp = lbl.querySelector("input");
+          const active = inp && inp.value === mode;
+          if (inp) inp.checked = active;
+          lbl.classList.toggle("selected", active);
+        });
+      }
+      const firstInput = document.getElementById("popup-lead-name");
+      if (firstInput) setTimeout(function () { firstInput.focus(); }, 60);
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !modal.hidden) closeModal();
+    });
+    document.addEventListener("click", function (ev) {
+      const btn = ev.target.closest("[data-open-lead]");
+      if (btn) {
+        ev.preventDefault();
+        openModal(btn.getAttribute("data-lead-mode") || "Offline");
+      }
+      const copyBtn = ev.target.closest("[data-copy-address]");
+      if (copyBtn) {
+        copyText(CFG.ADDRESS + "\nGoogle Maps: " + CFG.MAP_SHARE_URL, copyBtn, "Address Copied!");
+      }
+      const shareBtn = ev.target.closest("[data-share-location]");
+      if (shareBtn) {
+        shareLocation(shareBtn);
+      }
+    });
+
+    window.TTL = window.TTL || {};
+    window.TTL.openLeadModal = openModal;
+  }
+
+  /* ---------- Public Data Helpers ---------- */
+  async function loadActiveBatches() {
+    return sbRest("/rest/v1/offline_batches?select=class_level,board,batch_name,class_days,class_time,max_students&is_active=eq.true&order=class_level.asc");
+  }
+
+  async function loadReviews() {
+    return sbRest("/rest/v1/parent_reviews?select=parent_name,student_class,board,rating,review_text&is_featured=eq.true&order=created_at.desc&limit=6");
+  }
+
+  function renderBatchCards(container, rows) {
+    if (!container) return;
+    if (!rows || !rows.length) {
+      container.innerHTML = '<div class="empty-state"><b>Offline Batches Open for Class 1–10</b>Call or WhatsApp us for the latest slot timing at our Naihati center.</div>';
+      return;
+    }
+    container.innerHTML = rows.map(function (b) {
+      return (
+        '<article class="batch-card">' +
+          '<div class="batch-card-top">' +
+            '<span class="batch-class">Class ' + esc(b.class_level) + '</span>' +
+            '<span class="badge badge-brand">' + esc(b.board) + '</span>' +
+          '</div>' +
+          '<div class="batch-details">' +
+            '<span><i class="fa-solid fa-users"></i> ' + esc(b.batch_name || "Batch") + ' · Max ' + esc(b.max_students || 15) + ' students</span>' +
+            '<span><i class="fa-regular fa-calendar"></i> ' + esc(b.class_days || "Mon, Wed, Fri") + '</span>' +
+            '<span><i class="fa-regular fa-clock"></i> ' + esc(b.class_time || "Evening Slot") + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn-outline btn-sm btn-block" data-open-lead data-lead-mode="Offline">Reserve Demo Seat</button>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  function renderReviewCards(container, rows) {
+    if (!container || !rows || !rows.length) return;
+    container.innerHTML = rows.slice(0, 3).map(function (r) {
+      const stars = "★".repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+      return (
+        '<article class="review-card">' +
+          '<div class="stars" aria-label="' + stars.length + ' out of 5 stars">' + stars + '</div>' +
+          '<p class="review-text">“' + esc(r.review_text) + '”</p>' +
+          '<div class="review-author"><b>' + esc(r.parent_name) + '</b><small>' + esc(r.student_class) + ' · ' + esc(r.board) + '</small></div>' +
+        '</article>'
+      );
+    }).join("");
+  }
+
+  window.TTL = {
+    config: CFG,
+    esc: esc,
+    waUrl: waUrl,
+    sbRest: sbRest,
+    sbRpc: sbRpc,
+    sbSignIn: sbSignIn,
+    sbSignOut: sbSignOut,
+    readSession: readSession,
+    buildLeadFormHtml: buildLeadFormHtml,
+    wireLeadForm: wireLeadForm,
+    loadActiveBatches: loadActiveBatches,
+    loadReviews: loadReviews,
+    renderBatchCards: renderBatchCards,
+    renderReviewCards: renderReviewCards
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    injectChrome();
+    injectLeadModal();
+  });
+})();

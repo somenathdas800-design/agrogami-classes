@@ -141,10 +141,10 @@
     const page = activePage();
     const navItems = [
       { id: "home", label: "Home", href: base + "index.html" },
-      { id: "offline", label: "Offline Batches", href: base + "offline-batches/" },
-      { id: "notes", label: "Important Notes & PYQ", href: base + "notes/" },
+      { id: "offline", label: "Batches", href: base + "offline-batches/" },
+      { id: "notes", label: "Notes & PYQ", href: base + "notes/" },
       { id: "fees", label: "Fees", href: base + "fees/" },
-      { id: "contact", label: "Contact", href: base + "contact/" }
+      { id: "location", label: "Location", href: base + "location/" }
     ];
 
     const headerMount = document.getElementById("site-header-mount");
@@ -219,13 +219,15 @@
             '<div>' +
               '<h4>' + esc(CFG.BRAND) + ' × Agragami Classes</h4>' +
               '<p style="font-size:14px;line-height:1.65;max-width:340px;">3D animated Math &amp; Science tuition for Class 1–10 (WBBSE · CBSE · ICSE) by ' + esc(CFG.TEACHER_NAME) + '.</p>' +
-              '<p style="font-size:13.5px;margin-top:12px;"><i class="fa-solid fa-location-dot" style="color:#fde68a;margin-right:6px;"></i>' + esc(CFG.ADDRESS) + '</p>' +
+              '<p style="font-size:13.5px;margin-top:12px;"><i class="fa-solid fa-location-dot" style="color:#0d7a55;margin-right:6px;"></i>' + esc(CFG.ADDRESS) + '</p>' +
             '</div>' +
             '<div><h4>Pages</h4><ul>' +
               '<li><a href="' + base + 'index.html">Home</a></li>' +
-              '<li><a href="' + base + 'offline-batches/">Offline Batches &amp; Map</a></li>' +
+              '<li><a href="' + base + 'offline-batches/">Offline Batches</a></li>' +
               '<li><a href="' + base + 'notes/">Important Notes &amp; PYQ</a></li>' +
-              '<li><a href="' + base + 'fees/">Fees &amp; Plans</a></li>' +
+              '<li><a href="' + base + 'fees/">Fixed Fees</a></li>' +
+              '<li><a href="' + base + 'location/">Location &amp; Map</a></li>' +
+              '<li><a href="' + base + 'reviews/">Reviews &amp; Gallery</a></li>' +
               '<li><a href="' + base + 'contact/">Contact &amp; Status</a></li>' +
             '</ul></div>' +
             '<div><h4>Connect</h4><ul>' +

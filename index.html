@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./assets/home-stage.css">
   <link rel="stylesheet" href="./assets/theme-zebeyond.css">
   <link rel="stylesheet" href="./assets/premium-home.css">
+  <link rel="stylesheet" href="./assets/science-3d.css">
 </head>
 <body data-base="./" data-page="home">
   <div id="site-header-mount"></div>
@@ -27,6 +28,7 @@
     <section class="ttl-hero-wrap" data-nav-tone="dark" aria-label="Featured highlights slider">
       <div class="ttl-slider-shell" id="ttl-hero-slider" tabindex="0">
         <div class="ttl-slider-grid-bg" aria-hidden="true"></div>
+        <div class="ttl-hero-orbit" aria-hidden="true"></div>
 
         <!-- Slide 1: Official Banner -->
         <article class="ttl-slide is-active" aria-hidden="false">
@@ -131,13 +133,26 @@
         <!-- Slider Controls -->
         <div class="ttl-slider-controls">
           <div class="ttl-slider-dots" role="tablist" aria-label="Choose slide">
-            <button type="button" class="ttl-slider-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1"><span class="ttl-slider-dot-fill"></span></button>
-            <button type="button" class="ttl-slider-dot" role="tab" aria-selected="false" aria-label="Slide 2"><span class="ttl-slider-dot-fill"></span></button>
-            <button type="button" class="ttl-slider-dot" role="tab" aria-selected="false" aria-label="Slide 3"><span class="ttl-slider-dot-fill"></span></button>
-            <button type="button" class="ttl-slider-dot" role="tab" aria-selected="false" aria-label="Slide 4"><span class="ttl-slider-dot-fill"></span></button>
+            <button type="button" class="ttl-slider-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Welcome">
+              <span class="ttl-dot-label">01 Banner</span>
+              <span class="ttl-dot-track"><span class="ttl-slider-dot-fill"></span></span>
+            </button>
+            <button type="button" class="ttl-slider-dot" role="tab" aria-selected="false" aria-label="Slide 2: Offline Batches">
+              <span class="ttl-dot-label">02 Batches</span>
+              <span class="ttl-dot-track"><span class="ttl-slider-dot-fill"></span></span>
+            </button>
+            <button type="button" class="ttl-slider-dot" role="tab" aria-selected="false" aria-label="Slide 3: Free Chapter 1">
+              <span class="ttl-dot-label">03 Free Ch 1</span>
+              <span class="ttl-dot-track"><span class="ttl-slider-dot-fill"></span></span>
+            </button>
+            <button type="button" class="ttl-slider-dot" role="tab" aria-selected="false" aria-label="Slide 4: Fixed Fees">
+              <span class="ttl-dot-label">04 Fees</span>
+              <span class="ttl-dot-track"><span class="ttl-slider-dot-fill"></span></span>
+            </button>
           </div>
           <div class="ttl-slider-arrows">
             <span class="ttl-slide-counter" id="ttl-slide-counter">01 / 04</span>
+            <button type="button" class="ttl-arrow-btn" id="ttl-slide-pause" aria-label="Pause slides" aria-pressed="false"><i class="fa-solid fa-pause"></i></button>
             <button type="button" class="ttl-arrow-btn" id="ttl-slide-prev" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
             <button type="button" class="ttl-arrow-btn" id="ttl-slide-next" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
           </div>
@@ -145,7 +160,96 @@
       </div>
     </section>
 
-    <!-- 2. Simple 4-Card Navigation Hub (Everything split cleanly into sub-pages!) -->
+    <!-- 2. Interactive 3D Concept Lab (Physics · Biology · Math পরিমিতি & Illusion) -->
+    <section class="ttl-lab-section" data-nav-tone="light" id="ttl-science-lab" aria-label="Interactive 3D Science and Math Concept Lab">
+      <div class="ttl-container">
+        <div class="ttl-lab-frame reveal">
+          <div class="ttl-lab-top">
+            <div>
+              <span class="ttl-kicker ttl-kicker-light"><i class="fa-solid fa-cube"></i> Interactive 3D Lab · Drag to Rotate</span>
+              <h2 class="ttl-lab-title">See Physics, Biology &amp; Math come alive</h2>
+              <p class="ttl-lab-sub">Real formula-driven 3D animations just like we teach inside our Naihati projector classroom.</p>
+            </div>
+            <div class="ttl-lab-tabs" role="tablist" aria-label="Choose 3D subject">
+              <span class="ttl-lab-tab-indicator" aria-hidden="true"></span>
+              <button type="button" class="ttl-lab-tab is-active" role="tab" aria-selected="true" data-topic="physics">
+                <i class="fa-solid fa-atom"></i> Physics
+              </button>
+              <button type="button" class="ttl-lab-tab" role="tab" aria-selected="false" data-topic="biology">
+                <i class="fa-solid fa-dna"></i> Biology
+              </button>
+              <button type="button" class="ttl-lab-tab" role="tab" aria-selected="false" data-topic="math">
+                <i class="fa-solid fa-shapes"></i> Math
+              </button>
+            </div>
+          </div>
+
+          <div class="ttl-lab-grid">
+            <div class="ttl-lab-stage" id="ttl-lab-stage">
+              <span class="ttl-lab-corner ttl-lab-corner-tl" aria-hidden="true"></span>
+              <span class="ttl-lab-corner ttl-lab-corner-tr" aria-hidden="true"></span>
+              <span class="ttl-lab-corner ttl-lab-corner-bl" aria-hidden="true"></span>
+              <span class="ttl-lab-corner ttl-lab-corner-br" aria-hidden="true"></span>
+
+              <div class="ttl-lab-stage-hud">
+                <span class="ttl-lab-badge">
+                  <span class="ttl-lab-badge-dot" aria-hidden="true"></span>
+                  <span id="ttl-lab-badge-text">Physics 3D · Gas Chamber</span>
+                </span>
+                <div class="ttl-lab-stage-actions">
+                  <button type="button" class="ttl-lab-icon-btn" id="ttl-lab-play" aria-label="Pause 3D animation">
+                    <i class="fa-solid fa-pause"></i>
+                  </button>
+                  <button type="button" class="ttl-lab-icon-btn" id="ttl-lab-reset" aria-label="Reset 3D view">
+                    <i class="fa-solid fa-rotate-left"></i>
+                  </button>
+                </div>
+              </div>
+
+              <canvas class="ttl-lab-canvas" id="ttl-lab-canvas" aria-label="Interactive 3D scientific simulation canvas"></canvas>
+
+              <div class="ttl-lab-stage-foot">
+                <span class="ttl-lab-hint"><i class="fa-solid fa-hand-pointer"></i> Drag or swipe to orbit 360°</span>
+                <span class="ttl-lab-axis-chip" id="ttl-lab-axis">Y 32° · Drag to Orbit</span>
+              </div>
+            </div>
+
+            <aside class="ttl-lab-hud" aria-live="polite">
+              <div class="ttl-lab-hud-head">
+                <span class="ttl-lab-chapter-tag" id="ttl-lab-chapter">Physical Science · Class 9–10</span>
+                <h3 class="ttl-lab-topic-title" id="ttl-lab-topic-title">Boyle’s &amp; Charles’s Law</h3>
+                <p class="ttl-lab-topic-desc" id="ttl-lab-topic-desc">Compress the 3D piston to watch gas collisions rise. Smaller volume = higher pressure at constant temperature.</p>
+              </div>
+
+              <div class="ttl-lab-submodes" id="ttl-lab-submodes"></div>
+
+              <div class="ttl-lab-formula-box">
+                <div class="ttl-lab-formula-main" id="ttl-lab-formula">P = (n·R·T) / V → PV = const</div>
+                <div class="ttl-lab-metrics" id="ttl-lab-metrics"></div>
+              </div>
+
+              <div class="ttl-lab-controls" id="ttl-lab-controls"></div>
+
+              <div class="ttl-lab-cta-row">
+                <a class="ttl-btn-mint" id="ttl-lab-learn-link" href="./notes/">
+                  <i class="fa-solid fa-unlock"></i> Try Ch 1 Free
+                </a>
+                <button type="button" class="ttl-btn-glass" data-open-lead data-lead-mode="Offline">
+                  Book Demo
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <div class="ttl-lab-progress-bar">
+            <div class="ttl-lab-legend" id="ttl-lab-legend"></div>
+            <span>60fps Studio Canvas · Zero heavy plugins</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Simple 4-Card Navigation Hub (Everything split cleanly into sub-pages!) -->
     <section class="ttl-section" data-nav-tone="light">
       <div class="ttl-container">
         <div class="ttl-section-heading reveal">
@@ -297,5 +401,6 @@
   <script src="./assets/editorial.js"></script>
   <script src="./assets/home-stage.js"></script>
   <script src="./assets/premium-slider.js"></script>
+  <script src="./assets/science-3d.js"></script>
 </body>
 </html>

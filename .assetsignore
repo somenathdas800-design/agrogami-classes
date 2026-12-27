@@ -1,0 +1,5 @@
+.git
+.github
+CLOUDFLARE_DEPLOY.md
+wrangler.toml
+.assetsignore

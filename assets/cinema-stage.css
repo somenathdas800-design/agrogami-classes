@@ -1,0 +1,765 @@
+/* ==========================================================================
+   Time Tale Learning × Agragami Classes — Remotion × Manim Auto-Cinema
+   & High-Converting Offline/Online Student Funnel CSS
+   Pure semantic `.ttl-*` classes · ZeBeyond Pine-Obsidian & Electric Mint.
+   ========================================================================== */
+
+/* ---------- Band 1: Full-Stage Universe & Science Cinema Hero ---------- */
+.ttl-cine-hero {
+  position: relative;
+  min-height: clamp(580px, 88svh, 780px);
+  margin: 12px 12px 0;
+  border-radius: 30px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  padding: clamp(96px, 12vh, 126px) clamp(24px, 5vw, 72px) 84px;
+  background:
+    radial-gradient(56% 70% at 72% 46%, rgba(8, 223, 156, 0.16), rgba(14, 77, 55, 0.36) 44%, transparent 72%),
+    radial-gradient(48% 54% at 10% 10%, rgba(24, 215, 112, 0.14), transparent 65%),
+    linear-gradient(155deg, #071912 0%, #030b08 52%, #010503 100%);
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  box-shadow: 0 34px 86px -30px rgba(1, 7, 4, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  max-width: 1480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ttl-cine-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(161, 184, 178, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(161, 184, 178, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 80% at 62% 48%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 62% 48%, #000 32%, transparent 100%);
+}
+
+.ttl-cine-copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 18px;
+  color: #f1f8f5;
+  max-width: 560px;
+}
+
+.ttl-cine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.34);
+  color: #6ef5c9;
+}
+
+.ttl-cine-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #08df9c;
+  box-shadow: 0 0 10px #08df9c;
+  animation: ttlCinePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ttlCinePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.75); opacity: 0.5; }
+}
+
+.ttl-cine-title {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(2.15rem, 4.45vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.ttl-cine-sub {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.56;
+  color: #bad3c9;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+
+.ttl-cine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.ttl-cine-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9bb8ad;
+}
+
+.ttl-cine-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ttl-cine-trust i {
+  color: #08df9c;
+  font-size: 12px;
+}
+
+/* Right Cinema Stage — Pure auto-playing Manim × Remotion viewport */
+.ttl-cine-visual {
+  position: relative;
+  z-index: 2;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  min-height: 360px;
+  background:
+    radial-gradient(56% 56% at 50% 48%, rgba(8, 223, 156, 0.12), rgba(7, 25, 18, 0.25) 56%, transparent 80%),
+    rgba(2, 9, 6, 0.72);
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  box-shadow: 0 32px 68px -26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: perspective(1200px) rotateX(var(--cx-rx, 0deg)) rotateY(var(--cx-ry, 0deg));
+}
+
+.ttl-cine-visual:hover {
+  border-color: rgba(8, 223, 156, 0.45);
+}
+
+.ttl-cine-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle top topic pill inside cinema canvas (purely informational) */
+.ttl-cine-topic-chip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(2, 10, 7, 0.76);
+  border: 1px solid rgba(161, 184, 178, 0.24);
+  backdrop-filter: blur(12px);
+  color: #e8f1ed;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ttl-cine-topic-chip i {
+  color: #08df9c;
+}
+
+.ttl-cine-formula-pill {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.3);
+  backdrop-filter: blur(12px);
+  color: #6ef5c9;
+  font-family: 'Geist', 'Sora', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.ttl-cine-caption-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(2, 10, 7, 0.72);
+  border: 1px solid rgba(161, 184, 178, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.ttl-cine-caption-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ttl-cine-caption-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #d7eae3;
+  margin: 0;
+}
+
+.ttl-cine-caption-idx {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6ef5c9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Minimal Remotion-style auto timeline bar (hoverable segments, no ugly buttons!) */
+.ttl-cine-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ttl-cine-seg {
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+.ttl-cine-seg-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #08df9c, #7cf7cc);
+  transition: width 0.12s linear;
+}
+
+.ttl-cine-seg.is-done .ttl-cine-seg-fill {
+  width: 100%;
+}
+
+/* ---------- Band 2: 3-Step Visual Journey with Lottie ---------- */
+.ttl-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ttl-step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 24px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #dce3df;
+  box-shadow: 0 8px 26px -14px rgba(1, 7, 4, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.35s ease;
+}
+
+.ttl-step-card:hover {
+  transform: translateY(-6px);
+  border-color: #08df9c;
+  box-shadow: 0 24px 48px -22px rgba(1, 7, 4, 0.16);
+}
+
+.ttl-step-media {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ttl-step-lottie {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  background: #edf5f1;
+  border: 1px solid #d5e5dd;
+  padding: 6px;
+  flex-shrink: 0;
+}
+
+.ttl-step-num {
+  font-family: 'Geist', 'Sora', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: #cfe0d8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttl-step-card h3 {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #07120d;
+}
+
+.ttl-step-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.54;
+  color: #3f574e;
+  flex: 1;
+}
+
+.ttl-step-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d7a55;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  width: fit-content;
+}
+
+/* ---------- Band 3: Offline & Online Student Admission Funnel ---------- */
+.ttl-funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ttl-funnel-card {
+  position: relative;
+  border-radius: 28px;
+  padding: clamp(24px, 3.4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.ttl-funnel-card:hover {
+  transform: translateY(-5px);
+}
+
+.ttl-funnel-offline {
+  background:
+    radial-gradient(62% 72% at 92% 8%, rgba(8, 223, 156, 0.24), transparent 62%),
+    linear-gradient(155deg, #0b261c 0%, #05110c 58%, #010704 100%);
+  border: 1px solid rgba(8, 223, 156, 0.3);
+  box-shadow: 0 28px 66px -26px rgba(1, 7, 4, 0.62);
+  color: #f1f8f5;
+}
+
+.ttl-funnel-online {
+  background: #ffffff;
+  border: 1.5px solid #c9dcd3;
+  box-shadow: 0 18px 46px -26px rgba(1, 7, 4, 0.14);
+  color: #07120d;
+}
+
+.ttl-funnel-online:hover {
+  border-color: #08df9c;
+  box-shadow: 0 26px 56px -24px rgba(1, 7, 4, 0.18);
+}
+
+.ttl-funnel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ttl-funnel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.ttl-funnel-offline .ttl-funnel-badge {
+  background: rgba(8, 223, 156, 0.16);
+  color: #6ef5c9;
+  border: 1px solid rgba(8, 223, 156, 0.34);
+}
+
+.ttl-funnel-online .ttl-funnel-badge {
+  background: #e6fbf3;
+  color: #0c6e4b;
+  border: 1px solid #b5ebd6;
+}
+
+.ttl-funnel-card h3 {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.ttl-funnel-offline h3 { color: #ffffff; }
+.ttl-funnel-online h3 { color: #07120d; }
+
+.ttl-funnel-sub {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.48;
+}
+
+.ttl-funnel-offline .ttl-funnel-sub { color: #b6cfc5; }
+.ttl-funnel-online .ttl-funnel-sub { color: #415950; }
+
+.ttl-funnel-lottie {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.ttl-funnel-offline .ttl-funnel-lottie {
+  background: rgba(8, 223, 156, 0.12);
+  border: 1px solid rgba(8, 223, 156, 0.28);
+}
+
+.ttl-funnel-online .ttl-funnel-lottie {
+  background: #edf5f1;
+  border: 1px solid #d5e5dd;
+}
+
+.ttl-funnel-price-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ttl-funnel-online .ttl-funnel-price-box {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ttl-price-pill {
+  padding: 11px 10px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.ttl-funnel-offline .ttl-price-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(161, 184, 178, 0.2);
+}
+
+.ttl-funnel-online .ttl-price-pill {
+  background: #f4f8f6;
+  border: 1px solid #dce6e1;
+}
+
+.ttl-price-pill span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.ttl-price-pill strong {
+  display: block;
+  font-family: 'Geist', 'Sora', sans-serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttl-funnel-offline .ttl-price-pill strong { color: #08df9c; }
+.ttl-funnel-online .ttl-price-pill strong { color: #09241a; }
+
+.ttl-funnel-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  flex: 1;
+}
+
+.ttl-funnel-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ttl-funnel-offline .ttl-funnel-list li { color: #d5e7e0; }
+.ttl-funnel-online .ttl-funnel-list li { color: #2b4139; }
+
+.ttl-funnel-list i {
+  color: #08df9c;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.ttl-funnel-online .ttl-funnel-list i {
+  color: #0f9d68;
+}
+
+.ttl-funnel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ttl-funnel-actions .ttl-btn-mint,
+.ttl-funnel-actions .ttl-btn-glass,
+.ttl-funnel-actions .ttl-btn-dark,
+.ttl-btn-outline {
+  flex: 1 1 auto;
+  height: 48px;
+  box-sizing: border-box;
+}
+
+.ttl-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #bdd2c8;
+  background: transparent;
+  color: #09241a;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.ttl-btn-outline:hover {
+  border-color: #08df9c;
+  background: #e6fbf3;
+  transform: translateY(-2px);
+}
+
+/* ---------- Band 4: Real Classroom Auto-Showcase Carousel ---------- */
+.ttl-reel-shell {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #06130e;
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  padding: clamp(22px, 3vw, 34px);
+  color: #f1f8f5;
+  box-shadow: 0 28px 66px -28px rgba(1, 7, 4, 0.56);
+}
+
+.ttl-reel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ttl-reel-head h2 {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.ttl-reel-viewport {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.ttl-reel-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: ttlReelMarquee 36s linear infinite;
+}
+
+.ttl-reel-viewport:hover .ttl-reel-track {
+  animation-play-state: paused;
+}
+
+@keyframes ttlReelMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ttl-reel-card {
+  width: clamp(260px, 30vw, 380px);
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0c1f18;
+  border: 1px solid rgba(161, 184, 178, 0.2);
+  transition: transform 0.35s ease, border-color 0.3s ease;
+}
+
+.ttl-reel-card:hover {
+  transform: translateY(-4px);
+  border-color: #08df9c;
+}
+
+.ttl-reel-img-box {
+  height: 210px;
+  background: #040d09;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ttl-reel-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ttl-reel-img-box.is-contain img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.ttl-reel-cap {
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ttl-reel-cap strong {
+  font-size: 13.5px;
+  color: #f1f8f5;
+  display: block;
+}
+
+.ttl-reel-cap span {
+  font-size: 12px;
+  color: #9bb8ad;
+}
+
+/* ---------- Responsive Rules ---------- */
+@media (max-width: 1024px) {
+  .ttl-cine-hero {
+    grid-template-columns: 1fr;
+    padding-top: 96px;
+    padding-bottom: 34px;
+    gap: 28px;
+  }
+  .ttl-cine-visual {
+    aspect-ratio: 16 / 10;
+    min-height: 300px;
+  }
+  .ttl-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .ttl-funnel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ttl-cine-hero {
+    margin: 8px 8px 0;
+    border-radius: 22px;
+    padding: 82px 18px 22px;
+    min-height: auto;
+  }
+  .ttl-cine-title {
+    font-size: clamp(1.88rem, 8.2vw, 2.5rem);
+  }
+  .ttl-cine-actions .ttl-btn-mint,
+  .ttl-cine-actions .ttl-btn-glass {
+    width: 100%;
+  }
+  .ttl-cine-visual {
+    border-radius: 18px;
+    aspect-ratio: 4 / 3.5;
+    min-height: 295px;
+  }
+  .ttl-cine-formula-pill {
+    display: none;
+  }
+  .ttl-cine-topic-chip {
+    top: 10px;
+    left: 10px;
+    font-size: 10.5px;
+    padding: 5px 10px;
+  }
+  .ttl-cine-caption-bar {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 11px;
+  }
+  .ttl-cine-caption-text {
+    font-size: 11.5px;
+  }
+  .ttl-funnel-price-box {
+    grid-template-columns: 1fr;
+  }
+  .ttl-reel-shell {
+    border-radius: 22px;
+    padding: 18px 14px;
+  }
+  .ttl-reel-card {
+    width: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttl-reel-track { animation: none !important; overflow-x: auto; }
+  .ttl-cine-pill-dot { animation: none !important; }
+  .ttl-cine-visual { transform: none !important; }
+}

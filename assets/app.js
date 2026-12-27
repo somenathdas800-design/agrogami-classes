@@ -210,6 +210,7 @@
               '<li><a href="' + CFG.MAP_SHARE_URL + '" target="_blank" rel="noopener">Open Google Maps</a></li>' +
               '<li><a href="' + CFG.YOUTUBE_URL + '" target="_blank" rel="noopener">YouTube Channel</a></li>' +
               '<li><a href="' + CFG.INSTAGRAM_URL + '" target="_blank" rel="noopener">Instagram</a></li>' +
+              '<li><a href="' + CFG.APP_URL + '" target="_blank" rel="noopener">Download App / Portal</a></li>' +
             '</ul></div>' +
             '<div><h4>Policies &amp; Portal</h4><ul>' +
               '<li><a href="' + base + 'notes/#account">Student / Teacher Login</a></li>' +

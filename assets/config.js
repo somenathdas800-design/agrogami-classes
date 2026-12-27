@@ -13,9 +13,10 @@ window.TTL_CONFIG = {
   MAP_EMBED_URL: "https://maps.google.com/maps?q=City%20Plaza%20Naihati%20West%20Bengal%20743165&t=&z=15&ie=UTF8&iwloc=&output=embed",
   YOUTUBE_URL: "https://www.youtube.com/@timetalelearning",
   INSTAGRAM_URL: "https://www.instagram.com/timetale.learning/",
+  APP_URL: "https://portal.timetalelearning.workers.dev/",
   LEGACY_PORTAL_URL: "https://portal.timetalelearning.workers.dev/",
   SUPABASE_URL: "https://gcyntmauagsywcuzhcql.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "sb_publishable_NjOZ_jBqw3-fc-WJp55VbQ_sY4UVzWI",
-  OFFLINE_FEE_LABEL: "₹800 – ₹1,500 / month",
+  OFFLINE_FEE_LABEL: "₹800 / ₹1,000 / ₹1,500",
   ONLINE_FEE_LABEL: "₹49 / month"
 };

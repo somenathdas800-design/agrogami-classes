@@ -75,11 +75,64 @@
       user: data.user || { email },
       expires_at
     });
+    emitAuthChange();
     return readSession();
+  }
+
+  function emitAuthChange() {
+    syncAuthButtons();
+    try {
+      window.dispatchEvent(new CustomEvent("ttl:authchange", { detail: { session: readSession() } }));
+    } catch {}
+  }
+
+  async function sbSignUp(email, password, fullName) {
+    const res = await fetch(CFG.SUPABASE_URL + "/auth/v1/signup", {
+      method: "POST",
+      headers: {
+        apikey: CFG.SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password,
+        data: fullName ? { full_name: fullName } : {}
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.msg || data.error_description || data.message || "Could not create account.");
+    }
+    if (data.access_token) {
+      const expires_at = data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600));
+      saveSession({
+        access_token: data.access_token,
+        user: data.user || { email: email, user_metadata: { full_name: fullName } },
+        expires_at: expires_at
+      });
+      emitAuthChange();
+      return { needsConfirm: false, session: readSession() };
+    }
+    return { needsConfirm: true, user: data.user || data };
   }
 
   function sbSignOut() {
     saveSession(null);
+    emitAuthChange();
+  }
+
+  function syncAuthButtons() {
+    const s = readSession();
+    const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+    const label = s && s.user
+      ? (s.user.email ? s.user.email.split("@")[0].slice(0, 12) : (isBn ? "অ্যাকাউন্ট" : "Account"))
+      : (isBn ? "লগইন" : "Login");
+    document.querySelectorAll("[data-auth-nav-btn]").forEach(function (btn) {
+      btn.innerHTML = s && s.user
+        ? '<i class="fa-solid fa-circle-user"></i> <span>' + esc(label) + '</span>'
+        : '<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">' + esc(label) + '</span>';
+      btn.classList.toggle("is-signed-in", Boolean(s && s.user));
+    });
   }
 
   function waUrl(message) {
@@ -175,6 +228,7 @@
           '<nav class="nav-links" aria-label="Primary navigation">' + linksHtml + '</nav>' +
           '<div class="nav-actions">' +
             langToggleHtml +
+            '<button type="button" class="btn-app-nav ttl-login-btn" data-open-auth="login" data-auth-nav-btn><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">Login</span></button>' +
             '<button type="button" class="btn-app-nav" data-open-app><i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="nav.app">App</span></button>' +
             '<button type="button" class="btn btn-primary btn-sm" data-open-lead><i class="fa-solid fa-paper-plane"></i> <span data-i18n="nav.bookDemo">Book Free Demo</span></button>' +
             '<button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>' +
@@ -183,6 +237,10 @@
         '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">' +
           '<div class="ttl-mobile-lang">' + langToggleHtml + '</div>' +
           linksHtml +
+          '<div class="ttl-mobile-auth-row">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-open-auth="login"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">Login</span></button>' +
+            '<button type="button" class="btn btn-brand btn-sm" data-open-auth="signup"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav.signup">Sign Up</span></button>' +
+          '</div>' +
           '<button type="button" class="btn btn-outline btn-block mobile-cta" data-open-app><i class="fa-solid fa-download"></i> <span data-i18n="nav.downloadApp">Download App</span></button>' +
           '<button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" data-open-lead><i class="fa-solid fa-paper-plane"></i> <span data-i18n="nav.bookDemo">Book Free Demo</span></button>' +
         '</nav></header>' +
@@ -640,6 +698,187 @@
     }, 1400);
   }
 
+  /* ---------- Universal Login / Sign Up / Account Modal ---------- */
+  function injectAuthModal() {
+    if (document.getElementById("auth-modal")) return;
+    const base = basePath();
+    const div = document.createElement("div");
+    div.innerHTML =
+      '<div class="modal-backdrop" id="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">' +
+        '<div class="modal-dialog ttl-auth-dialog">' +
+          '<div class="modal-head">' +
+            '<div><h3 id="auth-modal-title" data-i18n="auth.title">Student &amp; Teacher Portal</h3><p id="auth-modal-sub" data-i18n="auth.sub">Sign in or create an account to unlock your notes &amp; chapters.</p></div>' +
+            '<button type="button" class="modal-close" id="auth-modal-close" aria-label="Close login popup">&times;</button>' +
+          '</div>' +
+          '<div id="auth-guest-view">' +
+            '<div class="ttl-auth-tabs" role="tablist">' +
+              '<button type="button" class="ttl-auth-tab is-active" data-auth-tab="login" role="tab" aria-selected="true" data-i18n="nav.login">Login</button>' +
+              '<button type="button" class="ttl-auth-tab" data-auth-tab="signup" role="tab" aria-selected="false" data-i18n="nav.signup">Sign Up</button>' +
+            '</div>' +
+            '<form class="form-grid" id="auth-login-form" novalidate>' +
+              '<div class="field"><label for="auth-login-email" data-i18n="auth.emailLabel">Email *</label><input id="auth-login-email" type="email" required placeholder="student@example.com"></div>' +
+              '<div class="field"><label for="auth-login-pass" data-i18n="auth.passLabel">Password *</label><input id="auth-login-pass" type="password" required placeholder="Enter password"></div>' +
+              '<div id="auth-login-msg" class="form-msg" hidden></div>' +
+              '<button type="submit" class="btn btn-primary btn-block" id="auth-login-submit"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="auth.loginBtn">Sign In</span></button>' +
+            '</form>' +
+            '<form class="form-grid" id="auth-signup-form" hidden novalidate>' +
+              '<div class="field"><label for="auth-signup-name" data-i18n="auth.nameLabel">Full Name *</label><input id="auth-signup-name" type="text" required placeholder="e.g. Riya Das"></div>' +
+              '<div class="field"><label for="auth-signup-email" data-i18n="auth.emailLabel">Email *</label><input id="auth-signup-email" type="email" required placeholder="student@example.com"></div>' +
+              '<div class="field"><label for="auth-signup-pass" data-i18n="auth.passMinLabel">Password (min 6 chars) *</label><input id="auth-signup-pass" type="password" required minlength="6" placeholder="Create password"></div>' +
+              '<div id="auth-signup-msg" class="form-msg" hidden></div>' +
+              '<button type="submit" class="btn btn-primary btn-block" id="auth-signup-submit"><i class="fa-solid fa-user-plus"></i> <span data-i18n="auth.signupBtn">Create Free Account</span></button>' +
+            '</form>' +
+          '</div>' +
+          '<div id="auth-user-view" hidden>' +
+            '<div class="ttl-account-card">' +
+              '<div class="ttl-account-avatar"><i class="fa-solid fa-circle-user"></i></div>' +
+              '<div><strong id="auth-user-email">student@example.com</strong><small data-i18n="auth.signedInNote">Signed in — unlocked notes refresh automatically.</small></div>' +
+            '</div>' +
+            '<div class="ttl-account-actions">' +
+              '<a class="ttl-btn-mint" href="' + base + 'notes/"><i class="fa-solid fa-book-open"></i> <span data-i18n="funnel.chip.notes">Important Notes &amp; PYQ</span></a>' +
+              '<button type="button" class="ttl-btn-glass" id="auth-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="auth.logoutBtn">Log Out</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(div.firstElementChild);
+
+    const modal = document.getElementById("auth-modal");
+    const closeBtn = document.getElementById("auth-modal-close");
+    const guestView = document.getElementById("auth-guest-view");
+    const userView = document.getElementById("auth-user-view");
+    const userEmailEl = document.getElementById("auth-user-email");
+    const tabs = modal.querySelectorAll("[data-auth-tab]");
+    const loginForm = document.getElementById("auth-login-form");
+    const signupForm = document.getElementById("auth-signup-form");
+    const loginMsg = document.getElementById("auth-login-msg");
+    const signupMsg = document.getElementById("auth-signup-msg");
+
+    function setTab(mode) {
+      tabs.forEach(function (t) {
+        const active = t.getAttribute("data-auth-tab") === mode;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      loginForm.hidden = mode !== "login";
+      signupForm.hidden = mode !== "signup";
+      loginMsg.hidden = true;
+      signupMsg.hidden = true;
+    }
+
+    function openAuthModal(mode) {
+      const s = readSession();
+      if (s && s.user) {
+        guestView.hidden = true;
+        userView.hidden = false;
+        userEmailEl.textContent = s.user.email || "Account";
+      } else {
+        guestView.hidden = false;
+        userView.hidden = true;
+        setTab(mode === "signup" ? "signup" : "login");
+      }
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAuthModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { setTab(t.getAttribute("data-auth-tab")); });
+    });
+    closeBtn.addEventListener("click", closeAuthModal);
+    modal.addEventListener("click", function (ev) { if (ev.target === modal) closeAuthModal(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !modal.hidden) closeAuthModal(); });
+
+    loginForm.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const email = document.getElementById("auth-login-email").value.trim();
+      const pass = document.getElementById("auth-login-pass").value;
+      const btn = document.getElementById("auth-login-submit");
+      const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+      if (!email || !pass) {
+        loginMsg.hidden = false;
+        loginMsg.className = "form-msg err";
+        loginMsg.textContent = isBn ? "ইমেইল ও পাসওয়ার্ড লিখুন।" : "Please enter your email and password.";
+        return;
+      }
+      btn.disabled = true;
+      loginMsg.hidden = true;
+      try {
+        await sbSignIn(email, pass);
+        loginMsg.hidden = false;
+        loginMsg.className = "form-msg ok";
+        loginMsg.textContent = isBn ? "লগইন সফল হয়েছে!" : "Signed in successfully!";
+        setTimeout(function () { openAuthModal(); }, 450);
+      } catch (err) {
+        loginMsg.hidden = false;
+        loginMsg.className = "form-msg err";
+        loginMsg.textContent = (err && err.message) || (isBn ? "লগইন ব্যর্থ হয়েছে।" : "Invalid email or password.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    signupForm.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const name = document.getElementById("auth-signup-name").value.trim();
+      const email = document.getElementById("auth-signup-email").value.trim();
+      const pass = document.getElementById("auth-signup-pass").value;
+      const btn = document.getElementById("auth-signup-submit");
+      const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+      if (name.length < 2 || !email || pass.length < 6) {
+        signupMsg.hidden = false;
+        signupMsg.className = "form-msg err";
+        signupMsg.textContent = isBn
+          ? "নাম, সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।"
+          : "Enter your name, a valid email, and a password of at least 6 characters.";
+        return;
+      }
+      btn.disabled = true;
+      signupMsg.hidden = true;
+      try {
+        const res = await sbSignUp(email, pass, name);
+        signupMsg.hidden = false;
+        signupMsg.className = "form-msg ok";
+        if (res.needsConfirm) {
+          signupMsg.textContent = isBn
+            ? "অ্যাকাউন্ট তৈরি হয়েছে! ইমেইল ইনবক্স (বা স্প্যাম) চেক করে কনফার্মেশন লিংকে ক্লিক করুন, তারপর লগইন করুন।"
+            : "Account created! Check your email inbox (or spam) and click the confirmation link, then sign in.";
+        } else {
+          signupMsg.textContent = isBn ? "অ্যাকাউন্ট তৈরি ও লগইন সফল!" : "Account created and signed in!";
+          setTimeout(function () { openAuthModal(); }, 450);
+        }
+        signupForm.reset();
+      } catch (err) {
+        signupMsg.hidden = false;
+        signupMsg.className = "form-msg err";
+        signupMsg.textContent = (err && err.message) || (isBn ? "অ্যাকাউন্ট তৈরি করা যায়নি।" : "Could not create account.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("auth-logout-btn").addEventListener("click", function () {
+      sbSignOut();
+      openAuthModal("login");
+    });
+
+    document.addEventListener("click", function (ev) {
+      const trigger = ev.target.closest("[data-open-auth]");
+      if (trigger) {
+        ev.preventDefault();
+        openAuthModal(trigger.getAttribute("data-open-auth"));
+      }
+    });
+
+    window.addEventListener("ttl:langchange", function () {
+      syncAuthButtons();
+    });
+  }
+
   window.TTL = {
     config: CFG,
     esc: esc,
@@ -647,6 +886,7 @@
     sbRest: sbRest,
     sbRpc: sbRpc,
     sbSignIn: sbSignIn,
+    sbSignUp: sbSignUp,
     sbSignOut: sbSignOut,
     readSession: readSession,
     buildLeadFormHtml: buildLeadFormHtml,
@@ -661,6 +901,8 @@
     injectChrome();
     injectLeadModal();
     injectAppModal();
+    injectAuthModal();
+    syncAuthButtons();
     if (window.TTL_I18N && window.TTL_I18N.applyLang) {
       window.TTL_I18N.applyLang(window.TTL_I18N.getLang());
     }

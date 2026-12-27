@@ -429,6 +429,11 @@
         }
       });
 
+      window.addEventListener("ttl:authchange", function () {
+        updateAccountBar();
+        loadAllResources();
+      });
+
       document.addEventListener("DOMContentLoaded", function () {
         updateAccountBar();
         loadAllResources();

@@ -313,7 +313,7 @@
           '<div class="footer-grid">' +
             '<div>' +
               '<h4>' + esc(CFG.BRAND) + ' × Agragami Classes</h4>' +
-              '<p style="font-size:14px;line-height:1.65;max-width:340px;" data-i18n="footer.desc">Visual animated Math &amp; Science tuition for Class 1–10 (WBBSE · CBSE · ICSE) by ' + esc(CFG.TEACHER_NAME) + '.</p>' +
+              '<p style="font-size:14px;line-height:1.65;max-width:340px;" data-i18n="footer.desc">Time Tale Learning × Agragami Classes — concept-first Math &amp; Science academy and unified Student Portal for Class 1–10 (WBBSE · CBSE · ICSE), Naihati.</p>' +
               '<p style="font-size:13.5px;margin-top:12px;"><i class="fa-solid fa-location-dot" style="color:#0d7a55;margin-right:6px;"></i>' + esc(CFG.ADDRESS) + '</p>' +
             '</div>' +
             '<div><h4 data-i18n="footer.pages">Pages</h4><ul>' +

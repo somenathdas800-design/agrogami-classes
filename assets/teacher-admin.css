@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Time Tale Learning × Agragami Classes — Teacher Admin Panel
+   ZeBeyond Obsidian-Pine & Electric Mint dashboard CSS.
+   ========================================================================== */
+
+.ta-page {
+  padding: 96px 0 64px;
+  min-height: 82vh;
+  background:
+    radial-gradient(60% 40% at 15% 0%, rgba(8, 223, 156, 0.12), transparent 65%),
+    radial-gradient(50% 40% at 88% 10%, rgba(14, 77, 55, 0.25), transparent 65%),
+    #040b08;
+  color: #f1f8f5;
+}
+
+.ta-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.ta-gate {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 36px 28px;
+  border-radius: 26px;
+  background: rgba(11, 26, 20, 0.88);
+  border: 1px solid rgba(161, 184, 178, 0.24);
+  text-align: center;
+  box-shadow: 0 28px 66px -28px rgba(0, 0, 0, 0.8);
+}
+
+.ta-gate-ico {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.34);
+  color: #08df9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.ta-gate h1 {
+  margin: 0 0 8px;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.ta-gate p {
+  margin: 0 0 20px;
+  color: #b4cec4;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.ta-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(161, 184, 178, 0.16);
+}
+
+.ta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(8, 223, 156, 0.16);
+  border: 1px solid rgba(8, 223, 156, 0.34);
+  color: #6ef5c9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.ta-title {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.ta-sub {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #a1b8b2;
+}
+
+.ta-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+/* Tabs Navigation */
+.ta-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(161, 184, 178, 0.14);
+}
+
+.ta-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: #b8d0c7;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ta-tab:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.ta-tab.is-active {
+  background: #08df9c;
+  color: #010704;
+}
+
+/* KPI Grid */
+.ta-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ta-kpi {
+  padding: 20px 18px;
+  border-radius: 20px;
+  background: rgba(11, 26, 20, 0.78);
+  border: 1px solid rgba(161, 184, 178, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ta-kpi-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(8, 223, 156, 0.14);
+  color: #08df9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ta-kpi strong {
+  display: block;
+  font-family: 'Geist', 'Sora', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+}
+
+.ta-kpi span {
+  display: block;
+  font-size: 12px;
+  color: #9bbcb0;
+  margin-top: 2px;
+}
+
+/* Panels & Cards */
+.ta-panel {
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(10, 22, 17, 0.85);
+  border: 1px solid rgba(161, 184, 178, 0.18);
+  margin-bottom: 18px;
+}
+
+.ta-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ta-panel-head h2 {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: 19px;
+  color: #ffffff;
+}
+
+/* Forms inside Admin */
+.ta-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ta-form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ta-span-2 { grid-column: span 2; }
+.ta-span-3 { grid-column: span 3; }
+
+.ta-field {
+  display: grid;
+  gap: 5px;
+}
+
+.ta-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b8d0c7;
+}
+
+.ta-field input,
+.ta-field select,
+.ta-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(161, 184, 178, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.ta-field select option {
+  color: #010704;
+  background: #ffffff;
+}
+
+.ta-field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.ta-field input:focus,
+.ta-field select:focus,
+.ta-field textarea:focus {
+  outline: none;
+  border-color: #08df9c;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ta-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: #d7eae3;
+}
+
+.ta-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Responsive Data Table */
+.ta-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(161, 184, 178, 0.14);
+}
+
+.ta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 680px;
+}
+
+.ta-table th,
+.ta-table td {
+  padding: 11px 13px;
+  text-align: left;
+  border-bottom: 1px solid rgba(161, 184, 178, 0.12);
+  vertical-align: middle;
+}
+
+.ta-table th {
+  background: rgba(255, 255, 255, 0.045);
+  color: #9ec0b3;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ta-table tr:last-child td { border-bottom: 0; }
+.ta-table td { color: #e8f1ed; }
+
+.ta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ta-pill-ok { background: rgba(8, 223, 156, 0.16); color: #6ef5c9; }
+.ta-pill-warn { background: rgba(250, 188, 63, 0.16); color: #fde68a; }
+.ta-pill-muted { background: rgba(161, 184, 178, 0.16); color: #cbd5e1; }
+.ta-pill-red { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+
+.ta-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ta-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(161, 184, 178, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8f1ed;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ta-mini-btn:hover {
+  border-color: #08df9c;
+  color: #08df9c;
+}
+
+.ta-mini-btn.is-mint {
+  background: #08df9c;
+  border-color: #08df9c;
+  color: #010704;
+}
+
+.ta-mini-btn.is-danger:hover {
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+.ta-toast {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ta-toast.ok {
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.36);
+  color: #6ef5c9;
+}
+
+.ta-toast.err {
+  background: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.36);
+  color: #fca5a5;
+}
+
+@media (max-width: 1024px) {
+  .ta-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ta-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ta-span-3 { grid-column: span 2; }
+}
+
+@media (max-width: 640px) {
+  .ta-page { padding: 84px 0 48px; }
+  .ta-wrap { padding: 0 14px; }
+  .ta-kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ta-form-grid, .ta-form-grid.cols-2 { grid-template-columns: 1fr; }
+  .ta-span-2, .ta-span-3 { grid-column: span 1; }
+  .ta-panel { padding: 16px; border-radius: 18px; }
+}

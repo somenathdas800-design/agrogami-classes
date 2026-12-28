@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Admin Panel | Time Tale Learning × Agragami Classes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261228r14">
+  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r14">
+  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r14">
+  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r14">
+  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r14">
+  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r14">
+</head>
+<body data-base="../" data-page="admin">
+  <div id="site-header-mount"></div>
+
+  <main class="ta-page" data-nav-tone="dark">
+    <div class="ta-wrap">
+      <!-- Auth Verification Gate -->
+      <section class="ta-gate" id="ta-gate">
+        <div class="ta-gate-ico"><i class="fa-solid fa-shield-halved"></i></div>
+        <h1 id="ta-gate-title">Teacher Verification</h1>
+        <p id="ta-gate-desc">Please sign in with your Teacher account to verify access and open the Admin Panel.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="ttl-btn-mint" data-open-auth="login"><i class="fa-solid fa-right-to-bracket"></i> Teacher Login</button>
+          <a class="ttl-btn-glass" href="../index.html">Back to Home</a>
+        </div>
+      </section>
+
+      <!-- Verified Teacher Dashboard -->
+      <section id="ta-app" hidden>
+        <header class="ta-header">
+          <div>
+            <span class="ta-badge"><i class="fa-solid fa-shield-check"></i> Verified Teacher Account</span>
+            <h1 class="ta-title">Teacher Admin Panel</h1>
+            <p class="ta-sub" id="ta-teacher-email">Manage students, fees, HTML notes, batches, exams, notices &amp; reviews.</p>
+          </div>
+          <div class="ta-header-actions">
+            <button type="button" class="ttl-btn-glass" id="ta-refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh Data</button>
+            <a class="ttl-btn-mint" href="../notes/"><i class="fa-solid fa-book-open"></i> Open Vault</a>
+          </div>
+        </header>
+
+        <nav class="ta-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="ta-tab is-active" data-ta-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+          <button type="button" class="ta-tab" data-ta-tab="admissions"><i class="fa-solid fa-user-clock"></i> Admissions</button>
+          <button type="button" class="ta-tab" data-ta-tab="students"><i class="fa-solid fa-users"></i> Students &amp; Fees</button>
+          <button type="button" class="ta-tab" data-ta-tab="vault"><i class="fa-solid fa-code"></i> HTML Notes</button>
+          <button type="button" class="ta-tab" data-ta-tab="batches"><i class="fa-solid fa-school"></i> Batches</button>
+          <button type="button" class="ta-tab" data-ta-tab="notices"><i class="fa-solid fa-bullhorn"></i> Notices</button>
+          <button type="button" class="ta-tab" data-ta-tab="pdfs"><i class="fa-solid fa-file-pdf"></i> PDF Notes</button>
+          <button type="button" class="ta-tab" data-ta-tab="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
+        </nav>
+
+        <div id="ta-global-msg" class="ta-toast ok" hidden></div>
+
+        <!-- TAB: OVERVIEW -->
+        <div class="ta-pane" data-ta-pane="overview">
+          <div class="ta-kpi-grid" id="ta-kpis"></div>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Quick Actions</h2></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="ttl-btn-mint" data-jump-tab="vault"><i class="fa-solid fa-upload"></i> Upload HTML Chapter</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="students"><i class="fa-solid fa-indian-rupee-sign"></i> Mark Offline Fee Paid</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="admissions"><i class="fa-solid fa-inbox"></i> Review Demo Requests</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="notices"><i class="fa-solid fa-bullhorn"></i> Post Notice</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: ADMISSIONS -->
+        <div class="ta-pane" data-ta-pane="admissions" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Admission &amp; Demo Requests</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Ref</th><th>Student</th><th>Class / Board</th><th>Mode</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="ta-admissions-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TAB: STUDENTS & FEES -->
+        <div class="ta-pane" data-ta-pane="students" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head">
+              <h2>Students &amp; Monthly Fee Control</h2>
+              <span class="ta-pill ta-pill-ok" id="ta-month-pill">Month</span>
+            </div>
+            <p style="font-size:13px;color:#a9c4ba;margin:0 0 14px;">Offline fee <strong>Paid</strong> unlocks all chapters automatically. Online students unlock Ch 2+ until their <code>online_access_until</code> date.</p>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Student</th><th>Mode / Class</th><th>Phone / Email</th><th>Current Month Fee</th><th>Online Access</th><th>Quick Actions</th></tr></thead><tbody id="ta-students-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TAB: HTML NOTES VAULT -->
+        <div class="ta-pane" data-ta-pane="vault" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Upload New HTML PPT / Chapter Note</h2></div>
+            <form id="ta-vault-form">
+              <div class="ta-form-grid">
+                <div class="ta-field"><label>Class *</label><select id="v-class" required><option value="10" selected>Class 10</option><option value="9">Class 9</option><option value="8">Class 8</option><option value="7">Class 7</option><option value="6">Class 6</option><option value="5">Class 5</option></select></div>
+                <div class="ta-field"><label>Board *</label><select id="v-board" required><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field"><label>Subject *</label><input id="v-subject" required placeholder="Physical Science / Life Science / Math"></div>
+                <div class="ta-field"><label>Chapter No. *</label><input id="v-chnum" type="number" min="1" value="1" required></div>
+                <div class="ta-field"><label>Chapter Name *</label><input id="v-chname" required placeholder="e.g. গ্যাসের আচরণ"></div>
+                <div class="ta-field"><label>Title *</label><input id="v-title" required placeholder="পর্ব ১: ..."></div>
+                <div class="ta-field ta-span-2"><label>Description</label><input id="v-desc" placeholder="Optional short summary"></div>
+                <div class="ta-field"><label>Choose .html File</label><input id="v-file" type="file" accept=".html,.htm,text/html"></div>
+                <div class="ta-field ta-span-3"><label>HTML Content (auto-filled when you pick a .html file, or paste here)</label><textarea id="v-html" placeholder="<!DOCTYPE html>..."></textarea></div>
+              </div>
+              <div class="ta-checks">
+                <label><input type="checkbox" id="v-free"> Free Demo (Ch 1 open to all)</label>
+                <label><input type="checkbox" id="v-teacher"> Teacher Only (hidden from students)</label>
+              </div>
+              <button type="submit" class="ttl-btn-mint" id="v-submit"><i class="fa-solid fa-cloud-arrow-up"></i> Save HTML Chapter to Supabase</button>
+            </form>
+          </div>
+
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Uploaded HTML Chapters</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Class / Board</th><th>Subject / Chapter</th><th>Title</th><th>Access</th><th>Actions</th></tr></thead><tbody id="ta-vault-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TAB: BATCHES -->
+        <div class="ta-pane" data-ta-pane="batches" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Add New Offline / Online Batch</h2></div>
+            <form id="ta-batch-form">
+              <div class="ta-form-grid">
+                <div class="ta-field"><label>Batch Name *</label><input id="b-name" required placeholder="Class 10 WBBSE Evening"></div>
+                <div class="ta-field"><label>Class *</label><input id="b-class" type="number" min="1" max="10" value="10" required></div>
+                <div class="ta-field"><label>Board *</label><select id="b-board"><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field"><label>Days *</label><input id="b-days" required placeholder="Mon, Wed, Fri"></div>
+                <div class="ta-field"><label>Timing *</label><input id="b-time" required placeholder="6:00 PM – 7:30 PM"></div>
+                <div class="ta-field"><label>Max Students</label><input id="b-max" type="number" value="12"></div>
+              </div>
+              <button type="submit" class="ttl-btn-mint"><i class="fa-solid fa-plus"></i> Add Batch</button>
+            </form>
+          </div>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>All Batches</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Batch</th><th>Class / Board</th><th>Days &amp; Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="ta-batches-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TAB: NOTICES -->
+        <div class="ta-pane" data-ta-pane="notices" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Publish Notice</h2></div>
+            <form id="ta-notice-form">
+              <div class="ta-form-grid cols-2">
+                <div class="ta-field"><label>Title *</label><input id="n-title" required placeholder="Monthly Exam Schedule"></div>
+                <div class="ta-field"><label>Type</label><select id="n-type"><option value="general">General</option><option value="exam">Exam</option><option value="holiday">Holiday</option><option value="batch">Batch</option></select></div>
+                <div class="ta-field ta-span-2"><label>Message *</label><textarea id="n-msg" required placeholder="Write notice details..."></textarea></div>
+              </div>
+              <button type="submit" class="ttl-btn-mint"><i class="fa-solid fa-paper-plane"></i> Publish Notice</button>
+            </form>
+          </div>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>All Notices</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Title</th><th>Type</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody id="ta-notices-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TAB: PDF MATERIALS -->
+        <div class="ta-pane" data-ta-pane="pdfs" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Add PDF Study Material Link</h2></div>
+            <form id="ta-pdf-form">
+              <div class="ta-form-grid">
+                <div class="ta-field"><label>Title *</label><input id="p-title" required placeholder="Ch 2 Notes PDF"></div>
+                <div class="ta-field"><label>Class</label><input id="p-class" type="number" min="1" max="10" value="10"></div>
+                <div class="ta-field"><label>Board</label><select id="p-board"><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field"><label>Subject</label><input id="p-subj" value="Mathematics"></div>
+                <div class="ta-field"><label>Chapter</label><input id="p-ch" placeholder="Chapter 1"></div>
+                <div class="ta-field"><label>PDF URL *</label><input id="p-url" required placeholder="https://..."></div>
+              </div>
+              <div class="ta-checks"><label><input type="checkbox" id="p-free" checked> Public Free</label></div>
+              <button type="submit" class="ttl-btn-mint"><i class="fa-solid fa-plus"></i> Add PDF</button>
+            </form>
+          </div>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>PDF Library</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Title</th><th>Class / Board</th><th>Subject</th><th>Access</th><th>Action</th></tr></thead><tbody id="ta-pdfs-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TAB: REVIEWS -->
+        <div class="ta-pane" data-ta-pane="reviews" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Add Parent Review</h2></div>
+            <form id="ta-review-form">
+              <div class="ta-form-grid">
+                <div class="ta-field"><label>Parent Name *</label><input id="r-name" required placeholder="Guardian name"></div>
+                <div class="ta-field"><label>Class *</label><input id="r-class" required value="Class 10"></div>
+                <div class="ta-field"><label>Board</label><select id="r-board"><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field ta-span-3"><label>Review Text *</label><textarea id="r-text" required placeholder="Write parent feedback..."></textarea></div>
+              </div>
+              <div class="ta-checks"><label><input type="checkbox" id="r-feat" checked> Featured on site</label></div>
+              <button type="submit" class="ttl-btn-mint"><i class="fa-solid fa-plus"></i> Save Review</button>
+            </form>
+          </div>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>All Reviews</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Parent</th><th>Class / Board</th><th>Review</th><th>Featured</th><th>Action</th></tr></thead><tbody id="ta-reviews-body"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- HTML Chapter Preview Modal -->
+  <div class="modal-backdrop" id="ta-preview-modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-dialog viewer">
+      <div class="modal-head">
+        <h3 id="ta-preview-title">Preview Chapter</h3>
+        <button type="button" class="modal-close" id="ta-preview-close" aria-label="Close preview">&times;</button>
+      </div>
+      <iframe class="viewer-frame" id="ta-preview-frame" title="HTML Preview" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/config.js?v=20261228r14"></script>
+  <script src="../assets/i18n.js?v=20261228r14"></script>
+  <script src="../assets/app.js?v=20261228r14"></script>
+  <script src="../assets/editorial.js?v=20261228r14"></script>
+  <script src="../assets/teacher-admin.js?v=20261228r14"></script>
+</body>
+</html>

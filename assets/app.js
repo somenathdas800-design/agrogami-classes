@@ -75,6 +75,7 @@
       user: data.user || { email },
       expires_at
     });
+    await verifyTeacherRole();
     emitAuthChange();
     return readSession();
   }
@@ -121,17 +122,44 @@
     emitAuthChange();
   }
 
+  async function verifyTeacherRole() {
+    const s = readSession();
+    if (!s || !s.access_token || !s.user) return false;
+    try {
+      const metaRole = s.user.app_metadata && s.user.app_metadata.role;
+      if (metaRole === "teacher") {
+        s.isTeacher = true;
+        saveSession(s);
+        return true;
+      }
+      const uid = s.user.id;
+      if (!uid) return false;
+      const rows = await sbRest("/rest/v1/profiles?or=(id.eq." + encodeURIComponent(uid) + ",auth_user_id.eq." + encodeURIComponent(uid) + ")&select=role,full_name&limit=1");
+      const isTeacher = Array.isArray(rows) && rows.length > 0 && rows[0].role === "teacher";
+      s.isTeacher = isTeacher;
+      saveSession(s);
+      return isTeacher;
+    } catch {
+      return Boolean(s.isTeacher);
+    }
+  }
+
   function syncAuthButtons() {
     const s = readSession();
     const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+    const isTeacher = Boolean(s && s.isTeacher);
     const label = s && s.user
-      ? (s.user.email ? s.user.email.split("@")[0].slice(0, 12) : (isBn ? "অ্যাকাউন্ট" : "Account"))
+      ? (isTeacher ? (isBn ? "অ্যাডমিন" : "Admin") : (s.user.email ? s.user.email.split("@")[0].slice(0, 12) : (isBn ? "অ্যাকাউন্ট" : "Account")))
       : (isBn ? "লগইন" : "Login");
     document.querySelectorAll("[data-auth-nav-btn]").forEach(function (btn) {
       btn.innerHTML = s && s.user
-        ? '<i class="fa-solid fa-circle-user"></i> <span>' + esc(label) + '</span>'
+        ? (isTeacher ? '<i class="fa-solid fa-shield-halved"></i> <span>' + esc(label) + '</span>' : '<i class="fa-solid fa-circle-user"></i> <span>' + esc(label) + '</span>')
         : '<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">' + esc(label) + '</span>';
       btn.classList.toggle("is-signed-in", Boolean(s && s.user));
+      btn.classList.toggle("is-teacher", isTeacher);
+    });
+    document.querySelectorAll("[data-teacher-only]").forEach(function (el) {
+      el.hidden = !isTeacher;
     });
   }
 
@@ -241,6 +269,7 @@
             '<button type="button" class="btn btn-outline btn-sm" data-open-auth="login"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">Login</span></button>' +
             '<button type="button" class="btn btn-brand btn-sm" data-open-auth="signup"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav.signup">Sign Up</span></button>' +
           '</div>' +
+          '<a class="btn btn-primary btn-block" href="' + base + 'teacher-admin/" data-teacher-only hidden style="margin-top:8px;"><i class="fa-solid fa-shield-halved"></i> Teacher Admin Panel</a>' +
           '<button type="button" class="btn btn-outline btn-block mobile-cta" data-open-app><i class="fa-solid fa-download"></i> <span data-i18n="nav.downloadApp">Download App</span></button>' +
           '<button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" data-open-lead><i class="fa-solid fa-paper-plane"></i> <span data-i18n="nav.bookDemo">Book Free Demo</span></button>' +
         '</nav></header>' +
@@ -305,6 +334,7 @@
               '<li><a href="' + CFG.APP_URL + '" target="_blank" rel="noopener">Download App / Portal</a></li>' +
             '</ul></div>' +
             '<div><h4 data-i18n="footer.policies">Policies &amp; Portal</h4><ul>' +
+              '<li><a href="' + base + 'teacher-admin/">Teacher Admin Panel</a></li>' +
               '<li><a href="' + base + 'notes/#account">Student / Teacher Login</a></li>' +
               '<li><a href="' + base + 'privacy-policy/">Privacy Policy</a></li>' +
               '<li><a href="' + base + 'terms-and-conditions/">Terms &amp; Conditions</a></li>' +
@@ -735,7 +765,8 @@
               '<div><strong id="auth-user-email">student@example.com</strong><small data-i18n="auth.signedInNote">Signed in — unlocked notes refresh automatically.</small></div>' +
             '</div>' +
             '<div class="ttl-account-actions">' +
-              '<a class="ttl-btn-mint" href="' + base + 'notes/"><i class="fa-solid fa-book-open"></i> <span data-i18n="funnel.chip.notes">Important Notes &amp; PYQ</span></a>' +
+              '<a class="ttl-btn-mint" href="' + base + 'teacher-admin/" data-teacher-only hidden><i class="fa-solid fa-shield-halved"></i> <span>Open Teacher Admin Panel</span></a>' +
+              '<a class="ttl-btn-glass" href="' + base + 'notes/"><i class="fa-solid fa-book-open"></i> <span data-i18n="funnel.chip.notes">Important Notes &amp; PYQ</span></a>' +
               '<button type="button" class="ttl-btn-glass" id="auth-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="auth.logoutBtn">Log Out</span></button>' +
             '</div>' +
           '</div>' +
@@ -888,6 +919,7 @@
     sbSignIn: sbSignIn,
     sbSignUp: sbSignUp,
     sbSignOut: sbSignOut,
+    verifyTeacherRole: verifyTeacherRole,
     readSession: readSession,
     buildLeadFormHtml: buildLeadFormHtml,
     wireLeadForm: wireLeadForm,
@@ -903,6 +935,9 @@
     injectAppModal();
     injectAuthModal();
     syncAuthButtons();
+    if (readSession()) {
+      verifyTeacherRole().then(syncAuthButtons);
+    }
     if (window.TTL_I18N && window.TTL_I18N.applyLang) {
       window.TTL_I18N.applyLang(window.TTL_I18N.getLang());
     }

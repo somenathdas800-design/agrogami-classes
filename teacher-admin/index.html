@@ -10,12 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" type="image/png" href="../images/logo.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261228r17">
-  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r17">
-  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r17">
-  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r17">
-  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r17">
-  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r17">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261228r18">
+  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r18">
+  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r18">
+  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r18">
+  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r18">
+  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r18">
 </head>
 <body data-base="../" data-page="admin">
   <div id="site-header-mount"></div>
@@ -101,8 +101,9 @@
             <div class="ta-panel-head"><h2>Upload New HTML PPT / Chapter Note</h2></div>
             <form id="ta-vault-form">
               <div class="ta-form-grid">
-                <div class="ta-field"><label>Class *</label><select id="v-class" required><option value="10" selected>Class 10</option><option value="9">Class 9</option><option value="8">Class 8</option><option value="7">Class 7</option><option value="6">Class 6</option><option value="5">Class 5</option></select></div>
+                <div class="ta-field"><label>Class *</label><select id="v-class" required><option value="10" selected>Class 10</option><option value="9">Class 9</option><option value="8">Class 8</option><option value="7">Class 7</option><option value="6">Class 6</option><option value="5">Class 5</option><option value="4">Class 4</option><option value="3">Class 3</option><option value="2">Class 2</option><option value="1">Class 1</option></select></div>
                 <div class="ta-field"><label>Board *</label><select id="v-board" required><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field"><label>Type *</label><select id="v-ctype" required><option value="ppt" selected>Interactive PPT / Slides</option><option value="notes">HTML Notes</option><option value="quiz">Quiz</option><option value="video">Video</option></select></div>
                 <div class="ta-field"><label>Subject *</label><input id="v-subject" required placeholder="Physical Science / Life Science / Math"></div>
                 <div class="ta-field"><label>Chapter No. *</label><input id="v-chnum" type="number" min="1" value="1" required></div>
                 <div class="ta-field"><label>Chapter Name *</label><input id="v-chname" required placeholder="e.g. গ্যাসের আচরণ"></div>
@@ -154,7 +155,7 @@
             <form id="ta-notice-form">
               <div class="ta-form-grid cols-2">
                 <div class="ta-field"><label>Title *</label><input id="n-title" required placeholder="Monthly Exam Schedule"></div>
-                <div class="ta-field"><label>Type</label><select id="n-type"><option value="general">General</option><option value="exam">Exam</option><option value="holiday">Holiday</option><option value="batch">Batch</option></select></div>
+                <div class="ta-field"><label>Type</label><select id="n-type"><option value="Notice" selected>Notice</option><option value="Offer">Offer</option><option value="Intro">Intro</option></select></div>
                 <div class="ta-field ta-span-2"><label>Message *</label><textarea id="n-msg" required placeholder="Write notice details..."></textarea></div>
               </div>
               <button type="submit" class="ttl-btn-mint"><i class="fa-solid fa-paper-plane"></i> Publish Notice</button>
@@ -175,6 +176,7 @@
                 <div class="ta-field"><label>Title *</label><input id="p-title" required placeholder="Ch 2 Notes PDF"></div>
                 <div class="ta-field"><label>Class</label><input id="p-class" type="number" min="1" max="10" value="10"></div>
                 <div class="ta-field"><label>Board</label><select id="p-board"><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field"><label>Type</label><select id="p-type"><option value="notes" selected>Notes / PYQ PDF</option><option value="worksheet">Worksheet</option><option value="homework">Homework</option><option value="formula_sheet">Formula Sheet</option></select></div>
                 <div class="ta-field"><label>Subject</label><input id="p-subj" value="Mathematics"></div>
                 <div class="ta-field"><label>Chapter</label><input id="p-ch" placeholder="Chapter 1"></div>
                 <div class="ta-field"><label>PDF URL *</label><input id="p-url" required placeholder="https://..."></div>
@@ -237,10 +239,10 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/config.js?v=20261228r17"></script>
-  <script src="../assets/i18n.js?v=20261228r17"></script>
-  <script src="../assets/app.js?v=20261228r17"></script>
-  <script src="../assets/editorial.js?v=20261228r17"></script>
-  <script src="../assets/teacher-admin.js?v=20261228r17"></script>
+  <script src="../assets/config.js?v=20261228r18"></script>
+  <script src="../assets/i18n.js?v=20261228r18"></script>
+  <script src="../assets/app.js?v=20261228r18"></script>
+  <script src="../assets/editorial.js?v=20261228r18"></script>
+  <script src="../assets/teacher-admin.js?v=20261228r18"></script>
 </body>
 </html>

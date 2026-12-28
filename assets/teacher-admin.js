@@ -182,7 +182,7 @@
         '<td>' + esc(a.phone) + '</td>' +
         '<td><span class="ta-pill ' + cls + '">' + esc(st) + '</span></td>' +
         '<td><div class="ta-row-actions">' +
-          '<button type="button" class="ta-mini-btn is-mint" data-adm-status="' + esc(a.id) + '" data-next="Approved">Approve</button>' +
+          '<button type="button" class="ta-mini-btn is-mint" data-adm-status="' + esc(a.id) + '" data-next="Enrolled">Enroll</button>' +
           '<button type="button" class="ta-mini-btn" data-adm-status="' + esc(a.id) + '" data-next="Contacted">Contacted</button>' +
           '<a class="ta-mini-btn" href="' + wa + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>' +
         '</div></td></tr>';
@@ -439,7 +439,7 @@
                 student_id: sid,
                 billing_month: state.month,
                 amount: Number(feeBtn.dataset.amt) || 1000,
-                payment_method: "Offline Cash/UPI",
+                payment_method: "Cash",
                 status: "Paid",
                 paid_at: new Date().toISOString()
               })
@@ -567,7 +567,7 @@
             subject: document.getElementById("v-subject").value.trim(),
             chapter_num: Number(document.getElementById("v-chnum").value),
             chapter_name: document.getElementById("v-chname").value.trim(),
-            content_type: "html_ppt",
+            content_type: (document.getElementById("v-ctype") && document.getElementById("v-ctype").value) || "ppt",
             title: document.getElementById("v-title").value.trim(),
             description: document.getElementById("v-desc").value.trim() || null,
             html_content: document.getElementById("v-html").value,
@@ -596,7 +596,7 @@
             class_time: document.getElementById("b-time").value.trim(),
             max_students: Number(document.getElementById("b-max").value) || 12,
             is_active: true,
-            batch_mode: "Offline"
+            batch_mode: "offline"
           })
         });
         ev.target.reset();
@@ -634,7 +634,7 @@
           headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({
             title: document.getElementById("p-title").value.trim(),
-            material_type: "pdf_note",
+            material_type: (document.getElementById("p-type") && document.getElementById("p-type").value) || "notes",
             class_level: Number(document.getElementById("p-class").value) || 10,
             board: document.getElementById("p-board").value,
             subject: document.getElementById("p-subj").value.trim(),

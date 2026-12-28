@@ -757,6 +757,7 @@
     // Expose hook so notes/index.html viewer & login modal can look up items
     window.TTL_NOTES_LIB = {
       reload: loadAllResources,
+      isTeacher: function () { return Boolean(state.isTeacher); },
       findById: function (id) {
         return state.items.find(function (x) { return x.id === id; }) || null;
       }

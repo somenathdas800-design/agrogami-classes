@@ -13,13 +13,13 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="apple-touch-icon" href="../images/logo.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261228r23">
-  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r23">
-  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r23">
-  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r23">
-  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r23">
-  <link rel="stylesheet" href="../assets/notes-library.css?v=20261228r23">
-  <link rel="stylesheet" href="../assets/secure-pdf-viewer.css?v=20261228r23">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261228r24">
+  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r24">
+  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r24">
+  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r24">
+  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r24">
+  <link rel="stylesheet" href="../assets/notes-library.css?v=20261228r24">
+  <link rel="stylesheet" href="../assets/secure-pdf-viewer.css?v=20261228r24">
 </head>
 <body data-base="../" data-page="notes">
   <div id="site-header-mount"></div>
@@ -159,13 +159,13 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/config.js?v=20261228r23"></script>
-  <script src="../assets/i18n.js?v=20261228r23"></script>
-  <script src="../assets/app.js?v=20261228r23"></script>
-  <script src="../assets/editorial.js?v=20261228r23"></script>
-  <script src="../assets/wbbse-syllabus.js?v=20261228r23"></script>
-  <script src="../assets/secure-pdf-viewer.js?v=20261228r23"></script>
-  <script src="../assets/notes-library.js?v=20261228r23"></script>
+  <script src="../assets/config.js?v=20261228r24"></script>
+  <script src="../assets/i18n.js?v=20261228r24"></script>
+  <script src="../assets/app.js?v=20261228r24"></script>
+  <script src="../assets/editorial.js?v=20261228r24"></script>
+  <script src="../assets/wbbse-syllabus.js?v=20261228r24"></script>
+  <script src="../assets/secure-pdf-viewer.js?v=20261228r24"></script>
+  <script src="../assets/notes-library.js?v=20261228r24"></script>
   <script>
     (function () {
       const elStatus = document.getElementById("account-status");
@@ -236,12 +236,44 @@
         }
       });
 
-      function openViewer(item) {
-        activeHtml = item.html_content || "";
+      function withBaseHref(html) {
+        if (!html) return "";
+        const baseTag = '<base href="' + window.location.origin + '/">';
+        if (/<head[^>]*>/i.test(html)) {
+          return html.replace(/<head[^>]*>/i, function (m) { return m + baseTag; });
+        }
+        return baseTag + html;
+      }
+
+      async function openViewer(item) {
         viewerTitle.textContent = item.title || "Interactive Lesson";
-        viewerIframe.srcdoc = activeHtml;
         viewerModal.hidden = false;
         document.body.style.overflow = "hidden";
+        if (item.html_content) {
+          activeHtml = withBaseHref(item.html_content);
+          viewerIframe.srcdoc = activeHtml;
+          return;
+        }
+        viewerIframe.srcdoc =
+          '<!DOCTYPE html><html><body style="margin:0;height:100vh;display:grid;place-items:center;background:#071711;color:#6ef5c9;font-family:sans-serif;text-align:center;">' +
+          '<div><div style="width:38px;height:38px;margin:0 auto 12px;border:3px solid rgba(8,223,156,.2);border-top-color:#08df9c;border-radius:50%;animation:sp .7s linear infinite;"></div>' +
+          '<style>@keyframes sp{to{transform:rotate(360deg)}}</style><div style="font-weight:700;">Opening Interactive Page...</div></div></body></html>';
+        try {
+          const res = await window.TTL.sbRpc("get_chapter_vault_item", { p_id: item.raw_id });
+          if (res && res.locked) {
+            closeViewer();
+            openLoginModal();
+            return;
+          }
+          if (!res || !res.html_content) throw new Error("Content unavailable.");
+          item.html_content = res.html_content;
+          activeHtml = withBaseHref(item.html_content);
+          viewerIframe.srcdoc = activeHtml;
+        } catch (err) {
+          viewerIframe.srcdoc =
+            '<!DOCTYPE html><html><body style="margin:0;height:100vh;display:grid;place-items:center;background:#071711;color:#fca5a5;font-family:sans-serif;text-align:center;padding:24px;">' +
+            '<div><h3>Could not load page</h3><p>' + esc(err && err.message || "Please try again.") + '</p></div></body></html>';
+        }
       }
       function closeViewer() {
         viewerModal.hidden = true;
@@ -263,7 +295,7 @@
         const slideBtn = ev.target.closest("[data-open-slide]");
         if (slideBtn && window.TTL_NOTES_LIB) {
           const item = window.TTL_NOTES_LIB.findById(slideBtn.getAttribute("data-open-slide"));
-          if (item && item.html_content) openViewer(item);
+          if (item && (item.has_html || item.html_content)) openViewer(item);
         }
         const pdfBtn = ev.target.closest("[data-open-pdf]");
         if (pdfBtn && window.TTL_NOTES_LIB && window.TTL_PDF_VIEWER) {

@@ -249,7 +249,7 @@
     }
     try {
       const results = await Promise.all([
-        window.TTL.sbRpc("get_chapter_vault_catalog", { p_class_level: null, p_board: null }),
+        window.TTL.sbRpc("get_chapter_vault_index", { p_class_level: null, p_board: null }),
         window.TTL.sbRest("/rest/v1/study_materials?select=id,title,material_type,class_level,board,subject,chapter,file_url,is_public_free,created_at&order=class_level.asc,created_at.desc"),
         window.TTL.sbRest("/rest/v1/lessons?select=id,title,description,class_level,board,subject,chapter,exercise,video_source,video_url,is_free_demo,sort_order&order=class_level.asc,sort_order.asc").catch(function () { return []; })
       ]);
@@ -263,35 +263,60 @@
       state.isTeacher = hasSession ? await window.TTL.verifyTeacherRole().catch(function () { return false; }) : false;
 
       const normalized = [];
+      const htmlNotebookChapters = new Set();
 
       vault.forEach(function (v) {
         const chNum = extractChapterNum(v.chapter_name, v.title, v.chapter_num);
+        const subj = normalizeSubject(v.subject, v.class_level);
+        const brd = normalizeBoard(v.board);
+        const ctype = String(v.content_type || "ppt").toLowerCase();
+        const isNotebook = ctype === "notes";
+        if (isNotebook) {
+          const tKey = bnToEnDigits(String(v.title || "")).toLowerCase();
+          const exM = tKey.match(/(?:কষে\s*দেখি|ex(?:ercise)?\.?)\s*(\d+(?:\.\d+)?)/i);
+          const isPyq = /pyq|বিগত/i.test(tKey + " " + String(v.chapter_name || ""));
+          if (isPyq) htmlNotebookChapters.add(String(v.class_level) + "|" + brd + "|" + subj + "|" + chNum + "|pyq");
+          else if (exM) htmlNotebookChapters.add(String(v.class_level) + "|" + brd + "|" + subj + "|" + chNum + "|ex-" + exM[1]);
+        }
         normalized.push({
           id: "cc-" + v.id,
-          kind: "ppt",
+          raw_id: v.id,
+          kind: isNotebook ? "notebook" : "ppt",
+          content_type: ctype,
           class_level: String(v.class_level || ""),
-          board: normalizeBoard(v.board),
-          subject: normalizeSubject(v.subject, v.class_level),
+          board: brd,
+          subject: subj,
           chapter: String(v.chapter_name || ("Ch " + chNum)),
           chapter_num: chNum,
           exercise: "",
-          title: v.title || "Interactive Chapter Slides",
+          title: v.title || (isNotebook ? "Handwritten Solution Notebook" : "Interactive Chapter Slides"),
           description: v.description || "",
           isLocked: Boolean(v.locked),
           isFree: chNum <= 1 || Boolean(v.is_free_demo),
-          html_content: v.html_content || "",
+          has_html: Boolean(v.has_html),
+          html_content: "",
           file_url: v.file_url || ""
         });
       });
 
       mats.forEach(function (m) {
         const chNum = extractChapterNum(m.chapter, m.title, null);
+        const subj = normalizeSubject(m.subject, m.class_level);
+        const brd = normalizeBoard(m.board);
+        const tKey = bnToEnDigits(String(m.title || "")).toLowerCase();
+        const exM = tKey.match(/(?:কষে\s*দেখি|ex(?:ercise)?\.?)\s*(\d+(?:\.\d+)?)/i);
+        const isPyq = /pyq|বিগত/i.test(tKey + " " + String(m.chapter || ""));
+        const dupKey = isPyq
+          ? (String(m.class_level) + "|" + brd + "|" + subj + "|" + chNum + "|pyq")
+          : (exM ? (String(m.class_level) + "|" + brd + "|" + subj + "|" + chNum + "|ex-" + exM[1]) : "");
+        if (dupKey && htmlNotebookChapters.has(dupKey)) return; // Replaced by fast Handwritten HTML Notebook!
         normalized.push({
           id: "sm-" + m.id,
+          raw_id: m.id,
           kind: "pdf",
           class_level: String(m.class_level || ""),
-          board: normalizeBoard(m.board),
-          subject: normalizeSubject(m.subject, m.class_level),
+          board: brd,
+          subject: subj,
           chapter: String(m.chapter || ("Ch " + chNum)),
           chapter_num: chNum,
           exercise: "",
@@ -299,6 +324,7 @@
           description: "",
           isLocked: false,
           isFree: Boolean(m.is_public_free) || chNum <= 1,
+          has_html: false,
           html_content: "",
           file_url: m.file_url || ""
         });
@@ -483,11 +509,14 @@
         '<button type="button" class="nl-act nl-act-ghost" data-open-login>' + (isBn() ? "লগইন" : "Login") + '</button>'
       );
     }
-    if (it.kind === "ppt" && it.html_content) {
+    if (it.kind === "ppt" && (it.has_html || it.html_content)) {
       return '<button type="button" class="nl-act nl-act-ppt" data-open-slide="' + esc(it.id) + '"><i class="fa-solid fa-chalkboard"></i> ' + (isBn() ? "নোট / PPT" : "Note / PPT") + '</button>';
     }
+    if (it.kind === "notebook" && (it.has_html || it.html_content)) {
+      return '<button type="button" class="nl-act nl-act-ppt" data-open-slide="' + esc(it.id) + '"><i class="fa-solid fa-book-open-reader"></i> ' + (isBn() ? "সমাধান খাতা" : "Notebook HTML") + '</button>';
+    }
     if (it.kind === "pdf" && it.file_url) {
-      return '<a class="nl-act nl-act-pdf" href="' + esc(it.file_url) + '" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> ' + (isBn() ? "PDF / PYQ" : "PDF / PYQ") + '</a>';
+      return '<button type="button" class="nl-act nl-act-pdf" data-open-pdf="' + esc(it.id) + '"><i class="fa-solid fa-shield-halved"></i> ' + (isBn() ? "নোটস স্লাইড" : "Read Slides") + '</button>';
     }
     if (it.kind === "video" && it.file_url) {
       return '<a class="nl-act nl-act-vid" href="' + esc(it.file_url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-circle-play"></i> ' + (isBn() ? "ভিডিও" : "Video") + '</a>';
@@ -575,6 +604,7 @@
       const isOpen = hasItems && (Boolean(q) || state.openChapters.has(ch.key) || (ch.chNum === 1 && state.openChapters.has("1")));
 
       const pptCnt = ch.items.filter(function (x) { return x.kind === "ppt"; }).length;
+      const nbCnt = ch.items.filter(function (x) { return x.kind === "notebook"; }).length;
       const pdfCnt = ch.items.filter(function (x) { return x.kind === "pdf"; }).length;
       const vidCnt = ch.items.filter(function (x) { return x.kind === "video"; }).length;
       const anyLocked = ch.items.some(function (x) { return x.isLocked; });
@@ -582,6 +612,7 @@
 
       const pills = [];
       if (pptCnt) pills.push('<span class="nl-pill nl-pill-ppt"><i class="fa-solid fa-chalkboard"></i> ' + pptCnt + ' PPT</span>');
+      if (nbCnt) pills.push('<span class="nl-pill nl-pill-ppt"><i class="fa-solid fa-book-open-reader"></i> ' + nbCnt + (isBn() ? " খাতা HTML" : " HTML") + '</span>');
       if (pdfCnt) pills.push('<span class="nl-pill nl-pill-pdf"><i class="fa-regular fa-file-pdf"></i> ' + pdfCnt + ' PDF</span>');
       if (vidCnt) pills.push('<span class="nl-pill nl-pill-vid"><i class="fa-solid fa-circle-play"></i> ' + vidCnt + ' Video</span>');
       if (!hasItems) {

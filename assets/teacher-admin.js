@@ -44,9 +44,14 @@
     batches: [],
     notices: [],
     pdfs: [],
+    lessons: [],
     reviews: [],
     careers: [],
-    teacherProfile: null
+    teacherProfile: null,
+    trackerClass: "",
+    trackerStatus: "",
+    trackerSearch: "",
+    urlParamsApplied: false
   };
 
   function setActiveTab(name) {
@@ -56,6 +61,63 @@
     document.querySelectorAll("[data-ta-pane]").forEach(function (p) {
       p.hidden = p.getAttribute("data-ta-pane") !== name;
     });
+  }
+
+  function prefillUpload(targetTab, info) {
+    const cls = String(info.cls || "10");
+    const board = String(info.board || "WBBSE").toUpperCase();
+    const subject = String(info.subject || "");
+    const chNum = String(info.chNum || "1");
+    const chName = String(info.chName || "");
+    const chLabel = chName ? ("Ch " + chNum + ": " + chName) : ("Ch " + chNum);
+
+    if (targetTab === "vault") {
+      if (document.getElementById("v-class")) document.getElementById("v-class").value = cls;
+      if (document.getElementById("v-board")) document.getElementById("v-board").value = board;
+      if (document.getElementById("v-subject")) document.getElementById("v-subject").value = subject;
+      if (document.getElementById("v-chnum")) document.getElementById("v-chnum").value = chNum;
+      if (document.getElementById("v-chname")) document.getElementById("v-chname").value = chName;
+      if (document.getElementById("v-free")) document.getElementById("v-free").checked = (Number(chNum) === 1);
+      setActiveTab("vault");
+      showToast("Pre-filled HTML/PPT upload for Class " + cls + " " + subject + " (" + chLabel + ")");
+    } else if (targetTab === "pdfs") {
+      if (document.getElementById("p-class")) document.getElementById("p-class").value = cls;
+      if (document.getElementById("p-board")) document.getElementById("p-board").value = board;
+      if (document.getElementById("p-subj")) document.getElementById("p-subj").value = subject;
+      if (document.getElementById("p-ch")) document.getElementById("p-ch").value = chLabel;
+      setActiveTab("pdfs");
+      showToast("Pre-filled PDF upload for Class " + cls + " " + subject + " (" + chLabel + ")");
+    } else if (targetTab === "videos") {
+      if (document.getElementById("vid-class")) document.getElementById("vid-class").value = cls;
+      if (document.getElementById("vid-board")) document.getElementById("vid-board").value = board;
+      if (document.getElementById("vid-subj")) document.getElementById("vid-subj").value = subject;
+      if (document.getElementById("vid-ch")) document.getElementById("vid-ch").value = chLabel;
+      if (document.getElementById("vid-free")) document.getElementById("vid-free").checked = (Number(chNum) === 1);
+      setActiveTab("videos");
+      showToast("Pre-filled Video link for Class " + cls + " " + subject + " (" + chLabel + ")");
+    } else if (targetTab) {
+      setActiveTab(targetTab);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function applyUrlParamsOnce() {
+    if (state.urlParamsApplied) return;
+    state.urlParamsApplied = true;
+    const qs = new URLSearchParams(window.location.search || "");
+    const tab = qs.get("tab");
+    if (!tab) return;
+    if (qs.get("class") || qs.get("subject") || qs.get("ch")) {
+      prefillUpload(tab, {
+        cls: qs.get("class") || "10",
+        board: qs.get("board") || "WBBSE",
+        subject: qs.get("subject") || "",
+        chNum: qs.get("ch") || "1",
+        chName: qs.get("chname") || ""
+      });
+    } else {
+      setActiveTab(tab);
+    }
   }
 
   async function verifyAndLoad() {
@@ -92,6 +154,7 @@
     if (monthPill) monthPill.textContent = "Billing Month: " + state.month;
 
     await loadAllData();
+    applyUrlParamsOnce();
   }
 
   async function loadAllData() {
@@ -105,7 +168,8 @@
         sbRest("/rest/v1/notices?select=id,notice_type,title,message,is_active,created_at&order=created_at.desc"),
         sbRest("/rest/v1/study_materials?select=id,title,class_level,board,subject,chapter,file_url,is_public_free,created_at&order=class_level.asc,created_at.desc"),
         sbRest("/rest/v1/parent_reviews?select=id,parent_name,student_class,board,rating,review_text,is_featured,created_at&order=created_at.desc"),
-        sbRest("/rest/v1/teacher_applications?select=id,ref_code,full_name,phone,email,city,preferred_mode,qualification,subjects,classes_range,boards,experience,cv_storage_path,cv_link,note,status,created_at&order=created_at.desc").catch(function () { return []; })
+        sbRest("/rest/v1/teacher_applications?select=id,ref_code,full_name,phone,email,city,preferred_mode,qualification,subjects,classes_range,boards,experience,cv_storage_path,cv_link,note,status,created_at&order=created_at.desc").catch(function () { return []; }),
+        sbRest("/rest/v1/lessons?select=id,title,description,class_level,board,subject,chapter,exercise,video_source,video_url,is_free_demo,sort_order,created_at&order=class_level.asc,sort_order.asc,created_at.desc").catch(function () { return []; })
       ]);
       state.profiles = results[0] || [];
       state.fees = results[1] || [];
@@ -116,6 +180,7 @@
       state.pdfs = results[6] || [];
       state.reviews = results[7] || [];
       state.careers = results[8] || [];
+      state.lessons = results[9] || [];
       renderAll();
     } catch (err) {
       showToast("Error loading data: " + (err && err.message || err), true);
@@ -124,14 +189,77 @@
 
   function renderAll() {
     renderKPIs();
+    renderTracker();
     renderAdmissions();
     renderStudents();
     renderVault();
     renderBatches();
     renderNotices();
     renderPdfs();
+    renderVideos();
     renderReviews();
     renderCareers();
+  }
+
+  function computeWbbseProgress() {
+    const syl = window.TTL_WBBSE_SYLLABUS || {};
+    const util = window.TTL_SYLLABUS_UTIL || {};
+    const normSubj = util.normalizeSubject || function (s) { return String(s || "").trim(); };
+    const extCh = util.extractChapterNum || function () { return 0; };
+
+    const covered = new Set();
+    const mark = function (cls, board, subj, chStr, titleStr, chNumFallback) {
+      if (String(board || "").toUpperCase() !== "WBBSE") return;
+      const c = String(cls || "");
+      const s = normSubj(subj, c);
+      const n = extCh(chStr, titleStr, chNumFallback);
+      if (c && s && n > 0) covered.add(c + "|" + s + "|" + n);
+    };
+
+    state.vault.forEach(function (v) { mark(v.class_level, v.board, v.subject, v.chapter_name, v.title, v.chapter_num); });
+    state.pdfs.forEach(function (p) { mark(p.class_level, p.board, p.subject, p.chapter, p.title, null); });
+    state.lessons.forEach(function (l) { mark(l.class_level, l.board, l.subject, l.chapter, l.title, null); });
+
+    const rows = [];
+    let totalChapters = 0;
+    let doneChapters = 0;
+    let booksStarted = 0;
+
+    Object.keys(syl).sort(function (a, b) { return Number(a) - Number(b); }).forEach(function (cls) {
+      const cd = syl[cls];
+      (cd.subjects || []).forEach(function (book) {
+        const chs = book.chapters || [];
+        let done = 0;
+        let nextCh = null;
+        chs.forEach(function (entry) {
+          const isDone = covered.has(cls + "|" + book.id + "|" + entry[0]);
+          if (isDone) done++;
+          else if (!nextCh) nextCh = entry;
+        });
+        totalChapters += chs.length;
+        doneChapters += done;
+        if (done > 0) booksStarted++;
+        rows.push({
+          cls: cls,
+          boardLabel: cd.boardLabel,
+          book: book,
+          total: chs.length,
+          done: done,
+          pct: chs.length ? Math.round((done / chs.length) * 100) : 0,
+          nextCh: nextCh
+        });
+      });
+    });
+
+    return {
+      rows: rows,
+      totalBooks: rows.length,
+      booksStarted: booksStarted,
+      totalChapters: totalChapters,
+      doneChapters: doneChapters,
+      remaining: Math.max(0, totalChapters - doneChapters),
+      pct: totalChapters ? Math.round((doneChapters / totalChapters) * 100) : 0
+    };
   }
 
   function renderKPIs() {
@@ -147,16 +275,17 @@
     const newCareers = state.careers.filter(function (c) {
       return String(c.status || "new").toLowerCase() === "new";
     }).length;
+    const prog = computeWbbseProgress();
     const cards = [
+      ["fa-solid fa-list-check", prog.doneChapters + "/" + prog.totalChapters, "WBBSE Chapters Done"],
+      ["fa-solid fa-code", state.vault.length, "HTML Chapter Notes"],
+      ["fa-solid fa-file-pdf", state.pdfs.length, "PDF Notes & PYQs"],
+      ["fa-solid fa-circle-play", state.lessons.length, "Video Lessons"],
       ["fa-solid fa-users", students.length, "Total Students"],
       ["fa-solid fa-circle-check", paidThisMonth, "Fee Paid (" + state.month + ")"],
       ["fa-solid fa-user-clock", pendingLeads, "Pending Demo Leads"],
       ["fa-solid fa-seedling", newCareers, "New Teacher CVs"],
-      ["fa-solid fa-code", state.vault.length, "HTML Chapter Notes"],
-      ["fa-solid fa-file-pdf", state.pdfs.length, "PDF Notes & PYQs"],
-      ["fa-solid fa-school", state.batches.filter(function (b) { return b.is_active; }).length, "Active Batches"],
-      ["fa-solid fa-bullhorn", state.notices.filter(function (n) { return n.is_active; }).length, "Active Notices"],
-      ["fa-solid fa-star", state.reviews.length, "Parent Reviews"]
+      ["fa-solid fa-school", state.batches.filter(function (b) { return b.is_active; }).length, "Active Batches"]
     ];
     document.getElementById("ta-kpis").innerHTML = cards.map(function (c) {
       return '<div class="ta-kpi"><div class="ta-kpi-ico"><i class="' + c[0] + '"></i></div><div><strong>' + c[1] + '</strong><span>' + esc(c[2]) + '</span></div></div>';
@@ -261,6 +390,104 @@
         '<td><div class="ta-row-actions">' +
           '<button type="button" class="ta-mini-btn" data-notice-toggle="' + esc(n.id) + '" data-val="' + (n.is_active ? "1" : "0") + '">' + (n.is_active ? 'Hide' : 'Publish') + '</button>' +
           '<button type="button" class="ta-mini-btn is-danger" data-notice-del="' + esc(n.id) + '"><i class="fa-solid fa-trash"></i></button>' +
+        '</div></td></tr>';
+    }).join("");
+  }
+
+  function renderTracker() {
+    const sumEl = document.getElementById("ta-tracker-summary");
+    const gridEl = document.getElementById("ta-tracker-grid");
+    if (!sumEl || !gridEl) return;
+
+    const prog = computeWbbseProgress();
+    sumEl.innerHTML = [
+      ["fa-solid fa-layer-group", prog.doneChapters + " / " + prog.totalChapters, "Completed Chapters"],
+      ["fa-solid fa-chart-line", prog.pct + "%", "Overall Progress"],
+      ["fa-solid fa-hourglass-half", prog.remaining, "Chapters Remaining"],
+      ["fa-solid fa-book-bookmark", prog.booksStarted + " / " + prog.totalBooks, "Textbooks Started"]
+    ].map(function (c) {
+      return '<div class="ta-kpi"><div class="ta-kpi-ico"><i class="' + c[0] + '"></i></div><div><strong>' + c[1] + '</strong><span>' + esc(c[2]) + '</span></div></div>';
+    }).join("");
+
+    const clsFilter = state.trackerClass;
+    const stFilter = state.trackerStatus;
+    const q = state.trackerSearch.trim().toLowerCase();
+
+    const filtered = prog.rows.filter(function (row) {
+      if (clsFilter && row.cls !== clsFilter) return false;
+      if (stFilter === "started" && row.done === 0) return false;
+      if (stFilter === "pending" && row.done > 0) return false;
+      if (q) {
+        const hay = (
+          "class " + row.cls + " " + row.book.id + " " + row.book.bookBn + " " + row.book.bookEn + " " +
+          (row.nextCh ? (row.nextCh[1] + " " + row.nextCh[2]) : "")
+        ).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#9ec0b3;padding:28px;">No matching textbooks found. Clear your filters to see all Class 1–10 books.</div>';
+      return;
+    }
+
+    gridEl.innerHTML = filtered.map(function (row) {
+      const next = row.nextCh;
+      const chNum = next ? next[0] : 1;
+      const chName = next ? next[1] : "";
+      const nextText = next
+        ? ('<strong>Next Topic:</strong> Ch ' + next[0] + ' — ' + esc(next[1]) + (next[2] ? ' <span style="color:#9ec0b3;">(' + esc(next[2]) + ')</span>' : ''))
+        : '<strong style="color:#86efac;"><i class="fa-solid fa-circle-check"></i> All chapters have uploaded materials!</strong>';
+      const dataAttrs =
+        ' data-tr-cls="' + esc(row.cls) + '"' +
+        ' data-tr-board="WBBSE"' +
+        ' data-tr-subj="' + esc(row.book.id) + '"' +
+        ' data-tr-ch="' + esc(chNum) + '"' +
+        ' data-tr-chname="' + esc(chName) + '"';
+
+      return (
+        '<div class="ta-book-card' + (row.done > 0 ? ' has-progress' : '') + '">' +
+          '<div class="ta-book-top">' +
+            '<div class="ta-book-info">' +
+              '<span class="ta-book-kicker"><i class="' + esc(row.book.icon || "fa-solid fa-book") + '"></i> ' + esc(row.boardLabel) + '</span>' +
+              '<h3>' + esc(row.book.bookBn) + '</h3>' +
+              '<p>' + esc(row.book.bookEn) + '</p>' +
+            '</div>' +
+            '<div class="ta-book-stat">' +
+              '<strong>' + row.pct + '%</strong>' +
+              '<span>' + row.done + '/' + row.total + ' ch</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ta-book-bar"><div class="ta-book-bar-fill" style="width:' + row.pct + '%;"></div></div>' +
+          '<div class="ta-book-next">' + nextText + '</div>' +
+          '<div class="ta-book-actions">' +
+            '<button type="button" class="ta-mini-btn is-mint" data-tr-upload="vault"' + dataAttrs + '><i class="fa-solid fa-code"></i> + HTML/PPT</button>' +
+            '<button type="button" class="ta-mini-btn" data-tr-upload="pdfs"' + dataAttrs + '><i class="fa-solid fa-file-pdf"></i> + PDF</button>' +
+            '<button type="button" class="ta-mini-btn" data-tr-upload="videos"' + dataAttrs + '><i class="fa-solid fa-circle-play"></i> + Video</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function renderVideos() {
+    const body = document.getElementById("ta-videos-body");
+    if (!body) return;
+    if (!state.lessons.length) {
+      body.innerHTML = '<tr><td colspan="6">No video lessons added yet. Paste a YouTube link above!</td></tr>';
+      return;
+    }
+    body.innerHTML = state.lessons.map(function (l) {
+      return '<tr>' +
+        '<td><strong>' + esc(l.title) + '</strong>' + (l.description ? '<br><small style="color:#9ec0b3;">' + esc(l.description) + '</small>' : '') + '</td>' +
+        '<td>Class ' + esc(l.class_level) + ' · ' + esc(l.board) + '</td>' +
+        '<td>' + esc(l.subject) + '<br><small>' + esc(l.chapter) + (l.exercise ? ' · ' + esc(l.exercise) : '') + '</small></td>' +
+        '<td><span class="ta-pill ta-pill-muted">' + esc(l.video_source || "youtube") + '</span></td>' +
+        '<td><span class="ta-pill ' + (l.is_free_demo ? 'ta-pill-ok' : 'ta-pill-warn') + '">' + (l.is_free_demo ? 'Free Demo' : 'Locked') + '</span></td>' +
+        '<td><div class="ta-row-actions">' +
+          '<a class="ta-mini-btn is-mint" href="' + esc(l.video_url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Watch</a>' +
+          '<button type="button" class="ta-mini-btn is-danger" data-vid-del="' + esc(l.id) + '"><i class="fa-solid fa-trash"></i></button>' +
         '</div></td></tr>';
     }).join("");
   }
@@ -495,8 +722,20 @@
           ["data-batch-del", "offline_batches", "Batch deleted"],
           ["data-notice-del", "notices", "Notice deleted"],
           ["data-pdf-del", "study_materials", "PDF deleted"],
+          ["data-vid-del", "lessons", "Video lesson deleted"],
           ["data-rev-del", "parent_reviews", "Review deleted"]
         ];
+        const trUp = ev.target.closest("[data-tr-upload]");
+        if (trUp) {
+          prefillUpload(trUp.dataset.trUpload, {
+            cls: trUp.dataset.trCls,
+            board: trUp.dataset.trBoard,
+            subject: trUp.dataset.trSubj,
+            chNum: trUp.dataset.trCh,
+            chName: trUp.dataset.trChname
+          });
+          return;
+        }
         for (let i = 0; i < delMap.length; i++) {
           const btn = ev.target.closest("[" + delMap[i][0] + "]");
           if (btn) {
@@ -541,6 +780,14 @@
         showToast("Action failed: " + (err && err.message || err), true);
       }
     });
+
+    // Tracker filters
+    const trCls = document.getElementById("tr-class-filter");
+    const trSt = document.getElementById("tr-status-filter");
+    const trSearch = document.getElementById("tr-search");
+    if (trCls) trCls.addEventListener("change", function () { state.trackerClass = trCls.value || ""; renderTracker(); });
+    if (trSt) trSt.addEventListener("change", function () { state.trackerStatus = trSt.value || ""; renderTracker(); });
+    if (trSearch) trSearch.addEventListener("input", function () { state.trackerSearch = trSearch.value || ""; renderTracker(); });
 
     // HTML file picker -> auto-read into textarea
     const vFile = document.getElementById("v-file");
@@ -648,6 +895,35 @@
         await loadAllData();
       } catch (err) { showToast("Failed: " + err.message, true); }
     });
+
+    // Add Video Lesson (YouTube / Instagram / Cloudinary -> public.lessons)
+    const vidForm = document.getElementById("ta-video-form");
+    if (vidForm) {
+      vidForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        try {
+          await sbRest("/rest/v1/lessons", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+            body: JSON.stringify({
+              title: document.getElementById("vid-title").value.trim(),
+              description: document.getElementById("vid-desc").value.trim() || null,
+              class_level: Number(document.getElementById("vid-class").value) || 10,
+              board: document.getElementById("vid-board").value,
+              subject: document.getElementById("vid-subj").value.trim(),
+              chapter: document.getElementById("vid-ch").value.trim(),
+              exercise: document.getElementById("vid-ex").value.trim() || "Concept Visualization",
+              video_source: document.getElementById("vid-source").value || "youtube",
+              video_url: document.getElementById("vid-url").value.trim(),
+              is_free_demo: document.getElementById("vid-free").checked
+            })
+          });
+          ev.target.reset();
+          showToast("Video lesson saved to Supabase!");
+          await loadAllData();
+        } catch (err) { showToast("Failed: " + err.message, true); }
+      });
+    }
 
     // Add Review
     document.getElementById("ta-review-form").addEventListener("submit", async function (ev) {

@@ -10,12 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="icon" type="image/png" href="../images/logo.png">
-  <link rel="stylesheet" href="../assets/styles.css?v=20261228r18">
-  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r18">
-  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r18">
-  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r18">
-  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r18">
-  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r18">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/editorial.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r21">
 </head>
 <body data-base="../" data-page="admin">
   <div id="site-header-mount"></div>
@@ -49,12 +49,14 @@
 
         <nav class="ta-tabs" role="tablist" aria-label="Admin sections">
           <button type="button" class="ta-tab is-active" data-ta-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+          <button type="button" class="ta-tab" data-ta-tab="tracker"><i class="fa-solid fa-list-check"></i> Syllabus Tracker</button>
+          <button type="button" class="ta-tab" data-ta-tab="vault"><i class="fa-solid fa-code"></i> HTML Notes</button>
+          <button type="button" class="ta-tab" data-ta-tab="pdfs"><i class="fa-solid fa-file-pdf"></i> PDF Notes</button>
+          <button type="button" class="ta-tab" data-ta-tab="videos"><i class="fa-solid fa-circle-play"></i> Videos</button>
           <button type="button" class="ta-tab" data-ta-tab="admissions"><i class="fa-solid fa-user-clock"></i> Admissions</button>
           <button type="button" class="ta-tab" data-ta-tab="students"><i class="fa-solid fa-users"></i> Students &amp; Fees</button>
-          <button type="button" class="ta-tab" data-ta-tab="vault"><i class="fa-solid fa-code"></i> HTML Notes</button>
           <button type="button" class="ta-tab" data-ta-tab="batches"><i class="fa-solid fa-school"></i> Batches</button>
           <button type="button" class="ta-tab" data-ta-tab="notices"><i class="fa-solid fa-bullhorn"></i> Notices</button>
-          <button type="button" class="ta-tab" data-ta-tab="pdfs"><i class="fa-solid fa-file-pdf"></i> PDF Notes</button>
           <button type="button" class="ta-tab" data-ta-tab="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
           <button type="button" class="ta-tab" data-ta-tab="careers"><i class="fa-solid fa-seedling"></i> Careers</button>
         </nav>
@@ -67,11 +69,58 @@
           <div class="ta-panel">
             <div class="ta-panel-head"><h2>Quick Actions</h2></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" class="ttl-btn-mint" data-jump-tab="vault"><i class="fa-solid fa-upload"></i> Upload HTML Chapter</button>
+              <button type="button" class="ttl-btn-mint" data-jump-tab="tracker"><i class="fa-solid fa-list-check"></i> Open Class 1–10 Syllabus Tracker</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="vault"><i class="fa-solid fa-upload"></i> Upload HTML Chapter</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="videos"><i class="fa-solid fa-circle-play"></i> Add YouTube Video</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="students"><i class="fa-solid fa-indian-rupee-sign"></i> Mark Offline Fee Paid</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="admissions"><i class="fa-solid fa-inbox"></i> Review Demo Requests</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="notices"><i class="fa-solid fa-bullhorn"></i> Post Notice</button>
             </div>
+          </div>
+        </div>
+
+        <!-- TAB: SYLLABUS TRACKER (Class 1–10 WBBSE / WBBPE) -->
+        <div class="ta-pane" data-ta-pane="tracker" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head">
+              <div>
+                <h2>Class 1–10 Syllabus Progress Tracker (WBBSE / WBBPE)</h2>
+                <p class="ta-sub" style="margin-top:3px;">See every official textbook, completed vs remaining chapters, and your exact Next Topic — click any upload button to jump in pre-filled.</p>
+              </div>
+              <a class="ta-mini-btn is-mint" href="../notes/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Library</a>
+            </div>
+            <div class="ta-tracker-summary" id="ta-tracker-summary"></div>
+            <div class="ta-tracker-controls">
+              <div class="ta-field">
+                <label for="tr-class-filter">Filter Class</label>
+                <select id="tr-class-filter">
+                  <option value="">All Classes (1–10)</option>
+                  <option value="1">Class 1</option>
+                  <option value="2">Class 2</option>
+                  <option value="3">Class 3</option>
+                  <option value="4">Class 4</option>
+                  <option value="5">Class 5</option>
+                  <option value="6">Class 6</option>
+                  <option value="7">Class 7</option>
+                  <option value="8">Class 8</option>
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
+                </select>
+              </div>
+              <div class="ta-field">
+                <label for="tr-status-filter">Status</label>
+                <select id="tr-status-filter">
+                  <option value="">All Books</option>
+                  <option value="started">Started (Has Uploads)</option>
+                  <option value="pending">Not Started Yet</option>
+                </select>
+              </div>
+              <div class="ta-field ta-grow">
+                <label for="tr-search">Search Book or Chapter</label>
+                <input id="tr-search" type="search" placeholder="e.g. Wings, Butterfly, গণিত, Light...">
+              </div>
+            </div>
+            <div class="ta-tracker-grid" id="ta-tracker-grid"></div>
           </div>
         </div>
 
@@ -191,6 +240,32 @@
           </div>
         </div>
 
+        <!-- TAB: VIDEOS (YouTube / Instagram / Cloudinary -> public.lessons) -->
+        <div class="ta-pane" data-ta-pane="videos" hidden>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>Add Video Lesson Link (YouTube / Instagram / Cloudinary)</h2></div>
+            <form id="ta-video-form">
+              <div class="ta-form-grid">
+                <div class="ta-field"><label>Class *</label><select id="vid-class" required><option value="10" selected>Class 10</option><option value="9">Class 9</option><option value="8">Class 8</option><option value="7">Class 7</option><option value="6">Class 6</option><option value="5">Class 5</option><option value="4">Class 4</option><option value="3">Class 3</option><option value="2">Class 2</option><option value="1">Class 1</option></select></div>
+                <div class="ta-field"><label>Board *</label><select id="vid-board" required><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+                <div class="ta-field"><label>Source *</label><select id="vid-source" required><option value="youtube" selected>YouTube</option><option value="instagram">Instagram</option><option value="cloudinary">Cloudinary</option></select></div>
+                <div class="ta-field"><label>Subject *</label><input id="vid-subj" required placeholder="Mathematics / Physical Science / Wings (English)"></div>
+                <div class="ta-field"><label>Chapter *</label><input id="vid-ch" required placeholder="Ch 1: ..."></div>
+                <div class="ta-field"><label>Exercise / Part</label><input id="vid-ex" value="Concept Visualization" placeholder="Part 1 / Ex 1.1"></div>
+                <div class="ta-field ta-span-2"><label>Video Title *</label><input id="vid-title" required placeholder="e.g. গ্যাসের আচরণ — সহজ ব্যাখ্যা (Part 1)"></div>
+                <div class="ta-field"><label>Video URL *</label><input id="vid-url" type="url" required placeholder="https://youtu.be/... or https://youtube.com/watch?v=..."></div>
+                <div class="ta-field ta-span-3"><label>Short Description</label><input id="vid-desc" placeholder="Optional summary shown to students"></div>
+              </div>
+              <div class="ta-checks"><label><input type="checkbox" id="vid-free" checked> Free Demo (open to all students)</label></div>
+              <button type="submit" class="ttl-btn-mint"><i class="fa-solid fa-circle-play"></i> Save Video Lesson</button>
+            </form>
+          </div>
+          <div class="ta-panel">
+            <div class="ta-panel-head"><h2>All Video Lessons</h2></div>
+            <div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>Title</th><th>Class / Board</th><th>Subject / Chapter</th><th>Source</th><th>Access</th><th>Action</th></tr></thead><tbody id="ta-videos-body"></tbody></table></div>
+          </div>
+        </div>
+
         <!-- TAB: REVIEWS -->
         <div class="ta-pane" data-ta-pane="reviews" hidden>
           <div class="ta-panel">
@@ -239,10 +314,11 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/config.js?v=20261228r18"></script>
-  <script src="../assets/i18n.js?v=20261228r18"></script>
-  <script src="../assets/app.js?v=20261228r18"></script>
-  <script src="../assets/editorial.js?v=20261228r18"></script>
-  <script src="../assets/teacher-admin.js?v=20261228r18"></script>
+  <script src="../assets/config.js?v=20261228r21"></script>
+  <script src="../assets/i18n.js?v=20261228r21"></script>
+  <script src="../assets/app.js?v=20261228r21"></script>
+  <script src="../assets/editorial.js?v=20261228r21"></script>
+  <script src="../assets/wbbse-syllabus.js?v=20261228r21"></script>
+  <script src="../assets/teacher-admin.js?v=20261228r21"></script>
 </body>
 </html>

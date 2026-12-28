@@ -10,57 +10,7 @@
 
   const ALL_CLASSES = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
   const ALL_BOARDS = ["WBBSE", "CBSE", "ICSE"];
-
-  // Official WBBSE Class 10 master syllabus index (matches Supabase chapters)
-  const SYLLABUS_INDEX = {
-    "10|WBBSE": {
-      "Mathematics": [
-        [1, "একচলবিশিষ্ট দ্বিঘাত সমীকরণ", "Quadratic Equations with One Variable"],
-        [2, "সরল সুদকষা", "Simple Interest"],
-        [3, "বৃত্ত সম্পর্কিত উপপাদ্য", "Theorems Related to Circle"],
-        [4, "আয়তঘন", "Rectangular Parallelepiped (Cuboid)"],
-        [5, "অনুপাত ও সমানুপাত", "Ratio and Proportion"],
-        [6, "চক্রবৃদ্ধি সুদ ও সমহার বৃদ্ধি/হ্রাস", "Compound Interest & Uniform Rate"],
-        [7, "বৃত্তস্থ কোণ সম্পর্কিত উপপাদ্য", "Theorems on Angles in a Circle"],
-        [8, "লম্ব বৃত্তাকার চোঙ", "Right Circular Cylinder"],
-        [9, "দ্বিঘাত করণী", "Quadratic Surds"],
-        [10, "বৃত্তস্থ চতুর্ভুজ সংক্রান্ত উপপাদ্য", "Theorems on Cyclic Quadrilateral"],
-        [11, "সম্পাদ্য: পরিবৃত্ত ও অন্তর্বৃত্ত অঙ্কন", "Construction: Circumcircle & Incircle"],
-        [12, "গোলক", "Sphere"],
-        [13, "ভেদ", "Variation"],
-        [14, "অংশীদারি কারবার", "Partnership Business"],
-        [15, "বৃত্তের স্পর্শক সংক্রান্ত উপপাদ্য", "Theorems on Tangents to a Circle"],
-        [16, "লম্ব বৃত্তাকার শঙ্কু", "Right Circular Cone"],
-        [17, "সম্পাদ্য: বৃত্তের স্পর্শক অঙ্কন", "Construction: Tangent to a Circle"],
-        [18, "সদৃশতা", "Similarity"],
-        [19, "বিভিন্ন ঘনবস্তু সংক্রান্ত বাস্তব সমস্যা", "Problems on Different Solid Objects"],
-        [20, "ত্রিকোণমিতি: কোণ পরিমাপের ধারণা", "Trigonometry: Concept of Angle Measurement"],
-        [21, "সম্পাদ্য: মধ্যসমানুপাতী নির্ণয়", "Construction: Determination of Mean Proportional"],
-        [22, "পিথাগোরাসের উপপাদ্য", "Pythagoras Theorem"],
-        [23, "ত্রিকোণমিতিক অনুপাত ও অভেদাবলি", "Trigonometric Ratios & Identities"],
-        [24, "পূরক কোণের ত্রিকোণমিতিক অনুপাত", "Trigonometric Ratios of Complementary Angles"],
-        [25, "উচ্চতা ও দূরত্ব", "Heights and Distances"],
-        [26, "রাশিবিজ্ঞান: গড়, মধ্যমা, ওজাইভ, সংখ্যাগুরুমান", "Statistics: Mean, Median, Ogive, Mode"]
-      ],
-      "Physical Science": [
-        [1, "পরিবেশের জন্য ভাবনা", "Concerns about Our Environment"],
-        [2, "গ্যাসের আচরণ", "Behaviour of Gases"],
-        [3, "রাসায়নিক গণনা", "Chemical Calculations"],
-        [4, "তাপের ঘটনাসমূহ", "Thermal Phenomena"],
-        [5, "আলো", "Light"],
-        [6, "চলতড়িৎ", "Current Electricity"],
-        [7, "পরমাণুর নিউক্লিয়াস", "Atomic Nucleus"],
-        [8, "পদার্থের ভৌত ও রাসায়নিক ধর্মসমূহ", "Physical & Chemical Properties of Matter"]
-      ],
-      "Life Science": [
-        [1, "জীবজগতে নিয়ন্ত্রণ ও সমন্বয়", "Control & Coordination in Living Organisms"],
-        [2, "জীবনের প্রবাহমানতা", "Continuity of Life"],
-        [3, "বংশগতি এবং কয়েকটি সাধারণ জিনগত রোগ", "Heredity & Common Genetic Diseases"],
-        [4, "অভিব্যক্তি ও অভিযোজন", "Evolution & Adaptation"],
-        [5, "পরিবেশ, তার সম্পদ এবং তাদের সংরক্ষণ", "Environment, Its Resources & Conservation"]
-      ]
-    }
-  };
+  const UTIL = window.TTL_SYLLABUS_UTIL || {};
 
   const SUBJECT_ICON = {
     "Mathematics": "fa-solid fa-square-root-variable",
@@ -71,24 +21,29 @@
     "Chemistry": "fa-solid fa-vial",
     "Biology": "fa-solid fa-seedling",
     "English": "fa-solid fa-book-open",
-    "Bengali": "fa-solid fa-feather"
+    "Wings (English)": "fa-solid fa-dove",
+    "Bengali": "fa-solid fa-feather",
+    "Bhasha Path": "fa-solid fa-pen-nib",
+    "Amar Boi": "fa-solid fa-book-open",
+    "Sahaj Path": "fa-solid fa-feather",
+    "Amader Paribesh": "fa-solid fa-leaf",
+    "Swasthya O Sharirsiksha": "fa-solid fa-heart-pulse",
+    "History": "fa-solid fa-landmark",
+    "Geography": "fa-solid fa-earth-asia"
   };
 
   function esc(v) { return window.TTL.esc(v); }
   function isBn() { return document.body.classList.contains("lang-bn"); }
   function toBnDigits(s) {
-    return String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
+    return UTIL.toBnDigits ? UTIL.toBnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
   }
   function bnToEnDigits(s) {
-    return String(s).replace(/[০-৯]/g, function (d) { return String("০১২৩৪৫৬৭৮৯".indexOf(d)); });
+    return UTIL.bnToEnDigits ? UTIL.bnToEnDigits(s) : String(s).replace(/[০-৯]/g, function (d) { return String("০১২৩৪৫৬৭৮৯".indexOf(d)); });
   }
 
-  function normalizeSubject(s) {
-    const raw = String(s || "General").trim();
-    if (/^math|গণিত/i.test(raw)) return "Mathematics";
-    if (/phys|ভৌত/i.test(raw)) return "Physical Science";
-    if (/life|bio|জীবন/i.test(raw)) return "Life Science";
-    return raw;
+  function normalizeSubject(s, cls) {
+    if (UTIL.normalizeSubject) return UTIL.normalizeSubject(s, cls);
+    return String(s || "General").trim();
   }
 
   function normalizeBoard(b) {
@@ -98,13 +53,14 @@
   }
 
   function extractChapterNum(chStr, titleStr, fallbackNum) {
+    if (UTIL.extractChapterNum) return UTIL.extractChapterNum(chStr, titleStr, fallbackNum);
     if (fallbackNum && Number.isFinite(Number(fallbackNum)) && Number(fallbackNum) > 0) {
       return Math.floor(Number(fallbackNum));
     }
     const hay = bnToEnDigits(String(chStr || "") + " " + String(titleStr || ""));
     const m = hay.match(/(?:ch(?:apter)?\.?\s*|অধ্যায়\s*)(\d+)/i);
     if (m) return Number(m[1]);
-    return 0; // Unnumbered / General topic
+    return 0;
   }
 
   function parseSubPart(item, chNum) {
@@ -200,11 +156,21 @@
     return state.items.filter(function (it) { return it.class_level === cls && it.board === board; }).length;
   }
 
+  function getWbbseSubjects(cls) {
+    const cd = (window.TTL_WBBSE_SYLLABUS || {})[String(cls || "")];
+    return cd && Array.isArray(cd.subjects) ? cd.subjects : [];
+  }
+
+  function getBookMeta(cls, board, subjId) {
+    if (board !== "WBBSE") return null;
+    const list = getWbbseSubjects(cls);
+    return list.find(function (b) { return b.id === subjId; }) || null;
+  }
+
   function getSubjectsFor(cls, board) {
     const set = new Set();
-    const syl = SYLLABUS_INDEX[cls + "|" + board];
-    if (syl) {
-      Object.keys(syl).forEach(function (s) { set.add(s); });
+    if (board === "WBBSE") {
+      getWbbseSubjects(cls).forEach(function (b) { set.add(b.id); });
     }
     state.items.forEach(function (it) {
       if (it.class_level === cls && it.board === board) set.add(it.subject);
@@ -214,7 +180,8 @@
 
   function buildChapters(cls, board, subject) {
     const map = new Map();
-    const sylList = (SYLLABUS_INDEX[cls + "|" + board] || {})[subject] || [];
+    const book = getBookMeta(cls, board, subject);
+    const sylList = book && Array.isArray(book.chapters) ? book.chapters : [];
 
     sylList.forEach(function (entry) {
       const num = entry[0];
@@ -304,7 +271,7 @@
           kind: "ppt",
           class_level: String(v.class_level || ""),
           board: normalizeBoard(v.board),
-          subject: normalizeSubject(v.subject),
+          subject: normalizeSubject(v.subject, v.class_level),
           chapter: String(v.chapter_name || ("Ch " + chNum)),
           chapter_num: chNum,
           exercise: "",
@@ -324,7 +291,7 @@
           kind: "pdf",
           class_level: String(m.class_level || ""),
           board: normalizeBoard(m.board),
-          subject: normalizeSubject(m.subject),
+          subject: normalizeSubject(m.subject, m.class_level),
           chapter: String(m.chapter || ("Ch " + chNum)),
           chapter_num: chNum,
           exercise: "",
@@ -345,7 +312,7 @@
           kind: "video",
           class_level: String(l.class_level || ""),
           board: normalizeBoard(l.board),
-          subject: normalizeSubject(l.subject),
+          subject: normalizeSubject(l.subject, l.class_level),
           chapter: String(l.chapter || "Visual Concepts"),
           chapter_num: chNum,
           exercise: l.exercise || "",
@@ -386,9 +353,12 @@
     if (!el) return;
     el.innerHTML = ALL_CLASSES.map(function (c) {
       const cnt = classCount(c);
+      const bookCnt = getWbbseSubjects(c).length;
       const cls = "nl-class-btn" + (state.selectedClass === c ? " is-active" : "") + (cnt > 0 ? " has-data" : "");
       const label = isBn() ? ("ক্লাস " + toBnDigits(c)) : ("Class " + c);
-      const sub = cnt > 0 ? (isBn() ? (toBnDigits(cnt) + " ফাইল") : (cnt + " items")) : (isBn() ? "শীঘ্রই" : "Ready");
+      const sub = cnt > 0
+        ? (isBn() ? (toBnDigits(cnt) + " ফাইল") : (cnt + " items"))
+        : (bookCnt > 0 ? (isBn() ? (toBnDigits(bookCnt) + "টি বই") : (bookCnt + " books")) : (isBn() ? "শীঘ্রই" : "Ready"));
       return '<button type="button" class="' + cls + '" data-nl-class="' + c + '" aria-pressed="' + (state.selectedClass === c) + '"><strong>' + label + '</strong><span>' + sub + '</span></button>';
     }).join("");
   }
@@ -399,7 +369,9 @@
     el.innerHTML = ALL_BOARDS.map(function (b) {
       const cnt = boardCount(state.selectedClass, b);
       const active = state.selectedBoard === b;
-      return '<button type="button" class="nl-board-btn' + (active ? ' is-active' : '') + '" data-nl-board="' + b + '" aria-pressed="' + active + '">' + b + ' <small>' + cnt + '</small></button>';
+      const bookCnt = b === "WBBSE" ? getWbbseSubjects(state.selectedClass).length : 0;
+      const badge = cnt > 0 ? cnt : (bookCnt > 0 ? (bookCnt + " books") : "0");
+      return '<button type="button" class="nl-board-btn' + (active ? ' is-active' : '') + '" data-nl-board="' + b + '" aria-pressed="' + active + '">' + b + ' <small>' + badge + '</small></button>';
     }).join("");
   }
 
@@ -415,12 +387,93 @@
       const count = state.items.filter(function (it) {
         return it.class_level === state.selectedClass && it.board === state.selectedBoard && it.subject === s;
       }).length;
-      const ico = SUBJECT_ICON[s] || "fa-solid fa-book";
+      const meta = getBookMeta(state.selectedClass, state.selectedBoard, s);
+      const ico = (meta && meta.icon) || SUBJECT_ICON[s] || "fa-solid fa-book";
       const active = state.selectedSubject === s;
-      const chTotal = buildChapters(state.selectedClass, state.selectedBoard, s).length;
-      const badge = count > 0 ? (count + " · " + chTotal + " ch") : (chTotal + " ch");
+      const chList = buildChapters(state.selectedClass, state.selectedBoard, s);
+      const doneCnt = chList.filter(function (c) { return c.items.length > 0; }).length;
+      const badge = doneCnt > 0 ? (doneCnt + "/" + chList.length) : (chList.length + " ch");
       return '<button type="button" class="nl-subj-btn' + (active ? ' is-active' : '') + '" data-nl-subj="' + esc(s) + '" aria-pressed="' + active + '"><i class="' + ico + '"></i><span>' + esc(s) + '</span><span class="nl-subj-count">' + badge + '</span></button>';
     }).join("");
+  }
+
+  function buildAdminUploadUrl(ch, tab) {
+    const t = tab || "vault";
+    const qs = new URLSearchParams({
+      tab: t,
+      class: state.selectedClass,
+      board: state.selectedBoard,
+      subject: state.selectedSubject,
+      ch: String(ch.chNum > 0 ? ch.chNum : 1),
+      chname: ch.titleBn || ch.titleEn || ""
+    });
+    return "../teacher-admin/?" + qs.toString();
+  }
+
+  function renderBookCard(rawChapters) {
+    const mount = document.getElementById("nl-book-card-mount");
+    if (!mount) return;
+    if (!rawChapters || !rawChapters.length) {
+      mount.innerHTML = "";
+      return;
+    }
+    const cd = (window.TTL_WBBSE_SYLLABUS || {})[state.selectedClass];
+    const meta = getBookMeta(state.selectedClass, state.selectedBoard, state.selectedSubject);
+    const total = rawChapters.length;
+    const done = rawChapters.filter(function (c) { return c.items.length > 0; }).length;
+    const remaining = Math.max(0, total - done);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const nextCh = rawChapters.find(function (c) { return c.items.length === 0; }) || null;
+    const ico = (meta && meta.icon) || SUBJECT_ICON[state.selectedSubject] || "fa-solid fa-book";
+    const kicker = (cd && state.selectedBoard === "WBBSE")
+      ? cd.boardLabel
+      : (state.selectedBoard + " · Class " + state.selectedClass);
+    const bookBn = meta ? meta.bookBn : state.selectedSubject;
+    const bookEn = meta ? meta.bookEn : (isBn() ? "অধ্যায়ভিত্তিক নোটস ও PYQ সূচি" : "Chapter-wise Notes, PPTs & PYQs");
+
+    const progressText = isBn()
+      ? (toBnDigits(done) + " / " + toBnDigits(total) + "টি অধ্যায় সম্পন্ন · বাকি " + toBnDigits(remaining))
+      : (done + " / " + total + " Chapters Done · " + remaining + " left");
+
+    const nextHtml = nextCh
+      ? (
+        '<div class="nl-next-chip">' +
+          '<span class="nl-next-label"><i class="fa-solid fa-arrow-right"></i> ' + (isBn() ? "পরবর্তী টপিক" : "Next Topic") + '</span>' +
+          '<strong>' + (nextCh.chNum > 0 ? (isBn() ? ("অধ্যায় " + toBnDigits(nextCh.chNum) + ": ") : ("Ch " + nextCh.chNum + ": ")) : "") + esc(nextCh.titleBn) + '</strong>' +
+          (nextCh.titleEn ? '<span style="color:#a9c7bc;">(' + esc(nextCh.titleEn) + ')</span>' : '') +
+        '</div>' +
+        (state.isTeacher
+          ? '<a class="nl-act nl-act-upload" href="' + esc(buildAdminUploadUrl(nextCh, "vault")) + '"><i class="fa-solid fa-upload"></i> ' + (isBn() ? "পরবর্তীটি আপলোড" : "+ Upload Next") + '</a>'
+          : '<a class="nl-act nl-act-upload" href="https://wa.me/918620083601?text=' + encodeURIComponent("Hello Time Tale Learning, please upload Class " + state.selectedClass + " " + state.selectedBoard + " " + state.selectedSubject + " - Ch " + nextCh.chNum + ": " + nextCh.titleBn) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "রিকোয়েস্ট" : "Request Next") + '</a>')
+      )
+      : (
+        '<div class="nl-next-chip is-done">' +
+          '<span class="nl-next-label"><i class="fa-solid fa-circle-check"></i> ' + (isBn() ? "সম্পূর্ণ" : "Complete") + '</span>' +
+          '<strong>' + (isBn() ? "এই বইয়ের সব অধ্যায়ে নোটস আপলোড হয়ে গেছে!" : "All chapters in this textbook have live materials!") + '</strong>' +
+        '</div>'
+      );
+
+    mount.innerHTML =
+      '<div class="nl-book-card">' +
+        '<div class="nl-book-head">' +
+          '<div class="nl-book-left">' +
+            '<span class="nl-book-ico"><i class="' + ico + '"></i></span>' +
+            '<div class="nl-book-meta">' +
+              '<span class="nl-book-kicker"><i class="fa-solid fa-book-bookmark"></i> ' + esc(kicker) + '</span>' +
+              '<h3>' + esc(bookBn) + '</h3>' +
+              '<p>' + esc(bookEn) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="nl-book-pct">' +
+            '<strong>' + (isBn() ? toBnDigits(pct) : pct) + '%</strong>' +
+            '<span>' + progressText + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="nl-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
+          '<div class="nl-progress-fill" style="width:' + pct + '%;"></div>' +
+        '</div>' +
+        '<div class="nl-next-row">' + nextHtml + '</div>' +
+      '</div>';
   }
 
   function renderActionButtons(it) {
@@ -449,23 +502,25 @@
 
     const subjects = getSubjectsFor(state.selectedClass, state.selectedBoard);
     if (!subjects.length) {
+      renderBookCard([]);
       const waText = encodeURIComponent("Hello Time Tale Learning, please share notes & PYQs for Class " + state.selectedClass + " (" + state.selectedBoard + ").");
       summaryEl.innerHTML = '<span><strong>Class ' + state.selectedClass + ' · ' + state.selectedBoard + '</strong> — ' + (isBn() ? "নোটস শীঘ্রই আপলোড হচ্ছে" : "Library organizing in progress") + '</span>';
       mountEl.innerHTML =
         '<div class="nl-empty-card">' +
           '<div class="nl-empty-ico"><i class="fa-solid fa-layer-group"></i></div>' +
           '<h3>' + (isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass) + " (" + state.selectedBoard + ") — নোটস শীঘ্রই আসছে") : ("Class " + state.selectedClass + " (" + state.selectedBoard + ") — Notes Coming Soon")) + '</h3>' +
-          '<p>' + (isBn() ? "এই শ্রেণি ও বোর্ডের অধ্যায়ভিত্তিক নোটস, PPT এবং PYQ সাজানো হচ্ছে। আপনার প্রয়োজন হলে WhatsApp-এ অগ্রাধিকার অনুরোধ করুন অথবা Class 10 WBBSE-এর সম্পূর্ণ সাজানো লাইব্রেরি দেখুন।" : "Chapter-wise notes, interactive PPTs, and PYQs for this class and board are being organized. Request priority notes on WhatsApp or explore the complete Class 10 WBBSE library right now.") + '</p>' +
+          '<p>' + (isBn() ? "এই শ্রেণি ও বোর্ডের অধ্যায়ভিত্তিক নোটস, PPT এবং PYQ সাজানো হচ্ছে। আপনার প্রয়োজন হলে WhatsApp-এ অগ্রাধিকার অনুরোধ করুন অথবা Class 1–10 WBBSE-এর সম্পূর্ণ বইয়ের সূচি দেখুন।" : "Chapter-wise notes, interactive PPTs, and PYQs for this class and board are being organized. Request priority notes on WhatsApp or switch to WBBSE for the complete Class 1–10 textbook & chapter tracker.") + '</p>' +
           '<div class="nl-empty-actions">' +
             '<a class="ttl-btn-mint" href="https://wa.me/918620083601?text=' + waText + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "নোটস রিকোয়েস্ট করুন" : "Request Notes") + '</a>' +
             '<button type="button" class="ttl-btn-outline" data-nl-jump-c10><i class="fa-solid fa-book-open"></i> ' + (isBn() ? "Class 10 WBBSE দেখুন" : "Browse Class 10 WBBSE") + '</button>' +
-            (state.isTeacher ? '<a class="ttl-btn-outline" href="../teacher-admin/"><i class="fa-solid fa-upload"></i> Upload in Admin</a>' : '') +
+            (state.isTeacher ? '<a class="ttl-btn-outline" href="../teacher-admin/?tab=tracker"><i class="fa-solid fa-list-check"></i> Open Syllabus Tracker</a>' : '') +
           '</div>' +
         '</div>';
       return;
     }
 
     const rawChapters = buildChapters(state.selectedClass, state.selectedBoard, state.selectedSubject);
+    renderBookCard(rawChapters);
     const q = state.search.trim().toLowerCase();
 
     const filteredChapters = rawChapters.map(function (ch) {
@@ -572,23 +627,30 @@
         ? "https://wa.me/918620083601?text=" + encodeURIComponent("Hello Time Tale Learning, please upload notes for Class " + state.selectedClass + " " + state.selectedBoard + " " + state.selectedSubject + " - Ch " + ch.chNum + ": " + ch.titleBn)
         : "";
 
+      const emptyAction = state.isTeacher
+        ? '<a class="nl-act nl-act-upload-light" href="' + esc(buildAdminUploadUrl(ch, "vault")) + '"><i class="fa-solid fa-upload"></i> ' + (isBn() ? "আপলোড" : "+ Upload") + '</a>'
+        : '<a class="nl-act nl-act-ghost" style="padding:5px 11px;font-size:11.5px;" href="' + waReq + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "রিকোয়েস্ট" : "Request") + '</a>';
+
+      const headInner =
+        '<div class="nl-ch-left">' +
+          '<span class="nl-ch-num">' + esc(numBadge) + '</span>' +
+          '<div class="nl-ch-titles">' +
+            '<h3>' + esc(ch.titleBn) + '</h3>' +
+            (ch.titleEn ? '<span>' + esc(ch.titleEn) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="nl-ch-right">' +
+          pills.join("") +
+          (hasItems
+            ? '<span class="nl-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>'
+            : emptyAction) +
+        '</div>';
+
       return (
         '<article class="nl-chapter' + (isOpen ? ' is-open' : '') + (!hasItems ? ' is-empty' : '') + '">' +
-          '<button type="button" class="nl-ch-head" ' + (hasItems ? ('data-nl-ch="' + esc(ch.key) + '" aria-expanded="' + isOpen + '"') : 'disabled') + '>' +
-            '<div class="nl-ch-left">' +
-              '<span class="nl-ch-num">' + esc(numBadge) + '</span>' +
-              '<div class="nl-ch-titles">' +
-                '<h3>' + esc(ch.titleBn) + '</h3>' +
-                (ch.titleEn ? '<span>' + esc(ch.titleEn) + '</span>' : '') +
-              '</div>' +
-            '</div>' +
-            '<div class="nl-ch-right">' +
-              pills.join("") +
-              (hasItems
-                ? '<span class="nl-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>'
-                : '<a class="nl-act nl-act-ghost" style="padding:5px 11px;font-size:11.5px;" href="' + waReq + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "রিকোয়েস্ট" : "Request") + '</a>') +
-            '</div>' +
-          '</button>' +
+          (hasItems
+            ? '<button type="button" class="nl-ch-head" data-nl-ch="' + esc(ch.key) + '" aria-expanded="' + isOpen + '">' + headInner + '</button>'
+            : '<div class="nl-ch-head is-static">' + headInner + '</div>') +
           partsHtml +
         '</article>'
       );

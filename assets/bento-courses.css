@@ -454,3 +454,26 @@
   }
   .ttl-bento-card { transform: none !important; }
 }
+
+/* ---------- Animated Accent Text Shimmer & Teacher Admin Badge ---------- */
+.ttl-slide-accent {
+  background: linear-gradient(96deg, #08df9c 0%, #8bfbd2 35%, #18d770 65%, #08df9c 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ttlAccentFlow 6s linear infinite;
+}
+@keyframes ttlAccentFlow {
+  to { background-position: 220% center; }
+}
+.ttl-login-btn.is-teacher {
+  background: #08df9c !important;
+  border-color: #08df9c !important;
+  color: #010704 !important;
+  font-weight: 700 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ttl-slide-accent { animation: none !important; }
+}
+

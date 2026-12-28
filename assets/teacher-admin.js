@@ -45,6 +45,7 @@
     notices: [],
     pdfs: [],
     reviews: [],
+    careers: [],
     teacherProfile: null
   };
 
@@ -103,7 +104,8 @@
         sbRest("/rest/v1/offline_batches?select=id,batch_name,class_level,board,class_days,class_time,max_students,is_active&order=class_level.asc"),
         sbRest("/rest/v1/notices?select=id,notice_type,title,message,is_active,created_at&order=created_at.desc"),
         sbRest("/rest/v1/study_materials?select=id,title,class_level,board,subject,chapter,file_url,is_public_free,created_at&order=class_level.asc,created_at.desc"),
-        sbRest("/rest/v1/parent_reviews?select=id,parent_name,student_class,board,rating,review_text,is_featured,created_at&order=created_at.desc")
+        sbRest("/rest/v1/parent_reviews?select=id,parent_name,student_class,board,rating,review_text,is_featured,created_at&order=created_at.desc"),
+        sbRest("/rest/v1/teacher_applications?select=id,ref_code,full_name,phone,email,city,preferred_mode,qualification,subjects,classes_range,boards,experience,cv_storage_path,cv_link,note,status,created_at&order=created_at.desc").catch(function () { return []; })
       ]);
       state.profiles = results[0] || [];
       state.fees = results[1] || [];
@@ -113,6 +115,7 @@
       state.notices = results[5] || [];
       state.pdfs = results[6] || [];
       state.reviews = results[7] || [];
+      state.careers = results[8] || [];
       renderAll();
     } catch (err) {
       showToast("Error loading data: " + (err && err.message || err), true);
@@ -128,6 +131,7 @@
     renderNotices();
     renderPdfs();
     renderReviews();
+    renderCareers();
   }
 
   function renderKPIs() {
@@ -140,10 +144,14 @@
     const pendingLeads = state.admissions.filter(function (a) {
       return /pending|new/i.test(String(a.status || "pending"));
     }).length;
+    const newCareers = state.careers.filter(function (c) {
+      return String(c.status || "new").toLowerCase() === "new";
+    }).length;
     const cards = [
       ["fa-solid fa-users", students.length, "Total Students"],
       ["fa-solid fa-circle-check", paidThisMonth, "Fee Paid (" + state.month + ")"],
       ["fa-solid fa-user-clock", pendingLeads, "Pending Demo Leads"],
+      ["fa-solid fa-seedling", newCareers, "New Teacher CVs"],
       ["fa-solid fa-code", state.vault.length, "HTML Chapter Notes"],
       ["fa-solid fa-file-pdf", state.pdfs.length, "PDF Notes & PYQs"],
       ["fa-solid fa-school", state.batches.filter(function (b) { return b.is_active; }).length, "Active Batches"],
@@ -287,6 +295,60 @@
     }).join("");
   }
 
+  function renderCareers() {
+    const body = document.getElementById("ta-careers-body");
+    if (!body) return;
+    if (!state.careers.length) {
+      body.innerHTML = '<tr><td colspan="7" class="ta-empty">No teacher applications submitted yet. Share /careers/ to start receiving CVs.</td></tr>';
+      return;
+    }
+    const statusLabel = {
+      new: "New",
+      shortlisted: "Shortlisted",
+      exam_invited: "Exam Sent",
+      interview: "Interview",
+      hired: "Hired",
+      archived: "Archived"
+    };
+    const statusClass = {
+      new: "ta-pill-warn",
+      shortlisted: "ta-pill-ok",
+      exam_invited: "ta-pill-ok",
+      interview: "ta-pill-ok",
+      hired: "ta-pill-ok",
+      archived: "ta-pill-muted"
+    };
+    body.innerHTML = state.careers.map(function (c) {
+      const digits = String(c.phone || "").replace(/\D/g, "").slice(-10);
+      const waHref = digits.length === 10
+        ? "https://wa.me/91" + digits + "?text=" + encodeURIComponent("Hello " + (c.full_name || "") + ", regarding your Grow With Us educator application (" + (c.ref_code || "") + ") at Time Tale Learning × Agragami Classes:")
+        : "";
+      const cvBits = [];
+      if (c.cv_storage_path) {
+        cvBits.push('<button type="button" class="ta-mini-btn" data-car-dl="' + esc(c.cv_storage_path) + '"><i class="fa-solid fa-download"></i> CV File</button>');
+      }
+      if (c.cv_link && /^https?:\/\//i.test(c.cv_link)) {
+        cvBits.push('<a class="ta-mini-btn" href="' + esc(c.cv_link) + '" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> Link</a>');
+      }
+      const st = String(c.status || "new");
+      return '<tr>' +
+        '<td><strong>' + esc(c.ref_code) + '</strong></td>' +
+        '<td><strong>' + esc(c.full_name) + '</strong><br><small style="color:#9cb5ab">' + esc(c.qualification) + ' · ' + esc(c.experience || "Fresher") + '<br>' + esc(c.phone) + ' · ' + esc(c.email) + '</small></td>' +
+        '<td>' + esc(c.city) + '<br><span class="ta-pill ta-pill-muted">' + esc(c.preferred_mode) + '</span></td>' +
+        '<td>' + esc(c.subjects) + '<br><small style="color:#9cb5ab">' + esc(c.classes_range) + ' · ' + esc(c.boards || "") + '</small></td>' +
+        '<td><div class="ta-row-actions">' + (cvBits.join("") || '<span class="ta-pill ta-pill-muted">None</span>') + '</div></td>' +
+        '<td><span class="ta-pill ' + (statusClass[st] || "ta-pill-muted") + '">' + esc(statusLabel[st] || st) + '</span></td>' +
+        '<td><div class="ta-row-actions">' +
+          '<button type="button" class="ta-mini-btn" data-car-status="' + esc(c.id) + '" data-next="shortlisted">Shortlist</button>' +
+          '<button type="button" class="ta-mini-btn" data-car-status="' + esc(c.id) + '" data-next="exam_invited">Exam</button>' +
+          '<button type="button" class="ta-mini-btn" data-car-status="' + esc(c.id) + '" data-next="interview">Interview</button>' +
+          '<button type="button" class="ta-mini-btn" data-car-status="' + esc(c.id) + '" data-next="hired">Hire</button>' +
+          (waHref ? '<a class="ta-mini-btn" href="' + waHref + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>' : '') +
+          '<button type="button" class="ta-mini-btn is-danger" data-car-del="' + esc(c.id) + '" title="Delete application"><i class="fa-solid fa-trash"></i></button>' +
+        '</div></td></tr>';
+    }).join("");
+  }
+
   // ==================== WIRE EVENTS ====================
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-ta-tab]").forEach(function (btn) {
@@ -297,6 +359,53 @@
       if (jump) { setActiveTab(jump.getAttribute("data-jump-tab")); return; }
 
       try {
+        // Career application: private CV download
+        const carDl = ev.target.closest("[data-car-dl]");
+        if (carDl) {
+          const path = carDl.dataset.carDl;
+          const session = window.TTL.readSession();
+          const CFG = window.TTL_CONFIG || {};
+          if (!session || !session.access_token) throw new Error("Please sign in again.");
+          const r = await fetch(CFG.SUPABASE_URL + "/storage/v1/object/authenticated/teacher-cvs/" + path, {
+            headers: { apikey: CFG.SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + session.access_token }
+          });
+          if (!r.ok) throw new Error("Could not download CV (" + r.status + ").");
+          const blob = await r.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = path.split("/").pop() || "candidate-cv.pdf";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          return;
+        }
+
+        // Career application status update
+        const carSt = ev.target.closest("[data-car-status]");
+        if (carSt) {
+          await sbRest("/rest/v1/teacher_applications?id=eq." + encodeURIComponent(carSt.dataset.carStatus), {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+            body: JSON.stringify({ status: carSt.dataset.next })
+          });
+          showToast("Application updated to " + carSt.dataset.next.replace("_", " "));
+          return await loadAllData();
+        }
+
+        // Career application delete
+        const carDel = ev.target.closest("[data-car-del]");
+        if (carDel) {
+          if (!window.confirm("Delete this educator application permanently?")) return;
+          await sbRest("/rest/v1/teacher_applications?id=eq." + encodeURIComponent(carDel.dataset.carDel), {
+            method: "DELETE",
+            headers: { Prefer: "return=minimal" }
+          });
+          showToast("Application deleted.");
+          return await loadAllData();
+        }
+
         // Admissions status update
         const adm = ev.target.closest("[data-adm-status]");
         if (adm) {

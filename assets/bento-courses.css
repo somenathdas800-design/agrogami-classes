@@ -477,3 +477,101 @@
   .ttl-slide-accent { animation: none !important; }
 }
 
+/* ---------- 3-Door Portal & Admission Strip ---------- */
+.ttl-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ttl-door {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #071b13 0%, #0b261b 100%);
+  border: 1px solid rgba(8, 223, 156, 0.24);
+  box-shadow: 0 18px 40px -24px rgba(1, 7, 4, 0.58);
+  color: #f1f8f5;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ttl-door:hover {
+  transform: translateY(-3px);
+  border-color: #08df9c;
+  box-shadow: 0 22px 44px -22px rgba(8, 223, 156, 0.28);
+}
+.ttl-door.is-portal {
+  background: linear-gradient(135deg, #0d3a29 0%, #071e16 100%);
+  border-color: rgba(8, 223, 156, 0.45);
+}
+.ttl-door-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(8, 223, 156, 0.15);
+  border: 1px solid rgba(8, 223, 156, 0.34);
+  color: #08df9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ttl-door-ico i {
+  display: block;
+  line-height: 1;
+}
+.ttl-door-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ttl-door-body strong {
+  display: block;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.ttl-door-body span {
+  display: block;
+  font-size: 12px;
+  color: #b4cec4;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.ttl-door-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #08df9c;
+  color: #010704;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ttl-door:hover .ttl-door-go {
+  background: #18d770;
+  transform: translateX(2px);
+}
+@media (max-width: 1024px) {
+  .ttl-doors { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ttl-door { padding: 14px; gap: 11px; border-radius: 16px; }
+  .ttl-door-ico { width: 38px; height: 38px; font-size: 15px; }
+  .ttl-door-body strong { font-size: 14.5px; }
+  .ttl-door-body span { font-size: 11.5px; }
+  .ttl-door-go { padding: 6px 10px; font-size: 11.5px; }
+}
+
+

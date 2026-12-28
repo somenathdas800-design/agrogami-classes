@@ -323,6 +323,7 @@
               '<li><a href="' + base + 'fees/" data-i18n="nav.fees">Fixed Fees</a></li>' +
               '<li><a href="' + base + 'location/" data-i18n="nav.location">Location &amp; Map</a></li>' +
               '<li><a href="' + base + 'reviews/" data-i18n="funnel.chip.reviews">Reviews &amp; Gallery</a></li>' +
+              '<li><a href="' + base + 'careers/" data-i18n="nav.careers">Grow With Us (Careers)</a></li>' +
               '<li><a href="' + base + 'contact/" data-i18n="funnel.chip.contact">Contact &amp; Status</a></li>' +
             '</ul></div>' +
             '<div><h4 data-i18n="footer.connect">Connect</h4><ul>' +

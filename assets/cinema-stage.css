@@ -702,14 +702,21 @@
 /* ---------- Responsive Rules ---------- */
 @media (max-width: 1024px) {
   .ttl-cine-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-top: 96px;
     padding-bottom: 34px;
     gap: 28px;
   }
+  .ttl-cine-copy,
   .ttl-cine-visual {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .ttl-cine-visual {
+    width: 100%;
     aspect-ratio: 16 / 10;
-    min-height: 300px;
+    min-height: 260px;
   }
   .ttl-steps-grid {
     grid-template-columns: 1fr;
@@ -723,8 +730,15 @@
   .ttl-cine-hero {
     margin: 8px 8px 0;
     border-radius: 22px;
-    padding: 82px 18px 22px;
+    padding: 82px 16px 22px;
     min-height: auto;
+  }
+  .ttl-cine-pill {
+    font-size: 9.8px;
+    letter-spacing: 0.055em;
+    padding: 6px 11px;
+    max-width: 100%;
+    white-space: nowrap;
   }
   .ttl-cine-title {
     font-size: clamp(1.88rem, 8.2vw, 2.5rem);
@@ -734,9 +748,12 @@
     width: 100%;
   }
   .ttl-cine-visual {
+    width: 100%;
+    max-width: 100%;
     border-radius: 18px;
-    aspect-ratio: 4 / 3.5;
-    min-height: 295px;
+    aspect-ratio: 4 / 3.6;
+    min-height: 230px;
+    box-sizing: border-box;
   }
   .ttl-cine-formula-pill {
     display: none;

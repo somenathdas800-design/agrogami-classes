@@ -32,8 +32,36 @@
     "Geography": "fa-solid fa-earth-asia"
   };
 
+  const SUBJECT_BN = {
+    "Mathematics": "গণিত",
+    "Physical Science": "ভৌত বিজ্ঞান",
+    "Life Science": "জীবন বিজ্ঞান",
+    "Science": "বিজ্ঞান",
+    "Physics": "পদার্থবিদ্যা",
+    "Chemistry": "রসায়ন",
+    "Biology": "জীববিদ্যা",
+    "English": "ইংরেজি",
+    "Wings (English)": "উইংস (ইংরেজি)",
+    "Bengali": "বাংলা",
+    "Bhasha Path": "ভাষা পাঠ",
+    "Amar Boi": "আমার বই",
+    "Sahaj Path": "সহজ পাঠ",
+    "Amader Paribesh": "আমাদের পরিবেশ",
+    "Swasthya O Sharirsiksha": "স্বাস্থ্য ও শারীরশিক্ষা",
+    "History": "ইতিহাস",
+    "Geography": "ভূগোল"
+  };
+
   function esc(v) { return window.TTL.esc(v); }
-  function isBn() { return document.body.classList.contains("lang-bn"); }
+  function isBn() {
+    if (window.TTL_I18N && typeof window.TTL_I18N.getLang === "function") {
+      return window.TTL_I18N.getLang() === "bn";
+    }
+    return document.body.classList.contains("lang-bn");
+  }
+  function subjLabel(s) {
+    return isBn() ? (SUBJECT_BN[s] || s) : s;
+  }
   function toBnDigits(s) {
     return UTIL.toBnDigits ? UTIL.toBnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
   }
@@ -396,7 +424,9 @@
       const cnt = boardCount(state.selectedClass, b);
       const active = state.selectedBoard === b;
       const bookCnt = b === "WBBSE" ? getWbbseSubjects(state.selectedClass).length : 0;
-      const badge = cnt > 0 ? cnt : (bookCnt > 0 ? (bookCnt + " books") : "0");
+      const badge = cnt > 0
+        ? (isBn() ? toBnDigits(cnt) : String(cnt))
+        : (bookCnt > 0 ? (isBn() ? (toBnDigits(bookCnt) + "টি বই") : (bookCnt + " books")) : (isBn() ? "০" : "0"));
       return '<button type="button" class="nl-board-btn' + (active ? ' is-active' : '') + '" data-nl-board="' + b + '" aria-pressed="' + active + '">' + b + ' <small>' + badge + '</small></button>';
     }).join("");
   }
@@ -410,16 +440,15 @@
       return;
     }
     el.innerHTML = subjects.map(function (s) {
-      const count = state.items.filter(function (it) {
-        return it.class_level === state.selectedClass && it.board === state.selectedBoard && it.subject === s;
-      }).length;
       const meta = getBookMeta(state.selectedClass, state.selectedBoard, s);
       const ico = (meta && meta.icon) || SUBJECT_ICON[s] || "fa-solid fa-book";
       const active = state.selectedSubject === s;
       const chList = buildChapters(state.selectedClass, state.selectedBoard, s);
       const doneCnt = chList.filter(function (c) { return c.items.length > 0; }).length;
-      const badge = doneCnt > 0 ? (doneCnt + "/" + chList.length) : (chList.length + " ch");
-      return '<button type="button" class="nl-subj-btn' + (active ? ' is-active' : '') + '" data-nl-subj="' + esc(s) + '" aria-pressed="' + active + '"><i class="' + ico + '"></i><span>' + esc(s) + '</span><span class="nl-subj-count">' + badge + '</span></button>';
+      const badge = doneCnt > 0
+        ? (isBn() ? (toBnDigits(doneCnt) + "/" + toBnDigits(chList.length)) : (doneCnt + "/" + chList.length))
+        : (isBn() ? (toBnDigits(chList.length) + " অধ্যায়") : (chList.length + " ch"));
+      return '<button type="button" class="nl-subj-btn' + (active ? ' is-active' : '') + '" data-nl-subj="' + esc(s) + '" aria-pressed="' + active + '"><i class="' + ico + '"></i><span>' + esc(subjLabel(s)) + '</span><span class="nl-subj-count">' + badge + '</span></button>';
     }).join("");
   }
 
@@ -452,10 +481,10 @@
     const nextCh = rawChapters.find(function (c) { return c.items.length === 0; }) || null;
     const ico = (meta && meta.icon) || SUBJECT_ICON[state.selectedSubject] || "fa-solid fa-book";
     const kicker = (cd && state.selectedBoard === "WBBSE")
-      ? cd.boardLabel
-      : (state.selectedBoard + " · Class " + state.selectedClass);
-    const bookBn = meta ? meta.bookBn : state.selectedSubject;
-    const bookEn = meta ? meta.bookEn : (isBn() ? "অধ্যায়ভিত্তিক নোটস ও PYQ সূচি" : "Chapter-wise Notes, PPTs & PYQs");
+      ? (isBn() ? ("WBBSE/WBBPE · ক্লাস " + toBnDigits(state.selectedClass)) : cd.boardLabel)
+      : (state.selectedBoard + " · " + (isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass)) : ("Class " + state.selectedClass)));
+    const bookBn = meta ? (isBn() ? meta.bookBn : meta.bookEn) : subjLabel(state.selectedSubject);
+    const bookEn = meta ? (isBn() ? meta.bookEn : meta.bookBn) : (isBn() ? "অধ্যায়ভিত্তিক নোটস ও PYQ সূচি" : "Chapter-wise Notes, PPTs & PYQs");
 
     const progressText = isBn()
       ? (toBnDigits(done) + " / " + toBnDigits(total) + "টি অধ্যায় সম্পন্ন · বাকি " + toBnDigits(remaining))
@@ -581,8 +610,9 @@
     const totalItems = filteredChapters.reduce(function (acc, c) { return acc + c.items.length; }, 0);
     const uploadedChCount = filteredChapters.filter(function (c) { return c.items.length > 0; }).length;
 
+    const clsTxt = isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass)) : ("Class " + state.selectedClass);
     summaryEl.innerHTML =
-      '<span><strong>Class ' + state.selectedClass + ' · ' + state.selectedBoard + ' · ' + esc(state.selectedSubject) + '</strong> — ' +
+      '<span><strong>' + clsTxt + ' · ' + state.selectedBoard + ' · ' + esc(subjLabel(state.selectedSubject)) + '</strong> — ' +
       (isBn()
         ? (toBnDigits(filteredChapters.length) + "টি অধ্যায় (" + toBnDigits(uploadedChCount) + "টিতে নোটস আছে · মোট " + toBnDigits(totalItems) + "টি রিসোর্স)")
         : (filteredChapters.length + " Chapters (" + uploadedChCount + " with live notes · " + totalItems + " resources)")) +
@@ -611,10 +641,10 @@
       const allFree = hasItems && !anyLocked;
 
       const pills = [];
-      if (pptCnt) pills.push('<span class="nl-pill nl-pill-ppt"><i class="fa-solid fa-chalkboard"></i> ' + pptCnt + ' PPT</span>');
-      if (nbCnt) pills.push('<span class="nl-pill nl-pill-ppt"><i class="fa-solid fa-book-open-reader"></i> ' + nbCnt + (isBn() ? " খাতা HTML" : " HTML") + '</span>');
-      if (pdfCnt) pills.push('<span class="nl-pill nl-pill-pdf"><i class="fa-regular fa-file-pdf"></i> ' + pdfCnt + ' PDF</span>');
-      if (vidCnt) pills.push('<span class="nl-pill nl-pill-vid"><i class="fa-solid fa-circle-play"></i> ' + vidCnt + ' Video</span>');
+      if (pptCnt) pills.push('<span class="nl-pill nl-pill-ppt"><i class="fa-solid fa-chalkboard"></i> ' + (isBn() ? (toBnDigits(pptCnt) + " PPT") : (pptCnt + " PPT")) + '</span>');
+      if (nbCnt) pills.push('<span class="nl-pill nl-pill-ppt"><i class="fa-solid fa-book-open-reader"></i> ' + (isBn() ? (toBnDigits(nbCnt) + " খাতা HTML") : (nbCnt + " HTML")) + '</span>');
+      if (pdfCnt) pills.push('<span class="nl-pill nl-pill-pdf"><i class="fa-regular fa-file-pdf"></i> ' + (isBn() ? (toBnDigits(pdfCnt) + " PDF") : (pdfCnt + " PDF")) + '</span>');
+      if (vidCnt) pills.push('<span class="nl-pill nl-pill-vid"><i class="fa-solid fa-circle-play"></i> ' + (isBn() ? (toBnDigits(vidCnt) + " ভিডিও") : (vidCnt + " Video")) + '</span>');
       if (!hasItems) {
         pills.push('<span class="nl-pill nl-pill-soon">' + (isBn() ? "শীঘ্রই আসছে" : "Coming Soon") + '</span>');
       } else if (anyLocked) {

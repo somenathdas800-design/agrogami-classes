@@ -298,7 +298,38 @@
       "car.f.dropS": "Stored privately · PDF / DOC / DOCX up to 5 MB",
       "car.f.orLink": "or paste a resume link",
       "car.f.note": "Short Introduction (optional)",
-      "car.f.submit": "Submit Educator Application"
+      "car.f.submit": "Submit Educator Application",
+      // Notes & PYQ Library Page
+      "notes.crumb": "Important Notes & Previous Year Questions",
+      "notes.eyebrow": "Structured Study Library · Class 1–10 · WBBSE · CBSE · ICSE",
+      "notes.h1": "Important Notes & Previous Year Questions",
+      "notes.sub": "Choose your Class, Board, and Subject — expand any chapter to open its interactive Note/PPT, Notebook HTML, PYQ, and concept video right inside one clean row.",
+      "notes.rule1.t": "All Classes · Chapter 1 Free",
+      "notes.rule1.d": "Open Chapter 1 interactive slides & notes directly with no login needed.",
+      "notes.rule2.t": "Online Students · Ch 2+ Paid",
+      "notes.rule2.d": "Chapters 2 onwards are locked until your ₹49/month online plan is active.",
+      "notes.rule3.t": "Offline Fee Paid = All Free",
+      "notes.rule3.d": "Log in below with your student account — paid offline students get all access free.",
+      "notes.step1": "Step 1 · Select Class (1–10)",
+      "notes.step2": "Step 2 · Select Board",
+      "notes.uploadedOnly": "Uploaded Only",
+      "notes.filterAll": "Free & Locked",
+      "notes.filterFree": "Free Only",
+      "notes.filterLocked": "Locked Only",
+      "notes.searchPh": "Search chapter or topic...",
+      "notes.loginBtn": "Student / Teacher Login",
+      "notes.logoutBtn": "Log Out",
+      "notes.unlockBtn": "Unlock Online Plan",
+      "notes.newTab": "New Tab",
+      "notes.guestPrefix": "Viewing as Guest",
+      "notes.guestText": " — Chapter 1 is free. Log in if you are a fee-paid Offline student, paid Online student, or Teacher.",
+      "notes.signedIn": "Signed in:",
+      "notes.signedInText": " — unlocked chapters refresh automatically.",
+      "notes.loginTitle": "Student / Teacher Login",
+      "notes.loginSub": "Sign in to unlock Chapters 2+ (fee-paid Offline, paid Online, or Teacher).",
+      "notes.loginEmail": "Email",
+      "notes.loginPass": "Password",
+      "notes.loginSubmit": "Sign In & Unlock Notes"
     },
     bn: {
       // Navigation & Chrome
@@ -589,7 +620,38 @@
       "car.f.dropS": "সম্পূর্ণ গোপনীয় · PDF / DOC / DOCX সর্বোচ্চ ৫ MB",
       "car.f.orLink": "অথবা রিজিউমে লিঙ্ক দিন",
       "car.f.note": "সংক্ষিপ্ত পরিচয় (ঐচ্ছিক)",
-      "car.f.submit": "শিক্ষক আবেদন জমা দিন"
+      "car.f.submit": "শিক্ষক আবেদন জমা দিন",
+      // Notes & PYQ Library Page
+      "notes.crumb": "গুরুত্বপূর্ণ নোটস ও বিগত বছরের প্রশ্ন",
+      "notes.eyebrow": "অধ্যায়ভিত্তিক স্টাডি লাইব্রেরি · ক্লাস ১–১০ · WBBSE · CBSE · ICSE",
+      "notes.h1": "গুরুত্বপূর্ণ নোটস ও বিগত বছরের প্রশ্ন",
+      "notes.sub": "আপনার শ্রেণি, বোর্ড এবং বিষয় বেছে নিন — যেকোনো অধ্যায়ে ক্লিক করে এক লাইনেই নোট/PPT, সমাধান খাতা HTML, PYQ এবং ভিডিও দেখুন।",
+      "notes.rule1.t": "সব শ্রেণি · অধ্যায় ১ ফ্রি",
+      "notes.rule1.d": "কোনো লগইন ছাড়াই অধ্যায় ১-এর নোটস ও স্লাইড সরাসরি খুলুন।",
+      "notes.rule2.t": "অনলাইন শিক্ষার্থী · অধ্যায় ২+ পেইড",
+      "notes.rule2.d": "মাসিক ₹৪৯ অনলাইন প্ল্যান সক্রিয় না হওয়া পর্যন্ত অধ্যায় ২+ লকড থাকবে।",
+      "notes.rule3.t": "অফলাইন ফি পরিশোধ = সব ফ্রি",
+      "notes.rule3.d": "নিচে স্টুডেন্ট অ্যাকাউন্টে লগইন করুন — ফি-দেওয়া অফলাইন ছাত্রছাত্রীদের সব ফ্রি।",
+      "notes.step1": "ধাপ ১ · শ্রেণি বেছে নিন (১–১০)",
+      "notes.step2": "ধাপ ২ · বোর্ড বেছে নিন",
+      "notes.uploadedOnly": "শুধু আপলোড করা",
+      "notes.filterAll": "ফ্রি ও লকড",
+      "notes.filterFree": "শুধু ফ্রি",
+      "notes.filterLocked": "শুধু লকড",
+      "notes.searchPh": "অধ্যায় বা টপিক খুঁজুন...",
+      "notes.loginBtn": "ছাত্র / শিক্ষক লগইন",
+      "notes.logoutBtn": "লগ আউট",
+      "notes.unlockBtn": "অনলাইন প্ল্যান আনলক",
+      "notes.newTab": "নতুন ট্যাব",
+      "notes.guestPrefix": "গেস্ট হিসেবে দেখছেন",
+      "notes.guestText": " — অধ্যায় ১ সম্পূর্ণ ফ্রি। ফি-দেওয়া অফলাইন ছাত্র, পেইড অনলাইন ছাত্র বা শিক্ষক হলে লগইন করুন।",
+      "notes.signedIn": "লগইন করা আছে:",
+      "notes.signedInText": " — আনলক করা অধ্যায়গুলি স্বয়ংক্রিয়ভাবে আপডেট হয়।",
+      "notes.loginTitle": "ছাত্র / শিক্ষক লগইন",
+      "notes.loginSub": "অধ্যায় ২+ আনলক করতে সাইন ইন করুন (অফলাইন ফি-পেইড, অনলাইন পেইড বা শিক্ষক)।",
+      "notes.loginEmail": "ইমেইল",
+      "notes.loginPass": "পাসওয়ার্ড",
+      "notes.loginSubmit": "সাইন ইন ও নোটস আনলক করুন"
     }
   };
 
@@ -620,6 +682,11 @@
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       const val = t(el.getAttribute("data-i18n-html"), code);
       if (val) el.innerHTML = val;
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      const val = t(el.getAttribute("data-i18n-placeholder"), code);
+      if (val) el.setAttribute("placeholder", val);
     });
 
     document.querySelectorAll(".ttl-lang-btn").forEach(function (btn) {

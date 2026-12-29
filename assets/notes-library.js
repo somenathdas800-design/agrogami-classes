@@ -251,18 +251,65 @@
       .trim() || String(rawCh || "General Topic");
   }
 
+  const PREF_KEY = "ttl_notes_pref_v1";
+
+  function loadInitialPref() {
+    const qs = new URLSearchParams(window.location.search);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(PREF_KEY) || "{}") || {}; } catch {}
+    const cls = qs.get("class") || saved.class || "10";
+    const brd = (qs.get("board") || saved.board || "WBBSE").toUpperCase();
+    const subj = qs.get("subject") || saved.subject || "Mathematics";
+    const ch = qs.get("ch") || saved.ch || "1";
+    return {
+      selectedClass: ALL_CLASSES.indexOf(String(cls)) !== -1 ? String(cls) : "10",
+      selectedBoard: ALL_BOARDS.indexOf(brd) !== -1 ? brd : "WBBSE",
+      selectedSubject: subj,
+      openChapters: new Set([String(ch).startsWith("ch-") ? String(ch) : ("ch-" + ch), String(ch).replace(/^ch-/, "")])
+    };
+  }
+
+  const initPref = loadInitialPref();
   const state = {
-    selectedClass: "10",
-    selectedBoard: "WBBSE",
-    selectedSubject: "Mathematics",
+    selectedClass: initPref.selectedClass,
+    selectedBoard: initPref.selectedBoard,
+    selectedSubject: initPref.selectedSubject,
     uploadedOnly: false,
     accessFilter: "",
     search: "",
-    openChapters: new Set(["1"]),
+    openChapters: initPref.openChapters,
     items: [],
     isTeacher: false,
     activeHtml: ""
   };
+
+  function persistSelection(chOverride) {
+    try {
+      const firstOpen = chOverride || Array.from(state.openChapters)[0] || "ch-1";
+      const chClean = String(firstOpen).replace(/^ch-/, "");
+      localStorage.setItem(PREF_KEY, JSON.stringify({
+        class: state.selectedClass,
+        board: state.selectedBoard,
+        subject: state.selectedSubject,
+        ch: chClean
+      }));
+      const p = new URLSearchParams(window.location.search);
+      p.set("class", state.selectedClass);
+      p.set("board", state.selectedBoard);
+      p.set("subject", state.selectedSubject);
+      if (chClean) p.set("ch", chClean);
+      window.history.replaceState(null, "", window.location.pathname + "?" + p.toString());
+    } catch {}
+  }
+
+  function readerHref(it) {
+    const p = new URLSearchParams({ id: it.raw_id || String(it.id || "").replace(/^cc-/, "") });
+    p.set("class", state.selectedClass);
+    p.set("board", state.selectedBoard);
+    p.set("subject", state.selectedSubject);
+    if (it.chapter_num) p.set("ch", String(Math.floor(Number(it.chapter_num))));
+    return "./view/?" + p.toString();
+  }
 
   function classCount(cls) {
     return state.items.filter(function (it) { return it.class_level === cls; }).length;
@@ -566,153 +613,85 @@
       mount.innerHTML = "";
       return;
     }
-    const cd = (window.TTL_WBBSE_SYLLABUS || {})[state.selectedClass];
     const meta = getBookMeta(state.selectedClass, state.selectedBoard, state.selectedSubject);
     const total = rawChapters.length;
     const done = rawChapters.filter(function (c) { return c.items.length > 0; }).length;
-    const remaining = Math.max(0, total - done);
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     const nextCh = rawChapters.find(function (c) { return c.items.length === 0; }) || null;
-    const ico = (meta && meta.icon) || SUBJECT_ICON[state.selectedSubject] || "fa-solid fa-book";
-    const kicker = (cd && state.selectedBoard === "WBBSE")
-      ? (isBn() ? ("WBBSE/WBBPE · ক্লাস " + toBnDigits(state.selectedClass)) : cd.boardLabel)
-      : (state.selectedBoard + " · " + (isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass)) : ("Class " + state.selectedClass)));
-    const bookBn = meta ? (isBn() ? meta.bookBn : meta.bookEn) : subjLabel(state.selectedSubject);
-    const bookEn = meta ? (isBn() ? meta.bookEn : meta.bookBn) : (isBn() ? "অধ্যায়ভিত্তিক নোটস ও PYQ সূচি" : "Chapter-wise Notes, PPTs & PYQs");
+    const bookName = meta ? (isBn() ? meta.bookBn : meta.bookEn) : subjLabel(state.selectedSubject);
+    const statTxt = isBn()
+      ? (toBnDigits(done) + " / " + toBnDigits(total) + "টি অধ্যায় প্রস্তুত")
+      : (done + " of " + total + " chapters ready");
 
-    const progressText = isBn()
-      ? (toBnDigits(done) + " / " + toBnDigits(total) + "টি অধ্যায় সম্পন্ন · বাকি " + toBnDigits(remaining))
-      : (done + " / " + total + " Chapters Done · " + remaining + " left");
-
-    const nextHtml = nextCh
-      ? (
-        '<div class="nl-next-chip">' +
-          '<span class="nl-next-label"><i class="fa-solid fa-arrow-right"></i> ' + (isBn() ? "পরবর্তী টপিক" : "Next Topic") + '</span>' +
-          '<strong>' + (nextCh.chNum > 0 ? (isBn() ? ("অধ্যায় " + toBnDigits(nextCh.chNum) + ": ") : ("Ch " + nextCh.chNum + ": ")) : "") + esc(nextCh.titleBn) + '</strong>' +
-          (nextCh.titleEn ? '<span style="color:#a9c7bc;">(' + esc(nextCh.titleEn) + ')</span>' : '') +
-        '</div>' +
-        (state.isTeacher
-          ? '<a class="nl-act nl-act-upload" href="' + esc(buildAdminUploadUrl(nextCh, "vault")) + '"><i class="fa-solid fa-upload"></i> ' + (isBn() ? "পরবর্তীটি আপলোড" : "+ Upload Next") + '</a>'
-          : '<a class="nl-act nl-act-upload" href="https://wa.me/918620083601?text=' + encodeURIComponent("Hello Time Tale Learning, please upload Class " + state.selectedClass + " " + state.selectedBoard + " " + state.selectedSubject + " - Ch " + nextCh.chNum + ": " + nextCh.titleBn) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "রিকোয়েস্ট" : "Request Next") + '</a>')
-      )
-      : (
-        '<div class="nl-next-chip is-done">' +
-          '<span class="nl-next-label"><i class="fa-solid fa-circle-check"></i> ' + (isBn() ? "সম্পূর্ণ" : "Complete") + '</span>' +
-          '<strong>' + (isBn() ? "এই বইয়ের সব অধ্যায়ে নোটস আপলোড হয়ে গেছে!" : "All chapters in this textbook have live materials!") + '</strong>' +
-        '</div>'
-      );
+    const teacherAction = (state.isTeacher && nextCh)
+      ? '<a class="nl-slim-upload" href="' + esc(buildAdminUploadUrl(nextCh, "vault")) + '"><i class="fa-solid fa-upload"></i> ' + (isBn() ? ("অধ্যায় " + toBnDigits(nextCh.chNum) + " আপলোড") : ("Upload Ch " + nextCh.chNum)) + '</a>'
+      : "";
 
     mount.innerHTML =
-      '<div class="nl-book-card">' +
-        '<div class="nl-book-head">' +
-          '<div class="nl-book-left">' +
-            '<span class="nl-book-ico"><i class="' + ico + '"></i></span>' +
-            '<div class="nl-book-meta">' +
-              '<span class="nl-book-kicker"><i class="fa-solid fa-book-bookmark"></i> ' + esc(kicker) + '</span>' +
-              '<h3>' + esc(bookBn) + '</h3>' +
-              '<p>' + esc(bookEn) + '</p>' +
-            '</div>' +
-          '</div>' +
-          '<div class="nl-book-pct">' +
-            '<strong>' + (isBn() ? toBnDigits(pct) : pct) + '%</strong>' +
-            '<span>' + progressText + '</span>' +
-          '</div>' +
+      '<div class="nl-book-slim">' +
+        '<div class="nl-book-slim-l">' +
+          '<i class="fa-solid fa-book-open"></i>' +
+          '<strong>' + esc(bookName) + '</strong>' +
+          '<span class="nl-book-slim-stat">' + esc(statTxt) + '</span>' +
         '</div>' +
-        '<div class="nl-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
-          '<div class="nl-progress-fill" style="width:' + pct + '%;"></div>' +
-        '</div>' +
-        '<div class="nl-next-row">' + nextHtml + '</div>' +
+        teacherAction +
       '</div>';
   }
 
-  function renderActionButtons(it) {
+  function renderSimpleAction(it) {
     if (it.isLocked) {
-      return (
-        '<button type="button" class="nl-act nl-act-lock" data-open-lead data-lead-mode="Online"><i class="fa-solid fa-crown"></i> ' + (isBn() ? "আনলক করুন" : "Unlock") + '</button>' +
-        '<button type="button" class="nl-act nl-act-ghost" data-open-login>' + (isBn() ? "লগইন" : "Sign In") + '</button>'
-      );
+      return '<a class="nl-row-btn is-lock" href="' + esc(readerHref(it)) + '"><i class="fa-solid fa-lock"></i> ' + (isBn() ? "আনলক" : "Unlock") + '</a>';
     }
     if (it.kind === "ppt" && (it.has_html || it.html_content)) {
-      return '<button type="button" class="nl-act nl-act-slide" data-open-slide="' + esc(it.id) + '"><i class="fa-solid fa-play"></i> ' + (isBn() ? "স্লাইড খুলুন" : "Open Slides") + '</button>';
+      return '<a class="nl-row-btn is-slide" href="' + esc(readerHref(it)) + '">' + (isBn() ? "স্লাইড" : "Slides") + ' <i class="fa-solid fa-arrow-right"></i></a>';
     }
     if (it.kind === "notebook" && (it.has_html || it.html_content)) {
-      return '<button type="button" class="nl-act nl-act-guide" data-open-slide="' + esc(it.id) + '"><i class="fa-solid fa-book-open-reader"></i> ' + (isBn() ? "সমাধান পড়ুন" : "Read Guide") + '</button>';
+      return '<a class="nl-row-btn is-guide" href="' + esc(readerHref(it)) + '">' + (isBn() ? "পড়ুন" : "Read") + ' <i class="fa-solid fa-arrow-right"></i></a>';
     }
     if (it.kind === "pdf" && it.file_url) {
-      return '<button type="button" class="nl-act nl-act-pdf" data-open-pdf="' + esc(it.id) + '"><i class="fa-solid fa-file-lines"></i> ' + (isBn() ? "নোটস পড়ুন" : "Read Notes") + '</button>';
+      return '<button type="button" class="nl-row-btn is-pdf" data-open-pdf="' + esc(it.id) + '">' + (isBn() ? "পড়ুন" : "Read") + ' <i class="fa-solid fa-arrow-right"></i></button>';
     }
     if (it.kind === "video" && it.file_url) {
-      return '<a class="nl-act nl-act-vid" href="' + esc(it.file_url) + '" target="_blank" rel="noopener"><i class="fa-solid fa-circle-play"></i> ' + (isBn() ? "ভিডিও দেখুন" : "Watch Video") + '</a>';
+      return '<a class="nl-row-btn is-vid" href="' + esc(it.file_url) + '" target="_blank" rel="noopener">' + (isBn() ? "দেখুন" : "Watch") + ' <i class="fa-solid fa-arrow-right"></i></a>';
     }
     return "";
   }
 
-  function renderResourceCard(entry, variant, isFeatured) {
+  function renderSimpleItemRow(entry, variant) {
     const it = entry.item;
     const meta = entry.meta;
     const icoMap = {
       guide: "fa-solid fa-book-open-reader",
-      slide: "fa-solid fa-chalkboard-user",
-      pdf: "fa-solid fa-file-shield",
-      vid: "fa-solid fa-circle-play"
+      slide: "fa-solid fa-circle-play",
+      pdf: "fa-solid fa-file-lines",
+      vid: "fa-solid fa-video"
     };
-    const typeLabelMap = {
-      guide: isBn() ? "সমাধান গাইড" : "Study Guide",
-      slide: isBn() ? "স্লাইড ডেক" : "Slide Deck",
-      pdf: isBn() ? "নোটস / PYQ" : "Notes / PYQ",
-      vid: isBn() ? "ভিডিও লেকচার" : "Video Lecture"
-    };
-    const accessBadge = it.isLocked
-      ? '<span class="nl-badge nl-badge-premium"><i class="fa-solid fa-crown"></i> ' + (isBn() ? "প্রিমিয়াম" : "Premium") + '</span>'
-      : '<span class="nl-badge nl-badge-free"><i class="fa-solid fa-unlock"></i> ' + (isBn() ? "ফ্রি" : "Free") + '</span>';
-
-    const chipsHtml = (meta.chips || []).map(function (c) {
-      return '<span class="nl-meta-chip"><i class="' + c.icon + '"></i> ' + esc(c.text) + '</span>';
-    }).join("");
+    const subParts = [];
+    if (meta.code && variant === "slide") subParts.push(meta.code);
+    (meta.chips || []).slice(0, 2).forEach(function (c) { subParts.push(c.text); });
+    const subLine = subParts.join(" · ");
+    const href = (it.kind === "pdf" || it.kind === "video") ? null : readerHref(it);
+    const titleHtml = href
+      ? '<a class="nl-srow-title" href="' + esc(href) + '">' + esc(meta.label) + '</a>'
+      : '<span class="nl-srow-title">' + esc(meta.label) + '</span>';
 
     return (
-      '<div class="nl-rcard nl-rcard-' + variant + (isFeatured ? ' is-featured' : '') + (it.isLocked ? ' is-locked' : '') + '">' +
-        '<div class="nl-rcard-top">' +
-          '<div class="nl-rcard-icon"><i class="' + (icoMap[variant] || "fa-solid fa-book") + '"></i></div>' +
-          '<div class="nl-rcard-badges">' +
-            '<span class="nl-code-badge">' + esc(meta.code) + '</span>' +
-            '<span class="nl-type-tag">' + esc(typeLabelMap[variant] || "") + '</span>' +
-            accessBadge +
-          '</div>' +
+      '<div class="nl-srow nl-srow-' + variant + (it.isLocked ? ' is-locked' : '') + '">' +
+        '<span class="nl-srow-ico"><i class="' + (icoMap[variant] || "fa-solid fa-book") + '"></i></span>' +
+        '<div class="nl-srow-main">' +
+          titleHtml +
+          (subLine ? '<small>' + esc(subLine) + '</small>' : '') +
         '</div>' +
-        '<div class="nl-rcard-body">' +
-          '<h4>' + esc(meta.label) + '</h4>' +
-          (meta.desc ? '<p>' + esc(meta.desc) + '</p>' : '') +
-          (chipsHtml ? '<div class="nl-meta-chips">' + chipsHtml + '</div>' : '') +
-        '</div>' +
-        '<div class="nl-rcard-foot">' +
-          renderActionButtons(it) +
-        '</div>' +
+        renderSimpleAction(it) +
       '</div>'
     );
   }
 
-  function renderCategorySection(titleText, subtitleText, iconCls, variant, entries, allowFeatured) {
+  function renderSimpleGroup(label, entries, variant) {
     if (!entries.length) return "";
-    const isFeatured = Boolean(allowFeatured && entries.length === 1);
-    const cntText = isBn()
-      ? (toBnDigits(entries.length) + "টি")
-      : String(entries.length);
     return (
-      '<div class="nl-cat-block nl-cat-' + variant + '">' +
-        '<div class="nl-cat-head">' +
-          '<div class="nl-cat-title">' +
-            '<span class="nl-cat-ico"><i class="' + iconCls + '"></i></span>' +
-            '<div>' +
-              '<h5>' + esc(titleText) + '</h5>' +
-              '<span>' + esc(subtitleText) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<span class="nl-cat-count">' + esc(cntText) + '</span>' +
-        '</div>' +
-        '<div class="nl-cat-grid' + (isFeatured ? ' is-single' : '') + '">' +
-          entries.map(function (e) { return renderResourceCard(e, variant, isFeatured); }).join("") +
-        '</div>' +
+      '<div class="nl-sgroup">' +
+        '<div class="nl-sgroup-h">' + esc(label) + '</div>' +
+        entries.map(function (e) { return renderSimpleItemRow(e, variant); }).join("") +
       '</div>'
     );
   }
@@ -726,16 +705,15 @@
     if (!subjects.length) {
       renderBookCard([]);
       const waText = encodeURIComponent("Hello Time Tale Learning, please share notes & PYQs for Class " + state.selectedClass + " (" + state.selectedBoard + ").");
-      summaryEl.innerHTML = '<span><strong>Class ' + state.selectedClass + ' · ' + state.selectedBoard + '</strong> — ' + (isBn() ? "সিলেবাস ও নোটস প্রস্তুত হচ্ছে" : "Library organizing in progress") + '</span>';
+      summaryEl.innerHTML = '<span><strong>' + (isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass)) : ("Class " + state.selectedClass)) + ' · ' + state.selectedBoard + '</strong> — ' + (isBn() ? "নোটস শীঘ্রই আসছে" : "Coming Soon") + '</span>';
       mountEl.innerHTML =
         '<div class="nl-empty-card">' +
           '<div class="nl-empty-ico"><i class="fa-solid fa-layer-group"></i></div>' +
           '<h3>' + (isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass) + " (" + state.selectedBoard + ") — নোটস শীঘ্রই আসছে") : ("Class " + state.selectedClass + " (" + state.selectedBoard + ") — Notes Coming Soon")) + '</h3>' +
-          '<p>' + (isBn() ? "এই শ্রেণি ও বোর্ডের অধ্যায়ভিত্তিক সমাধান গাইড, স্লাইড ডেক এবং PYQ সাজানো হচ্ছে। প্রয়োজন হলে WhatsApp-এ অনুরোধ করুন অথবা Class 1–10 WBBSE-এর সম্পূর্ণ পাঠ্যবই সূচি দেখুন।" : "Chapter-wise Study Guides, Interactive Slide Decks, and PYQs for this class and board are being organized. Request priority notes on WhatsApp or switch to WBBSE for the complete Class 1–10 textbook tracker.") + '</p>' +
+          '<p>' + (isBn() ? "আপাতত Class 1–10 WBBSE-এর প্রস্তুত অধ্যায়গুলি দেখুন অথবা WhatsApp-এ নোটস চান।" : "Browse ready WBBSE chapters or request priority notes on WhatsApp.") + '</p>' +
           '<div class="nl-empty-actions">' +
-            '<a class="ttl-btn-mint" href="https://wa.me/918620083601?text=' + waText + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "নোটস রিকোয়েস্ট করুন" : "Request Notes") + '</a>' +
-            '<button type="button" class="ttl-btn-outline" data-nl-jump-c10><i class="fa-solid fa-book-open"></i> ' + (isBn() ? "Class 10 WBBSE দেখুন" : "Browse Class 10 WBBSE") + '</button>' +
-            (state.isTeacher ? '<a class="ttl-btn-outline" href="../teacher-admin/?tab=tracker"><i class="fa-solid fa-list-check"></i> Open Syllabus Tracker</a>' : '') +
+            '<a class="ttl-btn-mint" href="https://wa.me/918620083601?text=' + waText + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "নোটস চান" : "Request Notes") + '</a>' +
+            '<button type="button" class="ttl-btn-outline" data-nl-jump-c10><i class="fa-solid fa-book-open"></i> ' + (isBn() ? "Class 10 WBBSE" : "Class 10 WBBSE") + '</button>' +
           '</div>' +
         '</div>';
       return;
@@ -746,11 +724,7 @@
     const q = state.search.trim().toLowerCase();
 
     const filteredChapters = rawChapters.map(function (ch) {
-      let items = ch.items.filter(function (it) {
-        if (state.accessFilter === "free" && it.isLocked) return false;
-        if (state.accessFilter === "locked" && !it.isLocked) return false;
-        return true;
-      });
+      let items = ch.items.slice();
       if (q) {
         const chHay = (ch.titleBn + " " + ch.titleEn + " ch " + ch.chNum).toLowerCase();
         const chMatches = chHay.indexOf(q) !== -1;
@@ -761,7 +735,6 @@
         }
         if (!chMatches && !items.length) return null;
       }
-      if (state.uploadedOnly && !items.length) return null;
       return {
         key: ch.key,
         chNum: ch.chNum,
@@ -771,145 +744,112 @@
       };
     }).filter(Boolean);
 
-    const totalItems = filteredChapters.reduce(function (acc, c) { return acc + c.items.length; }, 0);
-    const uploadedChCount = filteredChapters.filter(function (c) { return c.items.length > 0; }).length;
-
-    const clsTxt = isBn() ? ("ক্লাস " + toBnDigits(state.selectedClass)) : ("Class " + state.selectedClass);
-    const legendHtml =
-      '<div class="nl-legend" aria-label="Resource type guide">' +
-        '<span class="nl-leg-item"><i class="nl-leg-dot is-guide"></i> ' + (isBn() ? "সমাধান গাইড" : "Study Guide") + '</span>' +
-        '<span class="nl-leg-item"><i class="nl-leg-dot is-slide"></i> ' + (isBn() ? "স্লাইড ডেক" : "Slide Deck") + '</span>' +
-        '<span class="nl-leg-item"><i class="nl-leg-dot is-pdf"></i> ' + (isBn() ? "PYQ / নোটস" : "PYQ / Notes") + '</span>' +
-        '<span class="nl-leg-item"><i class="nl-leg-dot is-vid"></i> ' + (isBn() ? "ভিডিও" : "Video") + '</span>' +
-      '</div>';
+    const readyChapters = filteredChapters.filter(function (c) { return c.items.length > 0; });
+    const emptyChapters = filteredChapters.filter(function (c) { return c.items.length === 0; });
 
     summaryEl.innerHTML =
       '<div class="nl-summary-left">' +
-        '<span class="nl-summary-main"><strong>' + clsTxt + ' · ' + state.selectedBoard + ' · ' + esc(subjLabel(state.selectedSubject)) + '</strong> — ' +
-        (isBn()
-          ? (toBnDigits(filteredChapters.length) + "টি অধ্যায় (" + toBnDigits(uploadedChCount) + "টি প্রস্তুত · মোট " + toBnDigits(totalItems) + "টি রিসোর্স)")
-          : (filteredChapters.length + " Chapters (" + uploadedChCount + " ready · " + totalItems + " resources)")) +
+        '<span class="nl-summary-main">' +
+          (readyChapters.length
+            ? (isBn()
+              ? ('<strong>' + toBnDigits(readyChapters.length) + 'টি অধ্যায় প্রস্তুত</strong> — নিচে যেকোনো অধ্যায়ে ট্যাপ করে পড়া শুরু করুন')
+              : ('<strong>' + readyChapters.length + ' ready chapters</strong> — tap any chapter to open full screen'))
+            : (isBn() ? 'এই বিষয়ে এখনও কোনো নোটস আপলোড হয়নি' : 'No chapters uploaded for this subject yet')) +
         '</span>' +
-        legendHtml +
       '</div>' +
-      '<div class="nl-summary-actions">' +
-        '<button type="button" class="nl-link-btn" id="nl-expand-all"><i class="fa-solid fa-angles-down"></i> ' + (isBn() ? "সব খুলুন" : "Expand All") + '</button>' +
-        '<button type="button" class="nl-link-btn" id="nl-collapse-all"><i class="fa-solid fa-angles-up"></i> ' + (isBn() ? "সব বন্ধ করুন" : "Collapse All") + '</button>' +
-      '</div>';
+      (readyChapters.length > 1
+        ? '<div class="nl-summary-actions">' +
+            '<button type="button" class="nl-link-btn" id="nl-expand-all">' + (isBn() ? "সব খুলুন" : "Open All") + '</button>' +
+            '<button type="button" class="nl-link-btn" id="nl-collapse-all">' + (isBn() ? "বন্ধ" : "Close") + '</button>' +
+          '</div>'
+        : '');
 
-    if (!filteredChapters.length) {
-      mountEl.innerHTML = '<div class="nl-empty-card"><div class="nl-empty-ico"><i class="fa-solid fa-magnifying-glass"></i></div><h3>' +
-        (isBn() ? "কোনো মিল পাওয়া যায়নি" : "No matching chapters found") + '</h3><p>' +
-        (isBn() ? "সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।" : "Try clearing your search or turning off the Available Only filter.") + '</p></div>';
-      return;
-    }
-
-    mountEl.innerHTML = filteredChapters.map(function (ch) {
-      const hasItems = ch.items.length > 0;
-      const isOpen = hasItems && (Boolean(q) || state.openChapters.has(ch.key) || (ch.chNum === 1 && state.openChapters.has("1")));
-
-      const pptCnt = ch.items.filter(function (x) { return x.kind === "ppt"; }).length;
-      const nbCnt = ch.items.filter(function (x) { return x.kind === "notebook"; }).length;
-      const pdfCnt = ch.items.filter(function (x) { return x.kind === "pdf"; }).length;
-      const vidCnt = ch.items.filter(function (x) { return x.kind === "video"; }).length;
+    function renderReadyChapter(ch, idx) {
+      const isOpen = Boolean(q) ||
+        state.openChapters.has(ch.key) ||
+        (ch.chNum === 1 && state.openChapters.has("1")) ||
+        (readyChapters.length === 1 && idx === 0);
       const anyLocked = ch.items.some(function (x) { return x.isLocked; });
-      const allFree = hasItems && !anyLocked;
-
-      const pills = [];
-      if (nbCnt) pills.push('<span class="nl-pill nl-pill-guide"><i class="fa-solid fa-book-open-reader"></i> ' + (isBn() ? (toBnDigits(nbCnt) + " সমাধান গাইড") : (nbCnt + (nbCnt === 1 ? " Guide" : " Guides"))) + '</span>');
-      if (pptCnt) pills.push('<span class="nl-pill nl-pill-slide"><i class="fa-solid fa-chalkboard-user"></i> ' + (isBn() ? (toBnDigits(pptCnt) + " স্লাইড ডেক") : (pptCnt + (pptCnt === 1 ? " Deck" : " Decks"))) + '</span>');
-      if (pdfCnt) pills.push('<span class="nl-pill nl-pill-pdf"><i class="fa-solid fa-file-lines"></i> ' + (isBn() ? (toBnDigits(pdfCnt) + " নোটস") : (pdfCnt + " PDF")) + '</span>');
-      if (vidCnt) pills.push('<span class="nl-pill nl-pill-vid"><i class="fa-solid fa-circle-play"></i> ' + (isBn() ? (toBnDigits(vidCnt) + " ভিডিও") : (vidCnt + " Video")) + '</span>');
-      if (!hasItems) {
-        pills.push('<span class="nl-pill nl-pill-soon"><i class="fa-regular fa-clock"></i> ' + (isBn() ? "শীঘ্রই আসছে" : "Coming Soon") + '</span>');
-      } else if (anyLocked) {
-        pills.push('<span class="nl-pill nl-pill-premium"><i class="fa-solid fa-crown"></i> ' + (isBn() ? "প্রিমিয়াম" : "Premium") + '</span>');
-      } else if (allFree && ch.chNum <= 1) {
-        pills.push('<span class="nl-pill nl-pill-free"><i class="fa-solid fa-unlock"></i> ' + (isBn() ? "ফ্রি" : "Free") + '</span>');
-      }
-
+      const accessTag = anyLocked
+        ? '<span class="nl-pill nl-pill-premium"><i class="fa-solid fa-crown"></i> ' + (isBn() ? "প্রিমিয়াম" : "Premium") + '</span>'
+        : '<span class="nl-pill nl-pill-free">' + (isBn() ? "ফ্রি" : "Free") + '</span>';
+      const cntTxt = isBn() ? (toBnDigits(ch.items.length) + "টি") : (ch.items.length + " items");
       const numBadge = ch.chNum > 0
         ? (isBn() ? ("অধ্যায় " + toBnDigits(ch.chNum)) : ("Ch " + ch.chNum))
         : (isBn() ? "টপিক" : "Topic");
 
-      let partsHtml = "";
-      if (hasItems && isOpen) {
-        const grouped = categorizeResources(ch.items, ch.chNum);
-        const sections = [
-          renderCategorySection(
-            isBn() ? "পূর্ণাঙ্গ সমাধান ও স্টাডি গাইড" : "Complete Study Guide & Solutions",
-            isBn() ? "ধাপে ধাপে লেখা উত্তর, অনুশীলনী সমাধান ও সহজ বাংলা ব্যাখ্যা" : "Structured step-by-step solutions with clear Bengali explanations",
-            "fa-solid fa-book-open-reader",
-            "guide",
-            grouped.guides,
-            true
-          ),
-          renderCategorySection(
-            isBn() ? "ইন্টারেক্টিভ প্রেজেন্টেশন স্লাইড" : "Interactive Presentation Slides",
-            isBn() ? "অ্যানিমেটেড স্লাইড, ফ্ল্যাশকার্ড, গেম ও কুইজসহ সহজ পড়াশোনা" : "Animated slide decks with flashcards, sorting games & mini quizzes",
-            "fa-solid fa-chalkboard-user",
-            "slide",
-            grouped.slides,
-            false
-          ),
-          renderCategorySection(
-            isBn() ? "বিগত বছরের প্রশ্ন ও পিডিএফ নোটস" : "Previous Year Q&A & PDF Notes",
-            isBn() ? "পরীক্ষার উপযোগী গুরুত্বপূর্ণ প্রশ্নাবলি ও সুরক্ষিত রিডিং স্লাইড" : "Exam-focused previous year questions & protected reading notes",
-            "fa-solid fa-file-shield",
-            "pdf",
-            grouped.pdfs,
-            false
-          ),
-          renderCategorySection(
-            isBn() ? "ভিডিও লেকচার" : "Video Lectures",
-            isBn() ? "সহজ ভিজ্যুয়াল ব্যাখ্যাসহ রেকর্ডেড ক্লাস" : "Recorded concept walkthroughs with visual examples",
-            "fa-solid fa-circle-play",
-            "vid",
-            grouped.videos,
-            false
-          )
-        ].join("");
-        partsHtml = '<div class="nl-ch-body">' + sections + '</div>';
+      let bodyHtml = "";
+      if (isOpen) {
+        const g = categorizeResources(ch.items, ch.chNum);
+        bodyHtml =
+          '<div class="nl-sbody">' +
+            renderSimpleGroup(isBn() ? "সমাধান গাইড" : "Study Guides", g.guides, "guide") +
+            renderSimpleGroup(isBn() ? "ইন্টারেক্টিভ স্লাইড" : "Interactive Slides", g.slides, "slide") +
+            renderSimpleGroup(isBn() ? "নোটস ও PYQ" : "Notes & PYQ", g.pdfs, "pdf") +
+            renderSimpleGroup(isBn() ? "ভিডিও লেকচার" : "Videos", g.videos, "vid") +
+          '</div>';
       }
 
-      const waReq = !hasItems
-        ? "https://wa.me/918620083601?text=" + encodeURIComponent("Hello Time Tale Learning, please upload notes for Class " + state.selectedClass + " " + state.selectedBoard + " " + state.selectedSubject + " - Ch " + ch.chNum + ": " + ch.titleBn)
-        : "";
-
-      const emptyAction = state.isTeacher
-        ? '<a class="nl-act nl-act-upload-light" href="' + esc(buildAdminUploadUrl(ch, "vault")) + '"><i class="fa-solid fa-upload"></i> ' + (isBn() ? "আপলোড" : "+ Upload") + '</a>'
-        : '<a class="nl-act nl-act-ghost" style="padding:6px 12px;font-size:12px;" href="' + waReq + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "অনুরোধ করুন" : "Request") + '</a>';
-
-      const headInner =
-        '<div class="nl-ch-left">' +
-          '<span class="nl-ch-num">' + esc(numBadge) + '</span>' +
-          '<div class="nl-ch-titles">' +
-            '<h3>' + esc(ch.titleBn) + '</h3>' +
-            (ch.titleEn ? '<span>' + esc(ch.titleEn) + '</span>' : '') +
-          '</div>' +
-        '</div>' +
-        '<div class="nl-ch-right">' +
-          pills.join("") +
-          (hasItems
-            ? '<span class="nl-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>'
-            : emptyAction) +
-        '</div>';
-
       return (
-        '<article class="nl-chapter' + (isOpen ? ' is-open' : '') + (hasItems ? ' is-ready' : ' is-empty') + '">' +
-          (hasItems
-            ? '<button type="button" class="nl-ch-head" data-nl-ch="' + esc(ch.key) + '" aria-expanded="' + isOpen + '">' + headInner + '</button>'
-            : '<div class="nl-ch-head is-static">' + headInner + '</div>') +
-          partsHtml +
+        '<article class="nl-chapter is-ready' + (isOpen ? ' is-open' : '') + '">' +
+          '<button type="button" class="nl-ch-head" data-nl-ch="' + esc(ch.key) + '" aria-expanded="' + isOpen + '">' +
+            '<div class="nl-ch-left">' +
+              '<span class="nl-ch-num">' + esc(numBadge) + '</span>' +
+              '<div class="nl-ch-titles">' +
+                '<h3>' + esc(ch.titleBn) + '</h3>' +
+              '</div>' +
+            '</div>' +
+            '<div class="nl-ch-right">' +
+              '<span class="nl-ch-cnt">' + esc(cntTxt) + '</span>' +
+              accessTag +
+              '<span class="nl-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>' +
+            '</div>' +
+          '</button>' +
+          bodyHtml +
         '</article>'
       );
-    }).join("");
+    }
+
+    const readyHtml = readyChapters.map(renderReadyChapter).join("");
+
+    const upcomingHtml = emptyChapters.length ? (
+      '<details class="nl-upcoming"' + (readyChapters.length === 0 ? ' open' : '') + '>' +
+        '<summary>' +
+          '<span><i class="fa-regular fa-clock"></i> ' +
+          (isBn()
+            ? ('পরবর্তী অধ্যায়গুলো — শীঘ্রই আসছে (' + toBnDigits(emptyChapters.length) + 'টি)')
+            : ('Upcoming chapters — coming soon (' + emptyChapters.length + ')')) +
+          '</span>' +
+          '<i class="fa-solid fa-chevron-down"></i>' +
+        '</summary>' +
+        '<div class="nl-upcoming-list">' +
+          emptyChapters.map(function (ch) {
+            const numBadge = ch.chNum > 0
+              ? (isBn() ? ("অধ্যায় " + toBnDigits(ch.chNum)) : ("Ch " + ch.chNum))
+              : (isBn() ? "টপিক" : "Topic");
+            const waReq = "https://wa.me/918620083601?text=" + encodeURIComponent("Hello Time Tale Learning, please upload Class " + state.selectedClass + " " + state.selectedBoard + " " + state.selectedSubject + " - Ch " + ch.chNum + ": " + ch.titleBn);
+            const act = state.isTeacher
+              ? '<a class="nl-row-btn is-guide" href="' + esc(buildAdminUploadUrl(ch, "vault")) + '">' + (isBn() ? "আপলোড" : "Upload") + '</a>'
+              : '<a class="nl-row-btn is-ghost" href="' + waReq + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "চান" : "Request") + '</a>';
+            return (
+              '<div class="nl-up-row">' +
+                '<span class="nl-up-num">' + esc(numBadge) + '</span>' +
+                '<span class="nl-up-title">' + esc(ch.titleBn) + '</span>' +
+                act +
+              '</div>'
+            );
+          }).join("") +
+        '</div>' +
+      '</details>'
+    ) : "";
+
+    mountEl.innerHTML = readyHtml + upcomingHtml;
 
     const expBtn = document.getElementById("nl-expand-all");
     const colBtn = document.getElementById("nl-collapse-all");
     if (expBtn) {
       expBtn.addEventListener("click", function () {
-        filteredChapters.forEach(function (c) { if (c.items.length) state.openChapters.add(c.key); });
+        readyChapters.forEach(function (c) { state.openChapters.add(c.key); });
         renderChapters();
       });
     }
@@ -960,6 +900,7 @@
         state.selectedClass = clsBtn.getAttribute("data-nl-class");
         state.openChapters = new Set(["ch-1", "1"]);
         ensureValidSelection();
+        persistSelection("ch-1");
         renderAll();
         return;
       }
@@ -968,6 +909,7 @@
         state.selectedBoard = brdBtn.getAttribute("data-nl-board");
         state.openChapters = new Set(["ch-1", "1"]);
         ensureValidSelection();
+        persistSelection("ch-1");
         renderAll();
         return;
       }
@@ -975,6 +917,7 @@
       if (subjBtn) {
         state.selectedSubject = subjBtn.getAttribute("data-nl-subj");
         state.openChapters = new Set(["ch-1", "1"]);
+        persistSelection("ch-1");
         renderSubjectsBar();
         renderChapters();
         return;
@@ -987,6 +930,7 @@
           state.openChapters.delete("1");
         } else {
           state.openChapters.add(key);
+          persistSelection(key);
         }
         renderChapters();
         return;
@@ -996,6 +940,7 @@
         state.selectedBoard = "WBBSE";
         state.selectedSubject = "Mathematics";
         state.openChapters = new Set(["ch-1"]);
+        persistSelection("ch-1");
         renderAll();
       }
     });

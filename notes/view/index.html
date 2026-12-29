@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Study Reader | Time Tale Learning × Agragami Classes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="theme-color" content="#03120c">
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+  <link rel="stylesheet" href="../../assets/notes-reader.css?v=20261229r29">
+</head>
+<body data-base="../../">
+  <header class="nr-top">
+    <div class="nr-top-left">
+      <a class="nr-back" id="nr-back-link" href="../">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span class="nr-lbl">সূচি</span>
+      </a>
+      <div class="nr-title-wrap">
+        <span class="nr-type-pill" id="nr-type-pill">গাইড</span>
+        <h1 class="nr-title" id="nr-title">লোড হচ্ছে...</h1>
+      </div>
+    </div>
+
+    <div class="nr-top-right">
+      <div class="nr-zoom" role="group" aria-label="Font size">
+        <button type="button" class="nr-icon-btn" id="nr-font-down" title="লেখা ছোট করুন" aria-label="Decrease font size">A−</button>
+        <span class="nr-zoom-val" id="nr-zoom-val">100%</span>
+        <button type="button" class="nr-icon-btn" id="nr-font-up" title="লেখা বড় করুন" aria-label="Increase font size">A+</button>
+      </div>
+      <button type="button" class="nr-btn nr-btn-index" id="nr-drawer-btn" aria-expanded="false" aria-controls="nr-drawer">
+        <i class="fa-solid fa-list-ul"></i>
+        <span class="nr-lbl">অধ্যায় সূচি</span>
+      </button>
+      <button type="button" class="nr-icon-btn" id="nr-fs-btn" title="Fullscreen" aria-label="Toggle fullscreen">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="nr-stage" id="nr-stage">
+    <div class="nr-state" id="nr-loading">
+      <div class="nr-spinner"></div>
+      <p>লোড হচ্ছে...</p>
+    </div>
+
+    <div class="nr-state nr-state-card" id="nr-locked" hidden>
+      <div class="nr-lock-ico"><i class="fa-solid fa-crown"></i></div>
+      <h2>এই অধ্যায়টি প্রিমিয়াম</h2>
+      <p>অধ্যায় ১ সম্পূর্ণ ফ্রি। অধ্যায় ২+ দেখতে আপনার স্টুডেন্ট অ্যাকাউন্টে লগইন করুন (অফলাইন শিক্ষার্থীদের সব ফ্রি) অথবা অনলাইন প্ল্যান চালু করুন।</p>
+      <div class="nr-state-actions">
+        <button type="button" class="nr-cta" id="nr-login-open"><i class="fa-solid fa-right-to-bracket"></i> লগইন করুন</button>
+        <a class="nr-cta-ghost" href="https://wa.me/918620083601?text=Hello%20Time%20Tale%20Learning%2C%20I%20want%20to%20unlock%20online%20notes%20plan." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> প্ল্যান নিন</a>
+      </div>
+    </div>
+
+    <div class="nr-state nr-state-card" id="nr-error" hidden>
+      <div class="nr-lock-ico is-err"><i class="fa-solid fa-circle-exclamation"></i></div>
+      <h2>পেজটি খোলা যায়নি</h2>
+      <p id="nr-error-msg">দয়া করে পুনরায় চেষ্টা করুন।</p>
+      <div class="nr-state-actions">
+        <button type="button" class="nr-cta" id="nr-retry-btn"><i class="fa-solid fa-rotate-right"></i> আবার চেষ্টা</button>
+        <a class="nr-cta-ghost" id="nr-err-back" href="../">সূচিতে ফিরুন</a>
+      </div>
+    </div>
+
+    <iframe class="nr-frame" id="nr-iframe" title="Study Content" hidden sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+  </main>
+
+  <nav class="nr-bottom" aria-label="Chapter navigation">
+    <a class="nr-nav-btn" id="nr-prev" aria-disabled="true">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span class="nr-nav-txt"><small>আগের</small><strong id="nr-prev-lbl">—</strong></span>
+    </a>
+    <div class="nr-pos" id="nr-pos">— / —</div>
+    <a class="nr-nav-btn is-next" id="nr-next" aria-disabled="true">
+      <span class="nr-nav-txt"><small>পরের</small><strong id="nr-next-lbl">—</strong></span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </a>
+  </nav>
+
+  <!-- Quick Chapter & Topic Drawer -->
+  <div class="nr-drawer-backdrop" id="nr-drawer-backdrop" hidden></div>
+  <aside class="nr-drawer" id="nr-drawer" hidden aria-label="Chapter list">
+    <div class="nr-drawer-head">
+      <div>
+        <small id="nr-drawer-meta">WBBSE</small>
+        <h3 id="nr-drawer-title">অধ্যায় ও টপিক সূচি</h3>
+      </div>
+      <button type="button" class="nr-icon-btn" id="nr-drawer-close" aria-label="Close list">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="nr-drawer-body" id="nr-drawer-list"></div>
+  </aside>
+
+  <!-- Inline Sign-In Modal -->
+  <div class="nr-modal-bg" id="nr-login-modal" hidden>
+    <div class="nr-modal">
+      <div class="nr-modal-head">
+        <h3>শিক্ষার্থী / শিক্ষক লগইন</h3>
+        <button type="button" class="nr-icon-btn" id="nr-login-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="nr-login-form" class="nr-form">
+        <label>ইমেইল<input id="nr-login-email" type="email" required placeholder="your-email@example.com"></label>
+        <label>পাসওয়ার্ড<input id="nr-login-pass" type="password" required placeholder="পাসওয়ার্ড লিখুন"></label>
+        <p class="nr-form-msg" id="nr-login-msg" hidden></p>
+        <button type="submit" class="nr-cta" id="nr-login-submit">সাইন ইন ও খুলুন</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../assets/config.js?v=20261229r29"></script>
+  <script src="../../assets/i18n.js?v=20261229r29"></script>
+  <script src="../../assets/app.js?v=20261229r29"></script>
+  <script src="../../assets/wbbse-syllabus.js?v=20261229r29"></script>
+  <script src="../../assets/notes-reader.js?v=20261229r29"></script>
+</body>
+</html>

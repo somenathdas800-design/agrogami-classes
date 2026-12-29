@@ -5,19 +5,32 @@
 
   const SESSION_KEY = "ttl_supabase_session_v1";
 
-  function readSession() {
+  let refreshPromise = null;
+
+  function readRawSession() {
     try {
       const raw = localStorage.getItem(SESSION_KEY);
       if (!raw) return null;
-      const s = JSON.parse(raw);
-      if (s && s.expires_at && Date.now() / 1000 > s.expires_at - 30) {
-        localStorage.removeItem(SESSION_KEY);
-        return null;
-      }
-      return s;
+      return JSON.parse(raw);
     } catch {
       return null;
     }
+  }
+
+  function isSessionExpired(s, skewSec) {
+    if (!s || !s.expires_at) return false;
+    return Date.now() / 1000 > s.expires_at - (skewSec || 30);
+  }
+
+  function readSession() {
+    const s = readRawSession();
+    if (!s) return null;
+    // Keep session alive across refresh if refresh_token exists so ensureFreshSession() can renew it silently
+    if (isSessionExpired(s, 30) && !s.refresh_token) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return s;
   }
 
   function saveSession(data) {
@@ -27,17 +40,84 @@
     } catch {}
   }
 
-  function authHeaders(extra) {
+  async function refreshSession() {
+    if (refreshPromise) return refreshPromise;
+    const s = readRawSession();
+    if (!s || !s.refresh_token) return null;
+    refreshPromise = (async function () {
+      try {
+        const res = await fetch(CFG.SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: {
+            apikey: CFG.SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ refresh_token: s.refresh_token })
+        });
+        if (!res.ok) {
+          // Only clear session if Supabase explicitly rejects the refresh token
+          if (res.status === 400 || res.status === 401 || res.status === 403) {
+            saveSession(null);
+            emitAuthChange();
+          }
+          return null;
+        }
+        const data = await res.json();
+        if (!data || !data.access_token) return null;
+        const expires_at = data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600));
+        const next = {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || s.refresh_token,
+          user: data.user || s.user,
+          isTeacher: Boolean(s.isTeacher),
+          expires_at: expires_at
+        };
+        saveSession(next);
+        syncAuthButtons();
+        return next;
+      } catch {
+        // Network blip: keep existing session in storage so user isn't kicked out offline
+        return readRawSession();
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+    return refreshPromise;
+  }
+
+  async function ensureFreshSession() {
+    const s = readRawSession();
+    if (!s) return null;
+    if (isSessionExpired(s, 60) && s.refresh_token) {
+      return refreshSession();
+    }
+    if (isSessionExpired(s, 30) && !s.refresh_token) {
+      saveSession(null);
+      return null;
+    }
+    return s;
+  }
+
+  function authHeaders(extra, sessionObj) {
     const h = Object.assign({ apikey: CFG.SUPABASE_PUBLISHABLE_KEY }, extra || {});
-    const s = readSession();
-    if (s && s.access_token) h.Authorization = "Bearer " + s.access_token;
+    const s = sessionObj !== undefined ? sessionObj : readRawSession();
+    if (s && s.access_token && !isSessionExpired(s, 10)) {
+      h.Authorization = "Bearer " + s.access_token;
+    }
     return h;
   }
 
-  async function sbRest(path, opts) {
+  async function sbRest(path, opts, _retried) {
+    const s = await ensureFreshSession();
     const res = await fetch(CFG.SUPABASE_URL + path, Object.assign({}, opts, {
-      headers: authHeaders((opts && opts.headers) || {})
+      headers: authHeaders((opts && opts.headers) || {}, s)
     }));
+    if (res.status === 401 && !_retried && s && s.refresh_token) {
+      const renewed = await refreshSession();
+      if (renewed && renewed.access_token) {
+        return sbRest(path, opts, true);
+      }
+    }
     const text = await res.text();
     let json = null;
     try { json = text ? JSON.parse(text) : null; } catch { json = text; }
@@ -72,6 +152,7 @@
     const expires_at = data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600));
     saveSession({
       access_token: data.access_token,
+      refresh_token: data.refresh_token || "",
       user: data.user || { email },
       expires_at
     });
@@ -108,6 +189,7 @@
       const expires_at = data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600));
       saveSession({
         access_token: data.access_token,
+        refresh_token: data.refresh_token || "",
         user: data.user || { email: email, user_metadata: { full_name: fullName } },
         expires_at: expires_at
       });
@@ -123,7 +205,7 @@
   }
 
   async function verifyTeacherRole() {
-    const s = readSession();
+    const s = await ensureFreshSession();
     if (!s || !s.access_token || !s.user) return false;
     try {
       const metaRole = s.user.app_metadata && s.user.app_metadata.role;
@@ -922,6 +1004,8 @@
     sbSignOut: sbSignOut,
     verifyTeacherRole: verifyTeacherRole,
     readSession: readSession,
+    ensureFreshSession: ensureFreshSession,
+    refreshSession: refreshSession,
     buildLeadFormHtml: buildLeadFormHtml,
     wireLeadForm: wireLeadForm,
     loadActiveBatches: loadActiveBatches,
@@ -937,7 +1021,10 @@
     injectAuthModal();
     syncAuthButtons();
     if (readSession()) {
-      verifyTeacherRole().then(syncAuthButtons);
+      ensureFreshSession().then(function (s) {
+        if (s) return verifyTeacherRole();
+        return false;
+      }).then(syncAuthButtons);
     }
     if (window.TTL_I18N && window.TTL_I18N.applyLang) {
       window.TTL_I18N.applyLang(window.TTL_I18N.getLang());

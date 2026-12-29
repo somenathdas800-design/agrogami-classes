@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261229r25">
   <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261229r25">
   <link rel="stylesheet" href="../assets/premium-home.css?v=20261229r25">
-  <link rel="stylesheet" href="../assets/notes-library.css?v=20261229r28">
+  <link rel="stylesheet" href="../assets/notes-library.css?v=20261229r29">
   <link rel="stylesheet" href="../assets/secure-pdf-viewer.css?v=20261229r25">
 </head>
 <body data-base="../" data-page="notes">
@@ -36,51 +36,25 @@
             </div>
           </div>
         </div>
-        <p class="eyebrow" data-i18n="notes.eyebrow">Structured Study Library · Class 1–10 · WBBSE · CBSE · ICSE</p>
         <h1 data-i18n="notes.h1">Important Notes &amp; Previous Year Questions</h1>
-        <p data-i18n="notes.sub">Select your Class, Board, and Subject — expand any chapter to access Complete Study Guides, Interactive Slide Decks, Previous Year Q&amp;A, and Video Lectures neatly organized by type.</p>
+        <p data-i18n="notes.sub">Select Class, Board, and Subject — tap any chapter to read Study Guides &amp; Slide Decks full screen.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" style="padding-top:24px;">
       <div class="wrap">
-        <!-- Access Rule Banner -->
-        <div class="rule-strip" style="margin-bottom:22px;">
-          <div class="rule-item">
-            <span class="rule-icon free"><i class="fa-solid fa-unlock"></i></span>
-            <div>
-              <b data-i18n="notes.rule1.t">All Classes · Chapter 1 Free</b>
-              <span data-i18n="notes.rule1.d">Explore Chapter 1 slide decks &amp; solved guides directly — no login required.</span>
-            </div>
-          </div>
-          <div class="rule-item">
-            <span class="rule-icon paid"><i class="fa-solid fa-crown"></i></span>
-            <div>
-              <b data-i18n="notes.rule2.t">Online Plan · Ch 2+ Premium</b>
-              <span data-i18n="notes.rule2.d">Chapters 2 onwards unlock with the ₹49/month online learning subscription.</span>
-            </div>
-          </div>
-          <div class="rule-item">
-            <span class="rule-icon offline"><i class="fa-solid fa-circle-check"></i></span>
-            <div>
-              <b data-i18n="notes.rule3.t">Offline Students · All Included</b>
-              <span data-i18n="notes.rule3.d">Sign in with your registered student account — fee-paid offline students get full free access.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Account Bar (re-fetches catalog immediately on sign in / sign out!) -->
-        <div class="account-bar" id="account" style="margin-bottom:22px;">
+        <!-- Ultra-slim 1-line Access & Account Bar -->
+        <div class="nl-slim-account" id="account">
           <div id="account-status">
-            <strong>Viewing as Guest</strong> — Chapter 1 is free. Sign in for full access if you are an Offline student, Online subscriber, or Teacher.
+            <strong>অধ্যায় ১ সম্পূর্ণ ফ্রি</strong> · অফলাইন ছাত্রদের সব অধ্যায় ফ্রি
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="account-actions">
+          <div class="nl-slim-actions" id="account-actions">
             <button type="button" class="btn btn-brand btn-sm" id="open-login-btn"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="notes.loginBtn">Student / Teacher Login</span></button>
             <button type="button" class="btn btn-outline btn-sm" data-open-lead data-lead-mode="Online" data-i18n="notes.unlockBtn">Unlock Online Plan</button>
           </div>
         </div>
 
-        <!-- Structured Class 1–10 -> Board -> Subject -> Chapter Accordion -->
+        <!-- Clean 3-Step Library -->
         <div class="nl-shell">
           <div class="nl-controls">
             <div class="nl-row">
@@ -95,14 +69,6 @@
               </div>
 
               <div class="nl-search-group">
-                <button type="button" class="nl-toggle-btn" id="nl-uploaded-only" aria-pressed="false">
-                  <i class="fa-solid fa-circle-check"></i> <span data-i18n="notes.uploadedOnly">Available Only</span>
-                </button>
-                <select class="nl-select" id="nl-access" aria-label="Filter by access">
-                  <option value="" data-i18n="notes.filterAll">All Resources</option>
-                  <option value="free" data-i18n="notes.filterFree">Free Only</option>
-                  <option value="locked" data-i18n="notes.filterLocked">Premium Only</option>
-                </select>
                 <input type="search" class="nl-search" id="nl-search" placeholder="Search chapter or topic..." data-i18n-placeholder="notes.searchPh" aria-label="Search chapters and notes">
               </div>
             </div>
@@ -111,15 +77,15 @@
           <!-- Step 3: Subject Tabs -->
           <div class="nl-subjects-bar" id="nl-subjects-bar" role="tablist" aria-label="Select Subject"></div>
 
-          <!-- Official Textbook Progress Banner + Next Topic -->
+          <!-- Compact Textbook Summary (Teacher sees Upload Next here) -->
           <div id="nl-book-card-mount"></div>
 
-          <!-- Active Summary + Expand / Collapse -->
+          <!-- Simple Live Chapter Count -->
           <div class="nl-summary" id="nl-summary-mount">
             <span>Loading syllabus &amp; study resources...</span>
           </div>
 
-          <!-- Chapter Accordion List -->
+          <!-- Clean Chapter List (Ready chapters first, upcoming collapsed) -->
           <div class="nl-chapters" id="nl-chapters-mount"></div>
         </div>
       </div>
@@ -151,7 +117,7 @@
     </div>
   </div>
 
-  <!-- Interactive HTML Slide Viewer Modal -->
+  <!-- Legacy fallback modal kept hidden; Study Guides & Slides now open full-page /notes/view/ -->
   <div class="modal-backdrop is-viewer" id="viewer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
     <div class="modal-dialog viewer">
       <div class="modal-head">
@@ -167,13 +133,13 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/config.js?v=20261229r25"></script>
-  <script src="../assets/i18n.js?v=20261229r28"></script>
-  <script src="../assets/app.js?v=20261229r25"></script>
-  <script src="../assets/editorial.js?v=20261229r25"></script>
-  <script src="../assets/wbbse-syllabus.js?v=20261229r27"></script>
+  <script src="../assets/config.js?v=20261229r29"></script>
+  <script src="../assets/i18n.js?v=20261229r29"></script>
+  <script src="../assets/app.js?v=20261229r29"></script>
+  <script src="../assets/editorial.js?v=20261229r29"></script>
+  <script src="../assets/wbbse-syllabus.js?v=20261229r29"></script>
   <script src="../assets/secure-pdf-viewer.js?v=20261229r25"></script>
-  <script src="../assets/notes-library.js?v=20261229r28"></script>
+  <script src="../assets/notes-library.js?v=20261229r29"></script>
   <script>
     (function () {
       const elStatus = document.getElementById("account-status");

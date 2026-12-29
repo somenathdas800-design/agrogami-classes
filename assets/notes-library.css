@@ -926,4 +926,50 @@
     flex: 1 1 auto;
     justify-content: center;
   }
+  .nl-shell {
+    padding-bottom: 58px;
+  }
+  .nl-subjects-bar {
+    gap: 7px;
+  }
+  .nl-subj-btn {
+    padding: 9px 12px;
+    font-size: 13px;
+    border-radius: 13px;
+  }
+}
+
+/* Inline Hero Language Toggle on /notes/ */
+.nl-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.nl-hero-top .breadcrumb {
+  margin-bottom: 0;
+}
+.nl-hero-lang .ttl-lang-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(8, 223, 156, 0.4);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.nl-hero-lang .ttl-lang-btn {
+  color: #d9f6eb;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nl-hero-lang .ttl-lang-btn.is-active {
+  background: #08df9c;
+  color: #021a11;
 }

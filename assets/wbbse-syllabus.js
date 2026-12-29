@@ -417,10 +417,19 @@
           bookEn: "Wings-V (Official Support Book)",
           icon: "fa-solid fa-dove",
           chapters: [
-            [1, "Wings — Revision Lesson", "Revision Lesson"],
-            [2, "Wings — Part 1 (1st Term)", "Part 1 Lessons & Activities"],
-            [3, "Wings — Part 2 (2nd Term)", "Part 2 Lessons & Activities"],
-            [4, "Wings — Part 3 (3rd Term)", "Part 3 Lessons & Activities"]
+            [1, "Revision Lesson (পৃ. ১–১২)", "Activities 1–19 · Grammar & Reading"],
+            [2, "Lesson 1: Rakhi Bandhan & Tagore (পৃ. ১৩–৩০)", "Wh-Words, Subject-Predicate, Punctuation, Articles, Adverbs"],
+            [3, "Lesson 2: Trekking to Kedarkantak (পৃ. ৩১–৪২)", "Young Doctors' Expedition"],
+            [4, "Lesson 3: Handicrafts of Bankura (পৃ. ৪৩–৫৪)", "Terracotta Horse & Dokra Art"],
+            [5, "Lesson 4: A Visit to Kolkata Zoo (পৃ. ৫৫–৭০)", "Moumita's Educational Tour"],
+            [6, "Lesson 5: Akash's School Life (পৃ. ৭১–৯০)", "School, Friends & Daily Routine"],
+            [7, "Lesson 6: The Wise Rabbit & The Lion (পৃ. ৯১–১০২)", "Fable & Comprehension"],
+            [8, "Lesson 7: Independence Day (পৃ. ১০৩–১১৬)", "15th August Cultural Programme"],
+            [9, "Lesson 8: A Visit to Hazarduari (পৃ. ১১৭–১৩০)", "Murshidabad Heritage Tour"],
+            [10, "Lesson 9: Stories from the Mahabharata (পৃ. ১৩১–১৪৪)", "Indian Epic Tales"],
+            [11, "Lesson 10: 19th-Century Bengali Women (পৃ. ১৪৫–১৫৪)", "History & Social Reform"],
+            [12, "Lesson 11: Swapna Barman (পৃ. ১৫৫–১৬৪)", "Indian Heptathlete Biography"],
+            [13, "Lesson 12: Neil Armstrong (পৃ. ১৬৫–১৭৫)", "First Man on the Moon"]
           ]
         },
         {

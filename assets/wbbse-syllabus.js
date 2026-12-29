@@ -12,8 +12,8 @@
       subjects: [
         {
           id: "Amar Boi",
-          bookBn: "আমার বই (প্রথম শ্রেণি)",
-          bookEn: "Amar Boi — Integrated Bengali, English & Math",
+          bookBn: "নবপল্লব (পার্ট ১–৩ · পূর্বনাম: আমার বই)",
+          bookEn: "Nabapallab Part 1–3 (formerly Amar Boi) · Class 1",
           icon: "fa-solid fa-book-open",
           chapters: [
             [1, "প্রথম পর্ব (1st Term)", "Part 1 — Letters, Words, Rhymes & Numbers"],
@@ -42,6 +42,28 @@
             [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative — Posture & Simple Games"],
             [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative — Safety & Nutrition"]
           ]
+        },
+        {
+          id: "Jagatbari",
+          bookBn: "জগৎবাড়ি",
+          bookEn: "Jagatbari — Environmental & Value Studies",
+          icon: "fa-solid fa-house-chimney-window",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Srijani Kalabidya",
+          bookBn: "সৃজনী কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Srijani Kalabidya O Karmashiksha (Art & Work Ed.)",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
         }
       ]
     },
@@ -51,8 +73,8 @@
       subjects: [
         {
           id: "Amar Boi",
-          bookBn: "আমার বই (দ্বিতীয় শ্রেণি)",
-          bookEn: "Amar Boi — Integrated Bengali, English & Math",
+          bookBn: "নবদিগন্ত (পার্ট ১–৩ · পূর্বনাম: আমার বই)",
+          bookEn: "Nabadiganta Part 1–3 (formerly Amar Boi) · Class 2",
           icon: "fa-solid fa-book-open",
           chapters: [
             [1, "প্রথম পর্ব (1st Term)", "Part 1 — Reading, Naming Words (Nouns) & Math"],
@@ -80,6 +102,28 @@
             [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative"],
             [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative"],
             [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative"]
+          ]
+        },
+        {
+          id: "Jagatbari",
+          bookBn: "জগৎবাড়ি",
+          bookEn: "Jagatbari — Environmental & Value Studies",
+          icon: "fa-solid fa-house-chimney-window",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Srijani Kalabidya",
+          bookBn: "সৃজনী কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Srijani Kalabidya O Karmashiksha (Art & Work Ed.)",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
           ]
         }
       ]
@@ -124,8 +168,8 @@
         },
         {
           id: "Wings (English)",
-          bookBn: "Wings (Class 3 · Support Book)",
-          bookEn: "Wings Part 1, Part 2 & Part 3",
+          bookBn: "Wings-III (Part I, II & III)",
+          bookEn: "Wings-III Part I, II & III (English Support)",
           icon: "fa-solid fa-dove",
           chapters: [
             [1, "Wings — Part 1 (1st Term)", "Part 1 Lessons & Activities"],
@@ -149,8 +193,8 @@
         },
         {
           id: "Bengali",
-          bookBn: "পাতাবাহার (তৃতীয় শ্রেণি)",
-          bookEn: "Patabahar Class 3",
+          bookBn: "নবাঙ্কুর (তৃতীয় শ্রেণি · পূর্বনাম: পাতাবাহার)",
+          bookEn: "Nabankur Class 3 (formerly Patabahar)",
           icon: "fa-solid fa-feather",
           chapters: [
             [1, "প্রথম পর্যায়ক্রমিক (গল্প ও কবিতা)", "1st Summative Units"],
@@ -167,6 +211,39 @@
             [1, "প্রথম পর্ব (ব্যাকরণ)", "Part 1 Grammar & Usage"],
             [2, "দ্বিতীয় পর্ব (ব্যাকরণ)", "Part 2 Grammar & Composition"],
             [3, "তৃতীয় পর্ব (ব্যাকরণ)", "Part 3 Grammar & Revision"]
+          ]
+        },
+        {
+          id: "Swasthya O Sharirsiksha",
+          bookBn: "স্বাস্থ্য ও শারীরশিক্ষা",
+          bookEn: "Health & Physical Education",
+          icon: "fa-solid fa-heart-pulse",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Jagatbari",
+          bookBn: "জগৎবাড়ি",
+          bookEn: "Jagatbari — Environmental & Value Studies",
+          icon: "fa-solid fa-house-chimney-window",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Srijani Kalabidya",
+          bookBn: "সৃজনী কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Srijani Kalabidya O Karmashiksha (Art & Work Ed.)",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
           ]
         }
       ]
@@ -212,8 +289,8 @@
         },
         {
           id: "Wings (English)",
-          bookBn: "Wings (Class 4 · Support Book)",
-          bookEn: "Wings Part 1, Part 2 & Part 3",
+          bookBn: "Wings-IV (Part I, II & III)",
+          bookEn: "Wings-IV Part I, II & III (English Support)",
           icon: "fa-solid fa-dove",
           chapters: [
             [1, "Wings — Part 1 (1st Term)", "Part 1 Lessons & Activities"],
@@ -236,8 +313,8 @@
         },
         {
           id: "Bengali",
-          bookBn: "পাতাবাহার (চতুর্থ শ্রেণি)",
-          bookEn: "Patabahar Class 4",
+          bookBn: "উন্মেষ (চতুর্থ শ্রেণি · পূর্বনাম: পাতাবাহার)",
+          bookEn: "Unmesh Class 4 (formerly Patabahar)",
           icon: "fa-solid fa-feather",
           chapters: [
             [1, "প্রথম পর্যায়ক্রমিক (গল্প ও কবিতা)", "1st Summative Units"],
@@ -254,6 +331,39 @@
             [1, "প্রথম পর্ব (ব্যাকরণ)", "Part 1 Grammar & Usage"],
             [2, "দ্বিতীয় পর্ব (ব্যাকরণ)", "Part 2 Grammar & Composition"],
             [3, "তৃতীয় পর্ব (ব্যাকরণ)", "Part 3 Grammar & Revision"]
+          ]
+        },
+        {
+          id: "Swasthya O Sharirsiksha",
+          bookBn: "স্বাস্থ্য ও শারীরশিক্ষা",
+          bookEn: "Health & Physical Education",
+          icon: "fa-solid fa-heart-pulse",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Jagatbari",
+          bookBn: "জগৎবাড়ি",
+          bookEn: "Jagatbari — Environmental & Value Studies",
+          icon: "fa-solid fa-house-chimney-window",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Srijani Kalabidya",
+          bookBn: "সৃজনী কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Srijani Kalabidya O Karmashiksha (Art & Work Ed.)",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
           ]
         }
       ]
@@ -303,8 +413,8 @@
         },
         {
           id: "Wings (English)",
-          bookBn: "Wings (Class 5 · Support Book)",
-          bookEn: "Wings Part 1, Part 2 & Part 3",
+          bookBn: "Wings-V (English Support)",
+          bookEn: "Wings-V (Official Support Book)",
           icon: "fa-solid fa-dove",
           chapters: [
             [1, "Wings — Revision Lesson", "Revision Lesson"],
@@ -333,8 +443,8 @@
         },
         {
           id: "Bengali",
-          bookBn: "পাতাবাহার (পঞ্চম শ্রেণি)",
-          bookEn: "Patabahar Class 5",
+          bookBn: "নবদিশারী (পঞ্চম শ্রেণি · পূর্বনাম: পাতাবাহার)",
+          bookEn: "Nabadishari Class 5 (formerly Patabahar)",
           icon: "fa-solid fa-feather",
           chapters: [
             [1, "গল্পবুড়ো (সুনির্মল বসু)", "Galpo Buro"],
@@ -354,6 +464,39 @@
             [1, "ধ্বনি, বর্ণ ও শব্দ", "Sounds, Letters & Words"],
             [2, "পদ ও বাক্য পরিচয়", "Parts of Speech & Sentences"],
             [3, "বিপরীত শব্দ, সমার্থক শব্দ ও নির্মিতি", "Vocabulary & Composition"]
+          ]
+        },
+        {
+          id: "Swasthya O Sharirsiksha",
+          bookBn: "স্বাস্থ্য ও শারীরশিক্ষা",
+          bookEn: "Health & Physical Education",
+          icon: "fa-solid fa-heart-pulse",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Jagatbari",
+          bookBn: "জগৎবাড়ি",
+          bookEn: "Jagatbari — Environmental & Value Studies",
+          icon: "fa-solid fa-house-chimney-window",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Srijani Kalabidya",
+          bookBn: "সৃজনী কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Srijani Kalabidya O Karmashiksha (Art & Work Ed.)",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
           ]
         }
       ]
@@ -413,8 +556,8 @@
         },
         {
           id: "English",
-          bookBn: "Blossoms (Class 6)",
-          bookEn: "Blossoms — English Textbook",
+          bookBn: "Blossom (Class 6)",
+          bookEn: "Blossom — English Textbook Class 6",
           icon: "fa-solid fa-book-open",
           chapters: [
             [1, "Revision Lesson", "Revision Lesson"],
@@ -447,8 +590,8 @@
         },
         {
           id: "History",
-          bookBn: "অতীত ও ঐতিহ্য (ষষ্ঠ শ্রেণি)",
-          bookEn: "Atit O Oitijhya Class 6",
+          bookBn: "ইতিহাস (প্রাচীন ভারত · পূর্বনাম: অতীত ও ঐতিহ্য)",
+          bookEn: "History: Ancient India (formerly Atit O Oitijhya) · Class 6",
           icon: "fa-solid fa-landmark",
           chapters: [
             [1, "ইতিহাসের ধারণা", "Idea of History"],
@@ -464,8 +607,8 @@
         },
         {
           id: "Geography",
-          bookBn: "আমাদের পৃথিবী (ষষ্ঠ শ্রেণি)",
-          bookEn: "Amader Prithibi Class 6",
+          bookBn: "ভূ-পরিচয় (ষষ্ঠ শ্রেণি · পূর্বনাম: আমাদের পৃথিবী)",
+          bookEn: "Bhu-Parichay Class 6 (formerly Amader Prithibi)",
           icon: "fa-solid fa-earth-asia",
           chapters: [
             [1, "আকাশ ভরা সূর্য তারা", "Stars, Sun & Solar System"],
@@ -478,6 +621,39 @@
             [8, "বায়ুদূষণ ও শব্দদূষণ", "Air & Noise Pollution"],
             [9, "মানচিত্র ও স্কেল", "Maps & Scale"],
             [10, "আমাদের দেশ ভারত", "Our Country India"]
+          ]
+        },
+        {
+          id: "Fragrance",
+          bookBn: "Fragrance (Class 6 · English Support)",
+          bookEn: "Fragrance — Supplementary English Workbook",
+          icon: "fa-solid fa-feather-pointed",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Lessons"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Lessons"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Lessons"]
+          ]
+        },
+        {
+          id: "Swasthya O Sharirsiksha",
+          bookBn: "স্বাস্থ্য ও শারীরশিক্ষা",
+          bookEn: "Health & Physical Education",
+          icon: "fa-solid fa-heart-pulse",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Pratibhar Unmesh",
+          bookBn: "প্রতিভার উন্মেষ কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Pratibhar Unmesh — Art & Work Education",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
           ]
         }
       ]
@@ -535,8 +711,8 @@
         },
         {
           id: "English",
-          bookBn: "Blossoms (Class 7)",
-          bookEn: "Blossoms — English Textbook",
+          bookBn: "Blossom (Class 7)",
+          bookEn: "Blossom — English Textbook Class 7",
           icon: "fa-solid fa-book-open",
           chapters: [
             [1, "Revision Lesson", "Revision Lesson"],
@@ -556,8 +732,8 @@
         },
         {
           id: "Bengali",
-          bookBn: "সাহিত্যমেলা ও ভাষাচর্চা",
-          bookEn: "Sahitya Mela & Bhasha Chorcha",
+          bookBn: "সাহিত্যমেলা, ভাষাচর্চা ও মাকু",
+          bookEn: "Sahitya Mela, Bhasha Chorcha & Maku",
           icon: "fa-solid fa-feather",
           chapters: [
             [1, "সাহিত্যমেলা — প্রথম পর্যায়ক্রমিক", "1st Summative Prose & Poetry"],
@@ -568,8 +744,8 @@
         },
         {
           id: "History",
-          bookBn: "অতীত ও ঐতিহ্য (সপ্তম শ্রেণি)",
-          bookEn: "Atit O Oitijhya Class 7",
+          bookBn: "ইতিহাস (আদি মধ্য ও মধ্যযুগের ভারত · পূর্বনাম: অতীত ও ঐতিহ্য)",
+          bookEn: "History: Early Medieval & Medieval India · Class 7",
           icon: "fa-solid fa-landmark",
           chapters: [
             [1, "ইতিহাসের ধারণা", "Idea of History"],
@@ -584,8 +760,8 @@
         },
         {
           id: "Geography",
-          bookBn: "আমাদের পৃথিবী (সপ্তম শ্রেণি)",
-          bookEn: "Amader Prithibi Class 7",
+          bookBn: "ভূ-পরিচয় (সপ্তম শ্রেণি · পূর্বনাম: আমাদের পৃথিবী)",
+          bookEn: "Bhu-Parichay Class 7 (formerly Amader Prithibi)",
           icon: "fa-solid fa-earth-asia",
           chapters: [
             [1, "পৃথিবীর পরিক্রমণ", "Revolution of the Earth"],
@@ -598,6 +774,28 @@
             [8, "এশিয়া মহাদেশ", "Asia"],
             [9, "আফ্রিকা মহাদেশ", "Africa"],
             [10, "ইউরোপ মহাদেশ", "Europe"]
+          ]
+        },
+        {
+          id: "Swasthya O Sharirsiksha",
+          bookBn: "স্বাস্থ্য ও শারীরশিক্ষা",
+          bookEn: "Health & Physical Education",
+          icon: "fa-solid fa-heart-pulse",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Pratibhar Unmesh",
+          bookBn: "প্রতিভার উন্মেষ কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Pratibhar Unmesh — Art & Work Education",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
           ]
         }
       ]
@@ -657,8 +855,8 @@
         },
         {
           id: "English",
-          bookBn: "Blossoms (Class 8)",
-          bookEn: "Blossoms — English Textbook",
+          bookBn: "Blossom (Class 8)",
+          bookEn: "Blossom — English Textbook Class 8",
           icon: "fa-solid fa-book-open",
           chapters: [
             [1, "Revision Lesson", "Revision Lesson"],
@@ -692,8 +890,8 @@
         },
         {
           id: "History",
-          bookBn: "অতীত ও ঐতিহ্য (অষ্টম শ্রেণি)",
-          bookEn: "Atit O Oitijhya Class 8",
+          bookBn: "ইতিহাস (আধুনিক ভারত · পূর্বনাম: অতীত ও ঐতিহ্য)",
+          bookEn: "History: Modern India (formerly Atit O Oitijhya) · Class 8",
           icon: "fa-solid fa-landmark",
           chapters: [
             [1, "ইতিহাসের ধারণা", "Idea of History"],
@@ -709,8 +907,8 @@
         },
         {
           id: "Geography",
-          bookBn: "আমাদের পৃথিবী (অষ্টম শ্রেণি)",
-          bookEn: "Amader Prithibi Class 8",
+          bookBn: "ভূ-পরিচয় (অষ্টম শ্রেণি · পূর্বনাম: আমাদের পৃথিবী)",
+          bookEn: "Bhu-Parichay Class 8 (formerly Amader Prithibi)",
           icon: "fa-solid fa-earth-asia",
           chapters: [
             [1, "পৃথিবীর অন্দরমহল", "Interior of the Earth"],
@@ -725,6 +923,28 @@
             [10, "দক্ষিণ আমেরিকা", "South America"],
             [11, "ওশিয়ানিয়া", "Oceania"]
           ]
+        },
+        {
+          id: "Swasthya O Sharirsiksha",
+          bookBn: "স্বাস্থ্য ও শারীরশিক্ষা",
+          bookEn: "Health & Physical Education",
+          icon: "fa-solid fa-heart-pulse",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
+        },
+        {
+          id: "Pratibhar Unmesh",
+          bookBn: "প্রতিভার উন্মেষ কলাবিদ্যা ও কর্মশিক্ষা",
+          bookEn: "Pratibhar Unmesh — Art & Work Education",
+          icon: "fa-solid fa-palette",
+          chapters: [
+            [1, "প্রথম পর্যায়ক্রমিক মূল্যায়ন", "1st Summative Evaluation"],
+            [2, "দ্বিতীয় পর্যায়ক্রমিক মূল্যায়ন", "2nd Summative Evaluation"],
+            [3, "তৃতীয় পর্যায়ক্রমিক মূল্যায়ন", "3rd Summative Evaluation"]
+          ]
         }
       ]
     },
@@ -734,7 +954,7 @@
       subjects: [
         {
           id: "Mathematics",
-          bookBn: "গণিত প্রকাশ (নবম শ্রেণি)",
+          bookBn: "গণিতপ্রকাশ (নবম শ্রেণি)",
           bookEn: "Ganit Prakash Class 9",
           icon: "fa-solid fa-square-root-variable",
           chapters: [
@@ -811,8 +1031,8 @@
         },
         {
           id: "Bengali",
-          bookBn: "সাহিত্য সঞ্চয়ন ও ব্যাকরণ (নবম শ্রেণি)",
-          bookEn: "Sahitya Sanchayan & Grammar",
+          bookBn: "সাহিত্য সঞ্চয়ন ও প্রোফেসর শঙ্কুর ডায়রি (নবম শ্রেণি)",
+          bookEn: "Sahitya Sanchayan, Professor Shonkur Diary & Grammar",
           icon: "fa-solid fa-feather",
           chapters: [
             [1, "কলিঙ্গদেশে ঝড়-বৃষ্টি", "Poem"],
@@ -866,7 +1086,7 @@
       subjects: [
         {
           id: "Mathematics",
-          bookBn: "গণিত প্রকাশ (দশম শ্রেণি)",
+          bookBn: "গণিতপ্রকাশ (দশম শ্রেণি)",
           bookEn: "Ganit Prakash Class 10",
           icon: "fa-solid fa-square-root-variable",
           chapters: [
@@ -1018,7 +1238,11 @@
     const s = String(raw || "General").trim();
     const c = Number(bnToEnDigits(cls)) || 0;
     if (/wings/i.test(s)) return "Wings (English)";
-    if (/amar\s*boi|amar\s*bai|আমার\s*বই/i.test(s)) return "Amar Boi";
+    if (/fragrance/i.test(s)) return "Fragrance";
+    if (/jagatbari|জগৎবাড়ি|জগতবাড়ি/i.test(s)) return "Jagatbari";
+    if (/srijani|সৃজনী/i.test(s)) return "Srijani Kalabidya";
+    if (/pratibhar\s*unmesh|প্রতিভার\s*উন্মেষ/i.test(s)) return "Pratibhar Unmesh";
+    if (/amar\s*boi|amar\s*bai|nabapallab|nabadiganta|আমার\s*বই|নবপল্লব|নবদিগন্ত/i.test(s)) return "Amar Boi";
     if (/sahaj\s*path|সহজ\s*পাঠ/i.test(s)) return "Sahaj Path";
     if (/bhasha\s*path|ভাষাপাঠ|ভাষা\s*পাঠ/i.test(s)) return "Bhasha Path";
     if (/swasthya|health|physical\s*ed|স্বাস্থ্য|শারীরশিক্ষা/i.test(s)) return "Swasthya O Sharirsiksha";
@@ -1031,9 +1255,9 @@
     if (/^sci|বিজ্ঞান/i.test(s)) return (c >= 6 && c <= 8) ? "Science" : s;
     if (/^math|ganit|গণিত|অঙ্ক/i.test(s)) return "Mathematics";
     if (/hist|atit|অতীত|ইতিহাস/i.test(s)) return "History";
-    if (/geo|prithibi|পৃথিবী|ভূগোল/i.test(s)) return "Geography";
+    if (/geo|prithibi|bhu.?parichay|পৃথিবী|ভূগোল|ভূ-?পরিচয়/i.test(s)) return "Geography";
     if (/eng|butterfly|blossom|bliss|ইংরেজি/i.test(s)) return "English";
-    if (/beng|bangla|patabahar|sahitya|বাংলা|সাহিত্য|পাতাবাহার/i.test(s)) return "Bengali";
+    if (/beng|bangla|patabahar|nabankur|unmesh|nabadishari|sahitya|maku|shonku|koni|বাংলা|সাহিত্য|পাতাবাহার|নবাঙ্কুর|উন্মেষ|নবদিশারী|মাকু|শঙ্কু|কোনি/i.test(s)) return "Bengali";
     return s;
   }
 

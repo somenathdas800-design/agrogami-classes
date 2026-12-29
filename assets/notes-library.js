@@ -28,6 +28,10 @@
     "Sahaj Path": "fa-solid fa-feather",
     "Amader Paribesh": "fa-solid fa-leaf",
     "Swasthya O Sharirsiksha": "fa-solid fa-heart-pulse",
+    "Jagatbari": "fa-solid fa-house-chimney-window",
+    "Srijani Kalabidya": "fa-solid fa-palette",
+    "Fragrance": "fa-solid fa-feather-pointed",
+    "Pratibhar Unmesh": "fa-solid fa-palette",
     "History": "fa-solid fa-landmark",
     "Geography": "fa-solid fa-earth-asia"
   };
@@ -42,12 +46,16 @@
     "Biology": "জীববিদ্যা",
     "English": "ইংরেজি",
     "Wings (English)": "উইংস (ইংরেজি)",
+    "Fragrance": "ফ্রেগ্র্যান্স (ইংরেজি)",
     "Bengali": "বাংলা",
     "Bhasha Path": "ভাষা পাঠ",
-    "Amar Boi": "আমার বই",
+    "Amar Boi": "নবপল্লব / নবদিগন্ত",
     "Sahaj Path": "সহজ পাঠ",
     "Amader Paribesh": "আমাদের পরিবেশ",
     "Swasthya O Sharirsiksha": "স্বাস্থ্য ও শারীরশিক্ষা",
+    "Jagatbari": "জগৎবাড়ি",
+    "Srijani Kalabidya": "সৃজনী কলাবিদ্যা ও কর্মশিক্ষা",
+    "Pratibhar Unmesh": "প্রতিভার উন্মেষ কলাবিদ্যা",
     "History": "ইতিহাস",
     "Geography": "ভূগোল"
   };

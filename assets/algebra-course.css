@@ -627,7 +627,7 @@
 .alg-launch-tile.is-a { background: linear-gradient(155deg, #0b2219 0%, #05110c 100%); border-color: #1a543f; color: #f4faf7; }
 .alg-launch-tile.is-a:hover { border-color: #08df9c; }
 .alg-launch-tile.is-a h3 { color: #ffffff; }
-.alg-launch-tile.is-a p { color: #c7e0d6; }
+.alg-launch-tile.is-a p { color: #e6f4ee !important; }
 .alg-launch-tile.is-a .alg-launch-meta { color: #5ef3c3; }
 
 .alg-launch-top {
@@ -879,6 +879,12 @@
   background: #dffaf0;
   color: #086344;
   border: 1px solid #96e4c5;
+}
+
+.alg-tag-complete {
+  background: #071912;
+  color: #08df9c;
+  border: 1px solid #0e6f4f;
 }
 
 .alg-tag-priority {

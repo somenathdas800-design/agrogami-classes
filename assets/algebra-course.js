@@ -97,7 +97,12 @@
           enTitle: "Introduction to Algebra",
           bnDesc: "চলরাশি (Variable বা x, y) এবং ধ্রুবক (Constant বা 1, 2, 3) কী এবং অঙ্কে কেন x ধরা হয়।",
           enDesc: "What variables (x, y) and constants (1, 2, 3) are — and why math uses x.",
-          liveParts: {}
+          liveParts: {
+            a: { url: "./lessons/ch1-t4-part-a", slides: 10, titleBn: "অজানা বাক্সের রহস্য!", titleEn: "Mystery of the Unknown Box", subBn: "চলরাশি (x, y) ও ধ্রুবকের (1, 2, 3) মজার গল্প", subEn: "Intuitive story of variables (x, y) & constants" },
+            b: { url: "./lessons/ch1-t4-part-b", slides: 10, titleBn: "গভীর লজিক ও নিয়মের খেলা", titleEn: "Deep Logic of Variables", subBn: "অঙ্কে কেন x ধরা হয় ও বীজগণিতের আসল নিয়ম", subEn: "Why algebra uses x & core variable rules" },
+            c: { url: "./lessons/ch1-t4-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Algebra Lab", subBn: "চলরাশি ও ধ্রুবক আলাদা করা ও মজার অনুশীলন", subEn: "Interactive practice identifying terms & values" },
+            d: { url: "./lessons/ch1-t4-part-d", slides: 10, titleBn: "চলরাশি ও ধ্রুবকের মহাযুদ্ধ!", titleEn: "Chapter 1 Finale Quiz Arena!", subBn: "অধ্যায় ১-এর ফাইনাল চ্যালেঞ্জ ও কুইজ গেম", subEn: "Chapter 1 finale battle & mastery challenge" }
+          }
         }
       ]
     },
@@ -274,7 +279,7 @@
       labLeft: "← Smaller (Negative)",
       labRight: "Bigger (Positive) →",
       labNote: "Tap any number to compare with 0 ·",
-      featBadge: "LIVE NOW · CHAPTER 1 · TOPICS 1, 2 & 3 COMPLETE",
+      featBadge: "CHAPTER 1 COMPLETE · ALL 16 PARTS LIVE",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "All 4 interactive HTML lessons (38 animated slides total) are live and free to practice right now on phone, tablet, laptop, or classroom TV.",
       progLabel: "Course Progress",
@@ -284,11 +289,12 @@
       sylTitle: "4 Chapters · 17 Topics · 68 Bite-Sized Parts",
       sylLead: "No topic is compressed or skipped. Every single topic unfolds across Part A (Story), Part B (Deep Logic), Part C (Hands-On Lab), and Part D (Game Quiz).",
       fAll: "All Chapters",
-      fLive: "Live Now (12)",
+      fLive: "Live Now (16)",
       searchPh: "Search topic (e.g. BODMAS, x, সূত্র)...",
       expandAll: "Expand All",
       collapseAll: "Collapse All",
       liveTag: "LIVE",
+      completeTag: "✓ Complete",
       freeTag: "Free Preview",
       priorityTag: "Most Important",
       soonTag: "Coming Soon",
@@ -332,7 +338,7 @@
       labLeft: "← ছোট (ঋণাত্মক)",
       labRight: "বড় (ধনাত্মক) →",
       labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ট্যাপ করো ·",
-      featBadge: "লাইভ আছে · ধাপ ১ · টপিক ১, ২ ও ৩ সম্পূর্ণ",
+      featBadge: "ধাপ ১ সম্পূর্ণ · ১৬টি পার্টই লাইভ",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট ৩৮টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।",
       progLabel: "কোর্স অগ্রগতি",
@@ -342,11 +348,12 @@
       sylTitle: "৪টি ধাপ · ১৭টি টপিক · ৬৮টি সহজ পার্ট",
       sylLead: "কোনো টপিক তাড়াহুড়ো করে ছোট করা হয়নি — প্রতিটি টপিককে Part A (গল্প), Part B (লজিক), Part C (অনুশীলন) এবং Part D (গেম কুইজ) এই ৪টি ভাগে সাজানো হয়েছে।",
       fAll: "সব ধাপ",
-      fLive: "লাইভ (১২)",
+      fLive: "লাইভ (১৬)",
       searchPh: "টপিক খুঁজুন (BODMAS, x, সূত্র)...",
       expandAll: "সব খুলুন",
       collapseAll: "সব বন্ধ করুন",
       liveTag: "লাইভ",
+      completeTag: "✓ সম্পূর্ণ",
       freeTag: "ফ্রি প্রিভিউ",
       priorityTag: "সবচেয়ে জরুরি",
       soonTag: "শীঘ্রই আসছে",
@@ -378,7 +385,7 @@
     query: "",
     openChapters: { 1: true, 2: false, 3: false, 4: false },
     activeNum: -2,
-    featuredTopicId: "ch1-t3"
+    featuredTopicId: "ch1-t4"
   };
 
   function getLang() {
@@ -502,7 +509,9 @@
       tabsEl.innerHTML = liveTopics.map(function (tp) {
         const isAct = tp.id === active.id;
         const star = tp.priority ? " ★" : "";
-        const lbl = lang === "bn" ? tp.tNum + " " + tp.bnTitle + star : tp.tNum + " " + tp.enTitle + star;
+        const shortEn = { "ch1-t1": "Number Line", "ch1-t2": "Sign Rules", "ch1-t3": "BODMAS", "ch1-t4": "Variables & Constants" }[tp.id] || tp.enTitle;
+        const shortBn = { "ch1-t1": "সংখ্যারেখা", "ch1-t2": "প্লাস-মাইনাস", "ch1-t3": "BODMAS", "ch1-t4": "চলরাশি ও ধ্রুবক" }[tp.id] || tp.bnTitle;
+        const lbl = lang === "bn" ? tp.tNum + " " + shortBn + star : tp.tNum + " " + shortEn + star;
         return '<button type="button" class="alg-feat-tab' + (isAct ? " is-active" : "") + '" data-feat-topic="' + esc(tp.id) + '" aria-pressed="' + isAct + '">' + esc(lbl) + "</button>";
       }).join("");
     }
@@ -650,7 +659,7 @@
               '<div class="alg-ch-info">' +
                 '<div class="alg-ch-title-row">' +
                   '<h3 class="alg-ch-title">' + esc(lang === "bn" ? ch.bnTitle : ch.bnTitle) + "</h3>" +
-                  (chLive > 0 ? '<span class="alg-tag alg-tag-live">' + chLive + " " + esc(c.liveTag) + "</span>" : "") +
+                  (chLive === chTotal && chTotal > 0 ? '<span class="alg-tag alg-tag-complete">' + esc(c.completeTag) + " (" + chLive + "/" + chTotal + ")</span>" : chLive > 0 ? '<span class="alg-tag alg-tag-live">' + chLive + " " + esc(c.liveTag) + "</span>" : "") +
                   '<span class="alg-tag alg-tag-level">' + esc(lang === "bn" ? ch.levelBn : ch.levelEn) + "</span>" +
                 "</div>" +
                 '<p class="alg-ch-sub">' + esc(lang === "bn" ? ch.subBn : ch.enTitle + " · " + ch.subEn) + "</p>" +

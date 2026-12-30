@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অধ্যায় ১ • টপিক ৪ • পার্ট C: বীজগণিতের পরিচয় — হাতে-কলমে সমাধান ও মজার অনুশীলন</title>
+  <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-paper: #FFFDF7;
+      --ink: #1E293B;
+      --indigo: #4F46E5;
+      --emerald: #059669;
+      --amber: #D97706;
+      --rose: #E11D48;
+      --sky: #0284C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      /* Subtle warm notebook grid */
+      background-image:
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(2, 132, 199, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    /* Clean italic math variable */
+    .math-var {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 800;
+      color: #4F46E5;
+      padding: 0 2px;
+    }
+
+    /* Vertical HTML Fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 4px;
+    }
+    .frac-top {
+      border-bottom: 3px solid #1E293B;
+      padding: 0 6px 2px;
+    }
+    .frac-bot {
+      padding: 2px 6px 0;
+    }
+
+    /* Slide Viewport */
+    .slides-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 0.65rem 0.9rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px) scale(0.985);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        justify-content: center;
+        padding: 0.85rem 1.85rem 1rem;
+      }
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev-out {
+      opacity: 0;
+      transform: translateX(-30px) scale(0.985);
+    }
+
+    /* Ruled Notebook Card with Red Vertical Margin */
+    .nb-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.055), 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .nb-ruled {
+      background-color: #FFFFFF;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 45px,
+        rgba(2, 132, 199, 0.14) 45px,
+        rgba(2, 132, 199, 0.14) 46px
+      );
+      border-left: 5px solid rgba(225, 29, 72, 0.55);
+    }
+
+    .btn-tap {
+      transition: transform 0.13s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+    .btn-tap:active {
+      transform: scale(0.95);
+    }
+
+    /* Animations */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+    .float-bob { animation: floatBob 3.2s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.74); opacity: 0; }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up { animation: slideUp 0.34s ease-out both; }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake-x { animation: shakeX 0.36s ease; }
+
+    /* 3D Flip Cards (Slide 2) */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 148px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 148px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1.15rem;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom Range Slider (Slide 8) */
+    input[type="range"].nb-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #C7D2FE;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].nb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #4F46E5;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+
+    /* Print ONLY Homework Sheet on Slide 10 */
+    @media print {
+      body {
+        height: auto;
+        overflow: visible;
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+      header, footer, .no-print {
+        display: none !important;
+      }
+      .slides-stage {
+        position: static;
+        overflow: visible;
+      }
+      .slide {
+        display: none !important;
+      }
+      .slide[data-slide="10"] {
+        display: flex !important;
+        position: static;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        padding: 0.4cm !important;
+      }
+      #homeworkPrintSheet {
+        box-shadow: none !important;
+        border: 2px solid #94A3B8 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+
+  <style id="ttl-alg-bar-style">
+    .ttl-alg-bar {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #04100b;
+      border-bottom: 1px solid rgba(8, 223, 156, 0.28);
+      color: #e8f1ed;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.2;
+      z-index: 80;
+      box-sizing: border-box;
+    }
+    .ttl-alg-bar a {
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ttl-alg-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(161, 184, 178, 0.24);
+      color: #e8f1ed;
+      font-weight: 700;
+    }
+    .ttl-alg-back:hover {
+      background: rgba(8, 223, 156, 0.18);
+      border-color: rgba(8, 223, 156, 0.5);
+      color: #ffffff;
+    }
+    .ttl-alg-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ttl-alg-topic-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #7ef7d0;
+      margin-right: 3px;
+      letter-spacing: 0.03em;
+    }
+    .ttl-alg-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(161, 184, 178, 0.2);
+      color: #c6ded5;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .ttl-alg-pill:hover {
+      background: rgba(8, 223, 156, 0.16);
+      color: #ffffff;
+    }
+    .ttl-alg-pill.is-cur {
+      background: #08df9c;
+      border-color: #08df9c;
+      color: #010704;
+    }
+    .ttl-alg-pn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ttl-alg-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(8, 223, 156, 0.4);
+      background: rgba(8, 223, 156, 0.14);
+      color: #7ef7d0;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .ttl-alg-nav:hover {
+      background: #08df9c;
+      color: #010704;
+    }
+    @media (max-width: 560px) {
+      .ttl-alg-bar { padding: 5px 8px; gap: 5px; font-size: 11.5px; }
+      .ttl-alg-back-txt, .ttl-alg-topic-lbl { display: none; }
+      .ttl-alg-pill { min-width: 24px; height: 23px; padding: 0 6px; font-size: 11px; }
+      .ttl-alg-nav { padding: 3px 8px; font-size: 11px; }
+      .ttl-alg-prev-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="ttl-alg-bar" aria-label="Algebra Course Navigation">
+    <a class="ttl-alg-back" href="../">← <span class="ttl-alg-back-txt">Algebra Course</span></a>
+    <div class="ttl-alg-pills" aria-label="Switch Topic 4 Part"><span class="ttl-alg-topic-lbl">1.4</span><a class="ttl-alg-pill" href="./ch1-t4-part-a" title="Part A · অজানা বাক্সের রহস্য">A</a><a class="ttl-alg-pill" href="./ch1-t4-part-b" title="Part B · গভীর লজিক">B</a><a class="ttl-alg-pill is-cur" href="./ch1-t4-part-c" title="Part C · অনুশীলন ল্যাব" aria-current="page">C</a><a class="ttl-alg-pill" href="./ch1-t4-part-d" title="Part D · অধ্যায় ১ ফিনালে">D</a></div>
+    <div class="ttl-alg-pn"><a class="ttl-alg-nav ttl-alg-prev-sm" href="./ch1-t4-part-b">← B</a><a class="ttl-alg-nav" href="./ch1-t4-part-d">Part D →</a></div>
+  </nav>
+
+
+  <!-- Slim Top Progress Bar -->
+  <div class="w-full h-1.5 bg-indigo-100 shrink-0 z-30 no-print">
+    <div id="topProgress" class="h-full bg-gradient-to-r from-[#4F46E5] via-[#0284C7] to-[#059669] transition-all duration-300" style="width: 10%;"></div>
+  </div>
+
+  <!-- Fixed Top Bar -->
+  <header class="w-full px-3 sm:px-6 py-2 bg-white/95 backdrop-blur-md border-b border-slate-200 flex items-center justify-between gap-2 shrink-0 z-20 no-print">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[#4F46E5] font-extrabold text-xs sm:text-sm whitespace-nowrap">
+        অধ্যায় ১ • টপিক ৪ • পার্ট C
+      </span>
+      <span class="hidden md:inline text-sm font-bold text-slate-600 truncate">
+        বীজগণিতের পরিচয় — হাতে-কলমে সমাধান ও মজার অনুশীলন
+      </span>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <span id="topSlideIndicator" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm whitespace-nowrap">
+        স্লাইড ১ / ১০
+      </span>
+      <button id="soundBtn" onclick="toggleSound()" title="সাউন্ড চালু/বন্ধ"
+        class="btn-tap px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs sm:text-sm">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Slides Stage -->
+  <main class="slides-stage" id="slidesStage">
+
+    <!-- ==================== SLIDE 1: COVER & MISSION ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="max-w-5xl w-full flex flex-col items-center text-center gap-4 py-2 relative">
+        <!-- Floating decorative math symbols -->
+        <span class="float-bob hidden sm:flex absolute top-2 left-6 w-12 h-12 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-[#059669] font-extrabold text-2xl items-center justify-center shadow-sm">+</span>
+        <span class="float-bob hidden sm:flex absolute top-14 right-8 w-12 h-12 rounded-2xl bg-rose-50 border-2 border-rose-300 text-[#E11D48] font-extrabold text-2xl items-center justify-center shadow-sm" style="animation-delay:0.4s;">−</span>
+        <span class="float-bob hidden sm:flex absolute bottom-8 left-12 w-12 h-12 rounded-2xl bg-indigo-50 border-2 border-indigo-300 font-extrabold text-2xl items-center justify-center shadow-sm" style="animation-delay:0.8s;"><span class="math-var">x</span></span>
+        <span class="float-bob hidden sm:flex absolute bottom-6 right-12 w-12 h-12 rounded-2xl bg-sky-50 border-2 border-sky-300 font-extrabold text-2xl items-center justify-center shadow-sm" style="animation-delay:1.2s;"><span class="math-var">y</span></span>
+        <span class="float-bob hidden sm:flex absolute top-1/2 left-2 w-11 h-11 rounded-full bg-amber-50 border-2 border-amber-300 text-[#D97706] font-extrabold text-2xl items-center justify-center shadow-sm" style="animation-delay:0.6s;">=</span>
+
+        <span class="px-4 py-1.5 rounded-full bg-indigo-100 border border-indigo-300 text-[#4F46E5] font-extrabold text-xs sm:text-sm shadow-sm">
+          অধ্যায় ১ • টপিক ৪ • পার্ট C (হাতে-কলমে অনুশীলন)
+        </span>
+
+        <h1 class="font-extrabold text-slate-900 leading-tight" style="font-size: clamp(2rem, 5vw, 3.6rem);">
+          বীজগণিতের পরিচয়: হাতে-কলমে সমাধান ও মজার অনুশীলন
+        </h1>
+
+        <p class="font-bold text-slate-600 max-w-2xl" style="font-size: clamp(1.05rem, 2.3vw, 1.5rem);">
+          ভয় নয়, এবার খাতা-কলমে নিজেই অঙ্ক করব!
+        </p>
+
+        <!-- 3 Visual Level Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl mt-1">
+          <div class="nb-card p-3.5 border-t-4 border-[#059669] bg-emerald-50/40 font-extrabold text-base sm:text-lg text-emerald-900">
+            🟢 লেভেল ১: সহজ কোড তৈরি
+          </div>
+          <div class="nb-card p-3.5 border-t-4 border-[#D97706] bg-amber-50/40 font-extrabold text-base sm:text-lg text-amber-900">
+            🟡 লেভেল ২: মান বসানোর খাতা
+          </div>
+          <div class="nb-card p-3.5 border-t-4 border-[#4F46E5] bg-indigo-50/40 font-extrabold text-base sm:text-lg text-indigo-900">
+            🟣 লেভেল ৩: প্যাটার্ন ও কথার অঙ্ক
+          </div>
+        </div>
+
+        <button onclick="goToSlide(2)"
+          class="btn-tap mt-2 px-10 py-3.5 rounded-2xl bg-gradient-to-r from-[#4F46E5] to-[#0284C7] hover:from-indigo-700 hover:to-sky-700 text-white font-extrabold text-2xl sm:text-3xl shadow-lg shadow-indigo-500/30">
+          অনুশীলন শুরু করি 🚀
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: WARM-UP 3D FLIP CARDS ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="max-w-5xl w-full flex flex-col gap-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-center sm:text-left">
+            <h2 class="font-extrabold text-slate-900" style="font-size: clamp(1.4rem, 3.1vw, 2.2rem);">
+              ওয়ার্ম-আপ — চলরাশি না ধ্রুবক?
+            </h2>
+            <p class="text-xs sm:text-base font-bold text-[#D97706]">
+              কার্ডের ওপর ক্লিক করার আগে ছাত্রদের উত্তর জিজ্ঞাসা করুন!
+            </p>
+          </div>
+          <button id="s2FlipAllBtn" onclick="toggleAllS2()"
+            class="btn-tap px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow">
+            সব কার্ড উল্টে দেখুন / রিসেট করুন
+          </button>
+        </div>
+
+        <div id="s2FlipGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: LEVEL 1 — TRANSLATION ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold text-xs sm:text-sm">লেভেল ১ (সহজ)</span>
+          <h2 class="font-extrabold text-slate-900 mt-0.5" style="font-size: clamp(1.4rem, 3.1vw, 2.2rem);">
+            বাংলা বাক্য থেকে বীজগণিতের কোড
+          </h2>
+        </div>
+
+        <div id="s3Grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: LEVEL 2 — TWO-STEP TRANSLATION ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm">লেভেল ২ (মাঝারি)</span>
+            <h2 class="font-extrabold text-slate-900 mt-0.5" style="font-size: clamp(1.35rem, 3vw, 2.1rem);">
+              দুই ধাপের বাংলা বাক্য → বীজগণিত
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2" id="s4Tabs"></div>
+        </div>
+
+        <div class="nb-card nb-ruled p-4 sm:p-6 flex flex-col gap-4">
+          <div id="s4Prompt" class="text-xl sm:text-3xl font-extrabold text-slate-900 text-center"></div>
+
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="s4Next()" class="btn-tap px-5 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow">পরের ধাপ ➡️</button>
+            <button onclick="s4ShowAll()" class="btn-tap px-5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow">সব ধাপ দেখাও</button>
+            <button onclick="s4Reset()" class="btn-tap px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">রিসেট</button>
+          </div>
+
+          <div id="s4StepsBox" class="flex flex-col gap-2.5 max-w-3xl w-full mx-auto min-h-[145px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: REVERSE TRANSLATION ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-extrabold text-xs sm:text-sm">উল্টো খেলা</span>
+          <h2 class="font-extrabold text-slate-900 mt-0.5" style="font-size: clamp(1.4rem, 3.1vw, 2.2rem);">
+            বীজগণিত দেখে বাংলা গল্প বানাও!
+          </h2>
+        </div>
+
+        <div id="s5Grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: LEVEL 2 — SUBSTITUTION NOTEBOOK ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="px-4 py-1.5 rounded-2xl bg-indigo-100 border-2 border-indigo-300 text-[#4F46E5] font-extrabold text-base sm:text-xl">
+            দেওয়া আছে: <span class="math-var">x</span> = ৪ এবং <span class="math-var">y</span> = ৩
+          </div>
+          <div class="px-3.5 py-1.5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-[#E11D48] font-extrabold text-xs sm:text-base">
+            ⚠️ সাবধান! ৩<span class="math-var">x</span> মানে ৩ × ৪ = ১২ (মোটেই ৩৪ নয়!)
+          </div>
+        </div>
+
+        <!-- 4 Problem Tabs -->
+        <div class="flex flex-wrap justify-center gap-2" id="s6Tabs"></div>
+
+        <!-- Ruled Notebook Sheet -->
+        <div class="nb-card nb-ruled p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+            <span class="font-bold text-sm sm:text-base text-slate-600">মান বসানোর খাতা (ধাপে ধাপে):</span>
+            <div class="flex gap-2">
+              <button onclick="s6Next()" class="btn-tap px-5 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow">পরের ধাপ ➡️</button>
+              <button onclick="s6ShowAll()" class="btn-tap px-4 py-1.5 rounded-xl bg-[#059669] text-white font-bold text-sm shadow">সব ধাপ</button>
+              <button onclick="s6Reset()" class="btn-tap px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">রিসেট</button>
+            </div>
+          </div>
+
+          <div id="s6StepsBox" class="flex flex-col gap-2.5 min-h-[195px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: LEVEL 3 — NEGATIVE VALUES & POWERS ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-[#E11D48] font-extrabold text-xs sm:text-sm">লেভেল ৩ (কঠিন চ্যালেঞ্জ)</span>
+            <h2 class="font-extrabold text-slate-900 mt-0.5" style="font-size: clamp(1.35rem, 3vw, 2.1rem);">
+              ঋণাত্মক মান ও পাওয়ার (<span class="math-var">x</span>²) বসিয়ে হিসাব!
+            </h2>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-950 font-extrabold text-xs sm:text-sm">
+            ☂️ মনে রাখো: মান বসানোর সময় সবসময় বন্ধনীর ছাতা ( ) ব্যবহার করবে!
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2" id="s7Tabs"></div>
+
+        <div id="s7Stage" class="nb-card nb-ruled p-4 sm:p-5 flex flex-col gap-3 min-h-[245px] justify-center"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: LIVE SVG MATCHSTICK LAB ==================== -->
+    <section class="slide" data-slide="8">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="font-extrabold text-slate-900 text-center sm:text-left" style="font-size: clamp(1.35rem, 3vw, 2.05rem);">
+            ইন্টার‍্যাক্টিভ ল্যাব — দেশলাই কাঠির প্যাটার্ন ও সূত্র
+          </h2>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button id="mTab0" onclick="setMatchTab(0)" class="btn-tap px-3.5 py-1.5 rounded-xl bg-[#4F46E5] text-white font-bold text-xs sm:text-sm shadow">আলাদা ত্রিভুজ △ (৩n)</button>
+            <button id="mTab1" onclick="setMatchTab(1)" class="btn-tap px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">ইংরেজি অক্ষর ‘L’ (২n)</button>
+            <button id="mTab2" onclick="setMatchTab(2)" class="btn-tap px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">জোড়া বর্গক্ষেত্র ⬜ (৩n+১)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+          <!-- SVG Canvas + Slider -->
+          <div class="lg:col-span-8 nb-card p-4 flex flex-col justify-between gap-3">
+            <svg id="matchSvg" viewBox="0 0 560 140" class="w-full h-auto bg-amber-50/40 rounded-xl border border-amber-200"></svg>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+              <span class="font-extrabold text-lg text-[#4F46E5] whitespace-nowrap"><span class="math-var">n</span> = <span id="matchNVal">২</span></span>
+              <input id="matchSlider" type="range" min="1" max="5" value="2" class="nb-slider flex-1" oninput="setMatchN(this.value)" />
+              <button onclick="toggleBigTest()" class="btn-tap shrink-0 px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-700 text-white font-extrabold text-xs sm:text-sm shadow">
+                সূত্র দিয়ে বড় পরীক্ষা! (n = ১০)
+              </button>
+            </div>
+            <div id="matchBigTestBox" class="hidden pop-in p-2.5 rounded-xl bg-emerald-50 border-2 border-[#059669] text-emerald-950 font-extrabold text-center text-sm sm:text-lg"></div>
+          </div>
+
+          <!-- Live Table -->
+          <div class="lg:col-span-4 nb-card p-3.5 flex flex-col gap-2">
+            <div id="matchFormulaLbl" class="font-extrabold text-center text-lg text-[#4F46E5]">সূত্র: ৩<span class="math-var">n</span></div>
+            <table class="w-full text-center text-sm font-bold border-collapse">
+              <thead>
+                <tr class="bg-indigo-50 text-indigo-900">
+                  <th class="p-1.5 border border-indigo-200"><span class="math-var">n</span></th>
+                  <th class="p-1.5 border border-indigo-200">মোট কাঠি</th>
+                </tr>
+              </thead>
+              <tbody id="matchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: REAL-LIFE WORD PROBLEMS ==================== -->
+    <section class="slide" data-slide="9">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="font-extrabold text-slate-900 text-center sm:text-left" style="font-size: clamp(1.35rem, 3vw, 2.1rem);">
+            বাস্তব জীবনের কথার অঙ্ক
+          </h2>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button id="s9Tab0" onclick="selectS9(0)" class="btn-tap px-3.5 py-1.5 rounded-xl bg-[#4F46E5] text-white font-bold text-xs sm:text-sm shadow">বয়সের অঙ্ক 🎂</button>
+            <button id="s9Tab1" onclick="selectS9(1)" class="btn-tap px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">দোকানের বিল 🛍️</button>
+            <button id="s9Tab2" onclick="selectS9(2)" class="btn-tap px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm">জমির পরিসীমা 📐</button>
+          </div>
+        </div>
+
+        <div class="nb-card p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-4 flex justify-center">
+            <svg id="s9Svg" viewBox="0 0 220 200" class="w-48 h-44 rounded-2xl border border-slate-200 bg-amber-50/40"></svg>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <div id="s9Story" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed"></div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="s9Next()" class="btn-tap px-5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow">পরের ধাপ দেখাও ➡️</button>
+              <button onclick="s9ShowAll()" class="btn-tap px-4 py-2 rounded-xl bg-[#4F46E5] text-white font-bold text-sm shadow">সব দেখাও</button>
+              <button onclick="s9Reset()" class="btn-tap px-3.5 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">রিসেট</button>
+            </div>
+            <div id="s9StepsBox" class="flex flex-col gap-2 min-h-[115px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: HOMEWORK & TEACHER KEY ==================== -->
+    <section class="slide" data-slide="10">
+      <div class="max-w-5xl w-full flex flex-col gap-3">
+        <!-- Printable Homework Card -->
+        <div id="homeworkPrintSheet" class="nb-card nb-ruled p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-slate-200">
+            <h2 class="font-extrabold text-slate-900 text-xl sm:text-2xl">
+              📝 বাড়ির কাজ (অধ্যায় ১ • টপিক ৪)
+            </h2>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button id="hwKeyBtn" onclick="toggleHWKey()" class="btn-tap px-4 py-1.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow">
+                🔒 শিক্ষকের উত্তরপত্র দেখাও / লুকাও
+              </button>
+              <button onclick="window.print()" class="btn-tap px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow">
+                🖨️ বাড়ির কাজ প্রিন্ট / PDF করুন
+              </button>
+            </div>
+          </div>
+
+          <div id="hwListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm sm:text-base font-bold text-slate-800"></div>
+        </div>
+
+        <!-- Completion Badge -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#059669] to-[#4F46E5] text-white text-center font-extrabold text-base sm:text-xl shadow no-print">
+          দারুণ কাজ! পার্ট C সম্পন্ন 🎉 — এবার পার্ট D-তে গেম ও ফাইনাল চ্যালেঞ্জ!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <footer class="w-full px-3 sm:px-6 py-2.5 bg-white/95 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0 z-20 no-print">
+    <button id="prevBtn" onclick="prevSlide()"
+      class="btn-tap px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-sm sm:text-base border border-slate-300">
+      ⬅️ আগের স্লাইড
+    </button>
+
+    <div id="bottomDots" class="hidden sm:flex items-center gap-1.5"></div>
+    <span id="mobileCounter" class="sm:hidden text-sm font-extrabold text-slate-700">১ / ১০</span>
+
+    <button id="nextBtn" onclick="nextSlide()"
+      class="btn-tap px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow">
+      পরের স্লাইড ➡️
+    </button>
+  </footer>
+
+  <script>
+    // ==================== 100% BENGALI NUMERAL HELPER ====================
+    const BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(val) {
+      return String(val).replace(/\d/g, d => BN[d]).replace(/-/g, '\u2212');
+    }
+
+    // ==================== WEB AUDIO API SYNTHESIZER ====================
+    let audioCtx = null;
+    let soundOn = true;
+
+    function playTone(freq, dur = 0.08, type = 'sine', vol = 0.07) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    const sfxClick = () => playTone(560, 0.06, 'triangle', 0.06);
+    const sfxFlip = () => playTone(640, 0.08, 'sine', 0.06);
+    const sfxChime = () => { playTone(523, 0.09, 'sine', 0.08); setTimeout(() => playTone(659, 0.13, 'sine', 0.08), 80); };
+    const sfxBuzz = () => playTone(210, 0.16, 'sawtooth', 0.05);
+    const sfxFanfare = () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.08), i * 95)); };
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+    }
+
+    // ==================== SLIDE NAVIGATION ====================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    function buildDots() {
+      const box = document.getElementById('bottomDots');
+      box.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', `স্লাইড ${toBn(i)}`);
+        b.onclick = () => goToSlide(i);
+        b.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+          (i === currentSlide ? 'w-7 bg-[#4F46E5]' : 'w-2.5 bg-slate-300 hover:bg-slate-400');
+        box.appendChild(b);
+      }
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      slides.forEach((s, idx) => {
+        const sn = idx + 1;
+        s.classList.remove('active', 'prev-out');
+        if (sn === n) s.classList.add('active');
+        else if (sn < n) s.classList.add('prev-out');
+      });
+      currentSlide = n;
+      document.getElementById('topSlideIndicator').textContent = `স্লাইড ${toBn(n)} / ১০`;
+      document.getElementById('mobileCounter').textContent = `${toBn(n)} / ১০`;
+      document.getElementById('topProgress').style.width = `${(n / totalSlides) * 100}%`;
+      document.getElementById('prevBtn').disabled = n === 1;
+      document.getElementById('nextBtn').disabled = n === totalSlides;
+      buildDots();
+      sfxClick();
+    }
+
+    const nextSlide = () => { if (currentSlide < totalSlides) goToSlide(currentSlide + 1); };
+    const prevSlide = () => { if (currentSlide > 1) goToSlide(currentSlide - 1); };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Touch swipe support
+    let tx0 = 0;
+    document.getElementById('slidesStage').addEventListener('touchstart', e => { tx0 = e.changedTouches[0].screenX; }, { passive: true });
+    document.getElementById('slidesStage').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - tx0;
+      if (dx < -65) nextSlide();
+      else if (dx > 65) prevSlide();
+    }, { passive: true });
+
+    // ==================== SLIDE 2: 6 WARM-UP FLIP CARDS ====================
+    const s2Data = [
+      { f: '৭<span class="math-var">x</span>', b: '৭ = ধ্রুবক, <span class="math-var">x</span> = চলরাশি। মাঝে লুকানো ‘×’ আছে (৭ × <span class="math-var">x</span>)।' },
+      { f: '−<span class="math-var">y</span>', b: 'এখানে অদৃশ্য ‘১’ আছে! এর মানে (−১) × <span class="math-var">y</span>।' },
+      { f: '২৫', b: 'শুধুই ধ্রুবক! এর মান কখনো বদলায় না।' },
+      { f: '<span class="math-var">a</span> + ৫', b: '<span class="math-var">a</span> = চলরাশি (মান বদলাতে পারে), ৫ = ধ্রুবক।' },
+      { f: '<span class="math-var">x</span>²', b: 'এর মানে <span class="math-var">x</span> × <span class="math-var">x</span>। সাবধান! এটি কখনোই ২<span class="math-var">x</span> নয়!' },
+      { f: '০ × <span class="math-var">m</span>', b: 'উত্তর = ০। শূন্যের সাথে যেকোনো চলরাশি গুণ করলে ০ হয়!' }
+    ];
+    let s2AllOpen = false;
+
+    function renderS2() {
+      document.getElementById('s2FlipGrid').innerHTML = s2Data.map(c => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped'); sfxFlip();">
+          <div class="flip-inner">
+            <div class="flip-face nb-card border-2 border-indigo-200 bg-white">
+              <div class="text-3xl sm:text-4xl font-extrabold text-slate-900">${c.f}</div>
+              <div class="text-xs font-bold text-[#4F46E5] mt-2">ক্লিক করে উল্টাও ↻</div>
+            </div>
+            <div class="flip-face flip-back nb-card border-2 border-[#059669] bg-emerald-50">
+              <div class="font-bold text-sm sm:text-base text-emerald-950 leading-relaxed">${c.b}</div>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    function toggleAllS2() {
+      s2AllOpen = !s2AllOpen; sfxChime();
+      document.querySelectorAll('#s2FlipGrid .flip-card').forEach(c => c.classList.toggle('flipped', s2AllOpen));
+    }
+
+    // ==================== SLIDE 3: LEVEL 1 TRANSLATION ====================
+    const s3Probs = [
+      { q: '১) <span class="math-var">x</span>-এর সাথে ৭ যোগ', opts: ['<span class="math-var">x</span> + ৭', '৭<span class="math-var">x</span>', '<span class="math-var">x</span> − ৭'], ans: 0, exp: 'যোগ মানে ‘+’ চিহ্ন → <span class="math-var">x</span> + ৭' },
+      { q: '২) <span class="math-var">y</span> থেকে ৪ বিয়োগ', opts: ['৪ − <span class="math-var">y</span>', '<span class="math-var">y</span> − ৪', '৪<span class="math-var">y</span>'], ans: 1, exp: 'যার ‘থেকে’ বলা হয় সে আগে বসে! তাই <span class="math-var">y</span> − ৪' },
+      { q: '৩) <span class="math-var">m</span>-এর ৩ গুণ', opts: ['<span class="math-var">m</span> + ৩', '৩<span class="math-var">m</span>', '<span class="math-var">m</span>³'], ans: 1, exp: '৩ × <span class="math-var">m</span>, সংখ্যা আগে ও গুণ চিহ্ন গোপন থাকে → ৩<span class="math-var">m</span>' },
+      { q: '৪) <span class="math-var">p</span>-কে ৫ দিয়ে ভাগ', opts: ['<span class="frac text-base"><span class="frac-top"><span class="math-var">p</span></span><span class="frac-bot">৫</span></span>', '<span class="frac text-base"><span class="frac-top">৫</span><span class="frac-bot"><span class="math-var">p</span></span></span>', '৫<span class="math-var">p</span>'], ans: 0, exp: 'যাকে ভাগ করা হয় সে ওপরে (লবে) বসে → <span class="math-var">p</span> / ৫' }
+    ];
+    let s3Solved = [false, false, false, false];
+
+    function pickS3(pi, oi, btn) {
+      if (s3Solved[pi]) return;
+      if (oi === s3Probs[pi].ans) {
+        s3Solved[pi] = true; sfxChime(); renderS3();
+      } else {
+        sfxBuzz();
+        btn.classList.remove('shake-x'); void btn.offsetWidth; btn.classList.add('shake-x');
+      }
+    }
+    function revealS3(pi) { s3Solved[pi] = true; sfxChime(); renderS3(); }
+    function renderS3() {
+      document.getElementById('s3Grid').innerHTML = s3Probs.map((p, pi) => `
+        <div class="nb-card nb-ruled p-4 flex flex-col justify-between gap-3">
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900">${p.q}</div>
+          <div class="flex flex-wrap gap-2">
+            ${p.opts.map((o, oi) => `
+              <button onclick="pickS3(${pi}, ${oi}, this)" class="btn-tap px-4 py-2 rounded-xl border-2 font-extrabold text-lg ${
+                s3Solved[pi] ? (oi === p.ans ? 'bg-emerald-100 border-[#059669] text-emerald-900' : 'bg-slate-50 border-slate-200 opacity-50') : 'bg-white border-indigo-200 hover:border-[#4F46E5]'
+              }">${o}</button>`).join('')}
+          </div>
+          ${s3Solved[pi]
+            ? `<div class="pop-in p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-bold text-sm sm:text-base">✅ ${p.exp}</div>`
+            : `<button onclick="revealS3(${pi})" class="btn-tap self-start text-xs font-extrabold text-[#4F46E5] underline">ধাপে ধাপে সমাধান দেখুন</button>`}
+        </div>`).join('');
+    }
+
+    // ==================== SLIDE 4: LEVEL 2 TWO-STEP TRANSLATION ====================
+    const s4Probs = [
+      { tab: 'অঙ্ক ১', q: '<span class="math-var">x</span>-এর ২ গুণের সাথে ৫ যোগ', steps: ['ধাপ ১: <span class="math-var">x</span>-এর ২ গুণ = ২<span class="math-var">x</span>', 'ধাপ ২: তার সাথে ৫ যোগ = <span class="text-[#059669]">২<span class="math-var">x</span> + ৫</span> ✅'] },
+      { tab: 'অঙ্ক ২', q: '<span class="math-var">a</span>-এর ৪ গুণ থেকে ৯ বিয়োগ', steps: ['ধাপ ১: <span class="math-var">a</span>-এর ৪ গুণ = ৪<span class="math-var">a</span>', 'ধাপ ২: ৯ বিয়োগ = <span class="text-[#059669]">৪<span class="math-var">a</span> − ৯</span> ✅'] },
+      { tab: 'অঙ্ক ৩ ⚠️', q: '২০ থেকে <span class="math-var">n</span>-এর ৩ গুণ বিয়োগ', steps: ['⚠️ সাবধান! ২০ থেকে বিয়োগ করতে হবে (২০ আগে বসবে)', 'ধাপ ১: <span class="math-var">n</span>-এর ৩ গুণ = ৩<span class="math-var">n</span>', 'ধাপ ২: <span class="text-[#059669]">২০ − ৩<span class="math-var">n</span></span> ✅ (❌ ৩<span class="math-var">n</span> − ২০ ভুল!)'] },
+      { tab: 'অঙ্ক ৪ 🎁', q: '<span class="math-var">x</span> ও <span class="math-var">y</span>-এর যোগফলের দ্বিগুণ', steps: ['ধাপ ১: যোগফল = (<span class="math-var">x</span> + <span class="math-var">y</span>)', 'ধাপ ২: পুরোটার দ্বিগুণ = <span class="text-[#059669]">২(<span class="math-var">x</span> + <span class="math-var">y</span>)</span>', 'তুলনা: ✅ ২(<span class="math-var">x</span> + <span class="math-var">y</span>) &nbsp;|&nbsp; ❌ ২<span class="math-var">x</span> + <span class="math-var">y</span> (এখানে <span class="math-var">y</span> দ্বিগুণ হয়নি!)'] }
+    ];
+    let s4Idx = 0, s4Step = 0;
+
+    function selectS4(i) { s4Idx = i; s4Step = 0; sfxClick(); renderS4(); }
+    function s4Next() { const max = s4Probs[s4Idx].steps.length; if (s4Step < max) { s4Step++; s4Step === max ? sfxFanfare() : sfxChime(); renderS4(); } }
+    function s4ShowAll() { s4Step = s4Probs[s4Idx].steps.length; sfxFanfare(); renderS4(); }
+    function s4Reset() { s4Step = 0; sfxClick(); renderS4(); }
+    function renderS4() {
+      document.getElementById('s4Tabs').innerHTML = s4Probs.map((p, i) => `
+        <button onclick="selectS4(${i})" class="btn-tap px-3.5 py-1.5 rounded-xl font-bold text-xs sm:text-sm ${i === s4Idx ? 'bg-[#D97706] text-white shadow' : 'bg-white border border-slate-300 text-slate-700'}">${p.tab}</button>`).join('');
+      const p = s4Probs[s4Idx];
+      document.getElementById('s4Prompt').innerHTML = p.q;
+      document.getElementById('s4StepsBox').innerHTML = p.steps.slice(0, s4Step).map((st, idx) => `
+        <div class="slide-up p-3 rounded-xl border-2 font-extrabold text-base sm:text-xl ${idx === p.steps.length - 1 ? 'bg-emerald-50 border-[#059669] text-emerald-950' : 'bg-indigo-50/70 border-indigo-200 text-slate-800'}">${st}</div>`).join('');
+    }
+
+    // ==================== SLIDE 5: REVERSE TRANSLATION ====================
+    const s5Data = [
+      { expr: '<span class="math-var">x</span> + ১০', icon: '💰', story: 'রাহুলের কাছে <span class="math-var">x</span> টাকা ছিল, বাবা আরও ১০ টাকা দিলেন।', math: '<span class="math-var">x</span>-এর চেয়ে ১০ বেশি।' },
+      { expr: '৩<span class="math-var">p</span>', icon: '✏️', story: '১টি পেনের দাম <span class="math-var">p</span> টাকা হলে, ৩টি পেনের মোট দাম।', math: '<span class="math-var">p</span>-এর ৩ গুণ।' },
+      { expr: '৫০ − <span class="math-var">m</span>', icon: '🍪', story: '৫০ টাকা নিয়ে দোকানে গিয়ে <span class="math-var">m</span> টাকার বিস্কুট কেনা হলো, বাকি টাকা।', math: '৫০ থেকে <span class="math-var">m</span> কম।' },
+      { expr: '<span class="frac text-2xl"><span class="frac-top"><span class="math-var">k</span></span><span class="frac-bot">৪</span></span>', icon: '🍫', story: '<span class="math-var">k</span> টি চকলেট ৪ জন বন্ধুর মধ্যে সমান ভাগ করা হলো।', math: '<span class="math-var">k</span>-কে ৪ দিয়ে ভাগ।' }
+    ];
+    let s5Open = [false, false, false, false];
+    function renderS5() {
+      document.getElementById('s5Grid').innerHTML = s5Data.map((d, i) => `
+        <div class="nb-card p-4 border-t-4 ${s5Open[i] ? 'border-[#059669] bg-emerald-50/30' : 'border-[#0284C7]'} flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div class="text-3xl font-extrabold text-slate-900">${d.expr}</div>
+            <span class="text-3xl ${s5Open[i] ? 'pop-in' : 'opacity-30'}">${d.icon}</span>
+          </div>
+          ${s5Open[i]
+            ? `<div class="pop-in flex flex-col gap-1.5">
+                <div class="p-2.5 rounded-xl bg-white border border-emerald-200 font-bold text-sm sm:text-base text-slate-800">📖 <strong>গল্প:</strong> ${d.story}</div>
+                <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200 font-extrabold text-xs sm:text-sm text-[#4F46E5]">অঙ্কের ভাষা: ${d.math}</div>
+              </div>`
+            : `<button onclick="s5Open[${i}]=true;sfxChime();renderS5();" class="btn-tap py-2 rounded-xl bg-[#0284C7] hover:bg-sky-700 text-white font-bold text-sm shadow">গল্প ও অর্থ দেখুন 📖</button>`}
+        </div>`).join('');
+    }
+
+    // ==================== SLIDE 6: SUBSTITUTION NOTEBOOK ====================
+    const s6Probs = [
+      { label: '১) x + ৭', lines: ['মূল রাশি: <span class="math-var">x</span> + ৭', '= <span class="px-2 rounded-lg bg-amber-100 text-amber-900">(৪)</span> + ৭', 'উত্তর = <span class="px-3 py-0.5 rounded-xl bg-[#059669] text-white">১১</span>'] },
+      { label: '২) ৩x', lines: ['মূল রাশি: ৩<span class="math-var">x</span> = ৩ × <span class="math-var">x</span>', '= ৩ × <span class="px-2 rounded-lg bg-amber-100 text-amber-900">(৪)</span> &nbsp;<span class="text-rose-600 text-base line-through">❌ ৩৪ নয়!</span>', 'উত্তর = <span class="px-3 py-0.5 rounded-xl bg-[#059669] text-white">১২</span>'] },
+      { label: '৩) ২x + ৫', lines: ['মূল রাশি: ২<span class="math-var">x</span> + ৫', '= ২ × <span class="px-2 rounded-lg bg-amber-100 text-amber-900">(৪)</span> + ৫', '= ৮ + ৫ (আগে গুণ, BODMAS!)', 'উত্তর = <span class="px-3 py-0.5 rounded-xl bg-[#059669] text-white">১৩</span>'] },
+      { label: '৪) ৫x − ২y', lines: ['মূল রাশি: ৫<span class="math-var">x</span> − ২<span class="math-var">y</span>', '= ৫ × <span class="px-2 rounded-lg bg-amber-100 text-amber-900">(৪)</span> − ২ × <span class="px-2 rounded-lg bg-sky-100 text-sky-900">(৩)</span>', '= ২০ − ৬', 'উত্তর = <span class="px-3 py-0.5 rounded-xl bg-[#059669] text-white">১৪</span>'] }
+    ];
+    let s6Idx = 0, s6Step = 0;
+
+    function selectS6(i) { s6Idx = i; s6Step = 0; sfxClick(); renderS6(); }
+    function s6Next() { const max = s6Probs[s6Idx].lines.length - 1; if (s6Step < max) { s6Step++; s6Step === max ? sfxFanfare() : sfxChime(); renderS6(); } }
+    function s6ShowAll() { s6Step = s6Probs[s6Idx].lines.length - 1; sfxFanfare(); renderS6(); }
+    function s6Reset() { s6Step = 0; sfxClick(); renderS6(); }
+    function renderS6() {
+      document.getElementById('s6Tabs').innerHTML = s6Probs.map((p, i) => `
+        <button onclick="selectS6(${i})" class="btn-tap px-4 py-1.5 rounded-xl font-extrabold text-sm sm:text-base ${i === s6Idx ? 'bg-[#4F46E5] text-white shadow' : 'bg-white border border-slate-300 text-slate-700'}">${p.label}</button>`).join('');
+      const lines = s6Probs[s6Idx].lines;
+      document.getElementById('s6StepsBox').innerHTML = lines.slice(0, s6Step + 1).map((ln, i) => `
+        <div class="slide-up px-4 py-2 rounded-xl border font-extrabold text-xl sm:text-2xl ${i === s6Step ? 'bg-amber-50 border-amber-300 text-slate-900' : 'bg-white/80 border-slate-200 text-slate-600'}">${ln}</div>`).join('');
+    }
+
+    // ==================== SLIDE 7: LEVEL 3 NEGATIVE & POWERS ====================
+    const s7Probs = [
+      { tab: 'চ্যালেঞ্জ ১ (a² + ২a)', title: 'যদি <span class="math-var">a</span> = ৩ হয়, তবে <span class="math-var">a</span>² + ২<span class="math-var">a</span> = কত?', lines: ['ধাপ ১: (৩)² + ২ × (৩)', 'ধাপ ২: (৩ × ৩) + ৬ = ৯ + ৬', 'উত্তর: <span class="px-3 py-0.5 rounded-xl bg-[#059669] text-white">১৫</span> ✅'] },
+      { tab: 'চ্যালেঞ্জ ২ (৩x + ১০)', title: 'যদি <span class="math-var">x</span> = −২ হয়, তবে ৩<span class="math-var">x</span> + ১০ = কত?', lines: ['ধাপ ১: ৩ × (−২) + ১০', 'ধাপ ২: −৬ + ১০ (প্লাস-মাইনাসে মাইনাস!)', 'উত্তর: <span class="px-3 py-0.5 rounded-xl bg-[#059669] text-white">+৪</span> (বড় সংখ্যা ১০-এর চিহ্ন ‘+’ বসলো!)'] },
+      { tab: 'মহা-তুলনা! (m² বনাম ২m)', compare: true }
+    ];
+    let s7Idx = 0, s7Step = 0;
+
+    function selectS7(i) { s7Idx = i; s7Step = 0; sfxClick(); renderS7(); }
+    function s7Next() { const max = s7Probs[s7Idx].lines.length; if (s7Step < max) { s7Step++; s7Step === max ? sfxFanfare() : sfxChime(); renderS7(); } }
+    function renderS7() {
+      document.getElementById('s7Tabs').innerHTML = s7Probs.map((p, i) => `
+        <button onclick="selectS7(${i})" class="btn-tap px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm ${i === s7Idx ? 'bg-[#E11D48] text-white shadow' : 'bg-white border border-slate-300 text-slate-700'}">${p.tab}</button>`).join('');
+      const st = document.getElementById('s7Stage');
+      const p = s7Probs[s7Idx];
+      if (p.compare) {
+        st.innerHTML = `
+          <div class="text-center font-extrabold text-xl sm:text-2xl text-slate-900">যদি <span class="math-var">m</span> = −৩ হয়, তবে <span class="math-var">m</span>² আর ২<span class="math-var">m</span> কি সমান?</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-[#059669] text-center flex flex-col gap-1.5">
+              <div class="font-extrabold text-xl text-emerald-800">বামদিকে: <span class="math-var">m</span>²</div>
+              <div class="font-bold text-lg">= (−৩)² = (−৩) × (−৩)</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#059669]">= +৯ (মাইনাসে মাইনাসে প্লাস!)</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border-2 border-[#E11D48] text-center flex flex-col gap-1.5">
+              <div class="font-extrabold text-xl text-rose-800">ডানদিকে: ২<span class="math-var">m</span></div>
+              <div class="font-bold text-lg">= ২ × (−৩)</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#E11D48]">= −৬</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-extrabold text-lg sm:text-xl text-center">
+            সিদ্ধান্ত: মোটেই সমান নয়! (+৯ ≠ −৬)
+          </div>`;
+      } else {
+        st.innerHTML = `
+          <div class="text-center font-extrabold text-xl sm:text-2xl text-slate-900">${p.title}</div>
+          <div class="flex justify-center gap-2">
+            <button onclick="s7Next()" class="btn-tap px-5 py-1.5 rounded-xl bg-[#E11D48] text-white font-bold text-sm shadow">পরের ধাপ ➡️</button>
+            <button onclick="s7Step=3;sfxFanfare();renderS7();" class="btn-tap px-4 py-1.5 rounded-xl bg-[#059669] text-white font-bold text-sm shadow">সব ধাপ</button>
+            <button onclick="s7Step=0;renderS7();" class="btn-tap px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800 font-bold text-sm">রিসেট</button>
+          </div>
+          <div class="flex flex-col gap-2 max-w-2xl w-full mx-auto">
+            ${p.lines.slice(0, s7Step).map(l => `<div class="slide-up px-4 py-2 rounded-xl bg-indigo-50/70 border border-indigo-200 font-extrabold text-lg sm:text-xl text-slate-900">${l}</div>`).join('')}
+          </div>`;
+      }
+    }
+
+    // ==================== SLIDE 8: LIVE MATCHSTICK LAB ====================
+    let matchTab = 0, matchN = 2, bigTestOpen = false;
+    function setMatchTab(t) {
+      matchTab = t; bigTestOpen = false; sfxClick();
+      [0, 1, 2].forEach(i => {
+        document.getElementById(`mTab${i}`).className = i === t
+          ? 'btn-tap px-3.5 py-1.5 rounded-xl bg-[#4F46E5] text-white font-bold text-xs sm:text-sm shadow'
+          : 'btn-tap px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm';
+      });
+      document.getElementById('matchBigTestBox').classList.add('hidden');
+      renderMatchLab();
+    }
+    function setMatchN(val) {
+      matchN = parseInt(val, 10);
+      document.getElementById('matchNVal').textContent = toBn(matchN);
+      sfxClick();
+      renderMatchLab();
+    }
+    function toggleBigTest() {
+      bigTestOpen = !bigTestOpen; sfxFanfare();
+      const box = document.getElementById('matchBigTestBox');
+      box.classList.toggle('hidden', !bigTestOpen);
+      if (matchTab === 0) box.textContent = 'যদি n = ১০ হয় → ৩ × ১০ = ৩০টি কাঠি!';
+      else if (matchTab === 1) box.textContent = 'যদি n = ১০ হয় → ২ × ১০ = ২০টি কাঠি!';
+      else box.textContent = 'যদি n = ১০ হয় → ৩ × ১০ + ১ = ৩১টি কাঠি!';
+    }
+    function stick(x1, y1, x2, y2) {
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="${x2}" cy="${y2}" r="4.5" fill="#E11D48"/>`;
+    }
+    function renderMatchLab() {
+      const calc = (n) => matchTab === 0 ? 3 * n : matchTab === 1 ? 2 * n : 3 * n + 1;
+      document.getElementById('matchFormulaLbl').innerHTML = matchTab === 0 ? 'সূত্র: ৩<span class="math-var">n</span>' : matchTab === 1 ? 'সূত্র: ২<span class="math-var">n</span>' : 'সূত্র: ৩<span class="math-var">n</span> + ১';
+
+      let svg = '';
+      for (let i = 0; i < matchN; i++) {
+        if (matchTab === 0) {
+          const ox = 22 + i * 106;
+          svg += stick(ox + 42, 22, ox + 10, 112) + stick(ox + 10, 112, ox + 78, 112) + stick(ox + 78, 112, ox + 42, 22);
+        } else if (matchTab === 1) {
+          const ox = 36 + i * 100;
+          svg += stick(ox, 24, ox, 110) + stick(ox, 110, ox + 64, 110);
+        } else {
+          const ox = 34 + i * 94;
+          if (i === 0) svg += stick(ox, 28, ox, 112);
+          svg += stick(ox, 28, ox + 94, 28) + stick(ox, 112, ox + 94, 112) + stick(ox + 94, 28, ox + 94, 112);
+        }
+      }
+      document.getElementById('matchSvg').innerHTML = svg;
+
+      let rows = '';
+      for (let n = 1; n <= 5; n++) {
+        rows += `<tr class="${n === matchN ? 'bg-amber-100 text-amber-950 font-extrabold' : 'bg-white text-slate-700'}">
+          <td class="p-1.5 border border-slate-200">${toBn(n)}</td>
+          <td class="p-1.5 border border-slate-200">${toBn(calc(n))}টি কাঠি</td>
+        </tr>`;
+      }
+      document.getElementById('matchTableBody').innerHTML = rows;
+    }
+
+    // ==================== SLIDE 9: REAL-LIFE WORD PROBLEMS ====================
+    const s9Data = [
+      {
+        story: 'রিমার বর্তমান বয়স <span class="math-var">x</span> বছর। নিচের তিনটি প্রশ্নের উত্তর বীজগণিতে সাজাও:',
+        steps: [
+          '(ক) ৫ বছর পর রিমার বয়স = <span class="text-[#059669]"><span class="math-var">x</span> + ৫</span> বছর',
+          '(খ) ৩ বছর আগে রিমার বয়স = <span class="text-[#E11D48]"><span class="math-var">x</span> − ৩</span> বছর',
+          '(গ) বাবার বয়স রিমার বয়সের ৪ গুণের চেয়ে ২ বছর বেশি = <span class="text-[#4F46E5]">৪<span class="math-var">x</span> + ২</span> বছর'
+        ]
+      },
+      {
+        story: '১টি খাতার দাম <span class="math-var">a</span> টাকা ও ১টি পেনের দাম <span class="math-var">b</span> টাকা। ৩টি খাতা ও ২টি পেনের মোট দাম কত? (যদি <span class="math-var">a</span> = ২০, <span class="math-var">b</span> = ১০)',
+        steps: [
+          'ধাপ ১ (বীজগাণিতিক রাশি): মোট দাম = <span class="text-[#4F46E5]">৩<span class="math-var">a</span> + ২<span class="math-var">b</span></span> টাকা',
+          'ধাপ ২ (মান বসিয়ে): ৩(২০) + ২(১০) = ৬০ + ২০',
+          'উত্তর: মোট বিল = <span class="text-[#059669]">৮০ টাকা</span> ✅'
+        ]
+      },
+      {
+        story: 'একটি বর্গাকার বাগানের প্রতিটি বাহুর দৈর্ঘ্য <span class="math-var">s</span> মিটার। এর পরিসীমা কত? যদি <span class="math-var">s</span> = ৬ মিটার হয়, তবে পরিসীমা কত?',
+        steps: [
+          'ধাপ ১ (পরিসীমার সূত্র): <span class="math-var">s</span> + <span class="math-var">s</span> + <span class="math-var">s</span> + <span class="math-var">s</span> = <span class="text-[#4F46E5]">৪<span class="math-var">s</span></span> মিটার',
+          'ধাপ ২ (<span class="math-var">s</span> = ৬ বসিয়ে): ৪ × ৬',
+          'উত্তর: পরিসীমা = <span class="text-[#059669]">২৪ মিটার</span> ✅'
+        ]
+      }
+    ];
+    let s9Idx = 0, s9Step = 0;
+
+    function selectS9(i) {
+      s9Idx = i; s9Step = 0; sfxClick();
+      [0, 1, 2].forEach(k => {
+        document.getElementById(`s9Tab${k}`).className = k === i
+          ? 'btn-tap px-3.5 py-1.5 rounded-xl bg-[#4F46E5] text-white font-bold text-xs sm:text-sm shadow'
+          : 'btn-tap px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm';
+      });
+      renderS9();
+    }
+    function s9Next() { if (s9Step < 3) { s9Step++; s9Step === 3 ? sfxFanfare() : sfxChime(); renderS9(); } }
+    function s9ShowAll() { s9Step = 3; sfxFanfare(); renderS9(); }
+    function s9Reset() { s9Step = 0; sfxClick(); renderS9(); }
+    function renderS9() {
+      const d = s9Data[s9Idx];
+      document.getElementById('s9Story').innerHTML = d.story;
+      document.getElementById('s9StepsBox').innerHTML = d.steps.slice(0, s9Step).map(st => `
+        <div class="slide-up px-4 py-2 rounded-xl bg-indigo-50/70 border border-indigo-200 font-extrabold text-base sm:text-lg text-slate-900">${st}</div>`).join('');
+
+      const svg = document.getElementById('s9Svg');
+      if (s9Idx === 0) {
+        svg.innerHTML = `<circle cx="110" cy="100" r="70" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+          <text x="110" y="96" text-anchor="middle" font-size="48">🎂</text>
+          <text x="110" y="140" text-anchor="middle" font-weight="800" font-size="18" fill="#B45309">রিমার বয়স = x</text>`;
+      } else if (s9Idx === 1) {
+        svg.innerHTML = `<rect x="30" y="34" width="160" height="132" rx="18" fill="#ECFDF5" stroke="#059669" stroke-width="4"/>
+          <text x="110" y="88" text-anchor="middle" font-size="40">📓✏️🛍️</text>
+          <text x="110" y="136" text-anchor="middle" font-weight="800" font-size="20" fill="#059669">${s9Step === 3 ? 'মোট = ৮০ টাকা' : '৩a + ২b'}</text>`;
+      } else {
+        svg.innerHTML = `<rect x="52" y="42" width="116" height="116" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="4"/>
+          <text x="110" y="34" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="800" font-size="22" fill="#4F46E5">s</text>
+          <text x="110" y="180" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="800" font-size="22" fill="#4F46E5">s</text>
+          <text x="36" y="106" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="800" font-size="22" fill="#4F46E5">s</text>
+          <text x="184" y="106" text-anchor="middle" font-family="Georgia" font-style="italic" font-weight="800" font-size="22" fill="#4F46E5">s</text>
+          <text x="110" y="106" text-anchor="middle" font-weight="800" font-size="16" fill="#1E293B">${s9Step === 3 ? '২৪ মি.' : 'বর্গক্ষেত্র'}</text>`;
+      }
+    }
+
+    // ==================== SLIDE 10: HOMEWORK & ANSWER KEY ====================
+    const hwItems = [
+      { q: '১) <span class="math-var">p</span>-এর ৫ গুণের সাথে ৮ যোগ করলে বীজগাণিতিক রাশি কী হবে?', a: '৫p + ৮' },
+      { q: '২) ৩০ থেকে <span class="math-var">x</span>-এর দ্বিগুণ বিয়োগ করলে কী হবে?', a: '৩০ − ২x (৩০ আগে বসবে)' },
+      { q: '৩) ৩<span class="math-var">x</span> − ৪<span class="math-var">y</span> রাশিটিতে চলরাশি ও ধ্রুবকগুলো আলাদা করে লেখো।', a: 'চলরাশি: x, y | ধ্রুবক: ৩, −৪' },
+      { q: '৪) <span class="math-var">x</span> = ৫ হলে, ৪<span class="math-var">x</span> − ৭ এর মান কত?', a: '৪(৫) − ৭ = ২০ − ৭ = ১৩' },
+      { q: '৫) <span class="math-var">a</span> = ২ এবং <span class="math-var">b</span> = ৩ হলে, ২<span class="math-var">a</span> + ৩<span class="math-var">b</span> এর মান কত?', a: '২(২) + ৩(৩) = ৪ + ৯ = ১৩' },
+      { q: '৬) <span class="math-var">m</span> = −৪ হলে, ৫<span class="math-var">m</span> + ১২ এর মান কত?', a: '৫(−৪) + ১২ = −২০ + ১২ = −৮' },
+      { q: '৭) যদি <span class="math-var">y</span> = −২ হয়, তবে <span class="math-var">y</span>² + ৫ এর মান নির্ণয় করো।', a: '(−২)² + ৫ = ৪ + ৫ = ৯' },
+      { q: '৮) একটি সমবাহু ত্রিভুজের প্রতিটি বাহু <span class="math-var">k</span> সেমি। এর পরিসীমা কত? <span class="math-var">k</span> = ৯ হলে পরিসীমা কত?', a: '৩k সেমি; k = ৯ হলে ৩ × ৯ = ২৭ সেমি' }
+    ];
+    let hwKeyShown = false;
+
+    function toggleHWKey() {
+      hwKeyShown = !hwKeyShown; sfxChime();
+      renderHW();
+    }
+    function renderHW() {
+      document.getElementById('hwListGrid').innerHTML = hwItems.map(it => `
+        <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200 flex flex-col justify-between gap-1.5">
+          <div>${it.q}</div>
+          <div class="${hwKeyShown ? 'pop-in text-[#059669] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 text-xs sm:text-sm' : 'hidden'}">
+            ✅ উত্তর: ${it.a}
+          </div>
+        </div>`).join('');
+    }
+
+    // ==================== INITIALIZE ALL ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      buildDots();
+      renderS2();
+      renderS3();
+      renderS4();
+      renderS5();
+      renderS6();
+      renderS7();
+      renderMatchLab();
+      renderS9();
+      renderHW();
+    });
+  </script>
+</body>
+</html>

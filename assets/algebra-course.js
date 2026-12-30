@@ -55,10 +55,10 @@
           bnDesc: "মাইনাস (-) সংখ্যা কী এবং সংখ্যারেখায় এর অবস্থান।",
           enDesc: "What minus (-) numbers mean and exactly where they sit on the number line.",
           liveParts: {
-            a: { url: "./lessons/ch1-t1-part-a.html", slides: 8, titleBn: "মাইনাস (-) সংখ্যার গল্প", titleEn: "Story of Minus (−) Numbers", subBn: "লিফট, সমুদ্রতল ও তাপমাত্রার বাস্তব উদাহরণ", subEn: "Lift floors, sea level & temperature stories" },
-            b: { url: "./lessons/ch1-t1-part-b.html", slides: 10, titleBn: "গভীর লজিক ও নিয়মের খেলা", titleEn: "Deep Logic & Rules", subBn: "−8 বড় নাকি −2? শূন্য (0)-এর আসল ক্ষমতা", subEn: "Is −8 or −2 bigger? The true power of zero" },
-            c: { url: "./lessons/ch1-t1-part-c.html", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Practice Lab", subBn: "সংখ্যারেখায় বসানো, তুলনা (<, >, =) ও ব্যাঙের লাফ", subEn: "Plot numbers, compare (<, >, =) & frog jump" },
-            d: { url: "./lessons/ch1-t1-part-d.html", slides: 10, titleBn: "ম্যাথ গেম এরিনা ও কুইজ", titleEn: "Math Game Arena & Quiz", subBn: "দাঁড়িপাল্লা, মিথ-বাস্টার ও ফাইনাল চ্যালেঞ্জ", subEn: "Balance scale, myth-buster & final challenge" }
+            a: { url: "./lessons/ch1-t1-part-a", slides: 8, titleBn: "মাইনাস (-) সংখ্যার গল্প", titleEn: "Story of Minus (−) Numbers", subBn: "লিফট, সমুদ্রতল ও তাপমাত্রার বাস্তব উদাহরণ", subEn: "Lift floors, sea level & temperature stories" },
+            b: { url: "./lessons/ch1-t1-part-b", slides: 10, titleBn: "গভীর লজিক ও নিয়মের খেলা", titleEn: "Deep Logic & Rules", subBn: "−8 বড় নাকি −2? শূন্য (0)-এর আসল ক্ষমতা", subEn: "Is −8 or −2 bigger? The true power of zero" },
+            c: { url: "./lessons/ch1-t1-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Practice Lab", subBn: "সংখ্যারেখায় বসানো, তুলনা (<, >, =) ও ব্যাঙের লাফ", subEn: "Plot numbers, compare (<, >, =) & frog jump" },
+            d: { url: "./lessons/ch1-t1-part-d", slides: 10, titleBn: "ম্যাথ গেম এরিনা ও কুইজ", titleEn: "Math Game Arena & Quiz", subBn: "দাঁড়িপাল্লা, মিথ-বাস্টার ও ফাইনাল চ্যালেঞ্জ", subEn: "Balance scale, myth-buster & final challenge" }
           }
         },
         {
@@ -333,7 +333,7 @@
       sylLead: "কোনো টপিক তাড়াহুড়ো করে ছোট করা হয়নি — প্রতিটি টপিককে Part A (গল্প), Part B (লজিক), Part C (অনুশীলন) এবং Part D (গেম কুইজ) এই ৪টি ভাগে সাজানো হয়েছে।",
       fAll: "সব ধাপ",
       fLive: "লাইভ (৪)",
-      searchPh: "টপিক খুঁজুন (যেমন BODMAS, x, সূত্র)...",
+      searchPh: "টপিক খুঁজুন (BODMAS, x, সূত্র)...",
       expandAll: "সব খুলুন",
       collapseAll: "সব বন্ধ করুন",
       liveTag: "লাইভ",
@@ -453,6 +453,14 @@
       } else {
         meaningEl.innerHTML = "<strong>Positive Number</strong>" + v + " step" + (v > 1 ? "s" : "") + " right of 0 · above / plus";
       }
+    }
+
+    const cmpEl = document.getElementById("alg-lab-cmp");
+    if (cmpEl) {
+      const fmt = function (n) { return n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0"; };
+      if (v < 0) cmpEl.textContent = fmt(v) + " < 0";
+      else if (v === 0) cmpEl.textContent = "−1 < 0 < +1";
+      else cmpEl.textContent = fmt(v) + " > 0";
     }
   }
 

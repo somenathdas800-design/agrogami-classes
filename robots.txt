@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /teacher-admin/
+Disallow: /notes/view/
+
+Sitemap: https://portal.timetalelearning.workers.dev/sitemap.xml

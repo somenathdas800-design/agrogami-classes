@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অধ্যায় ১ • টপিক ১ • পার্ট A — ঋণাত্মক সংখ্যা ও সংখ্যারেখার গল্প</title>
+  <!-- Google Fonts for crisp Bengali typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-deep: #070d19;
+      --bg-card: rgba(15, 23, 42, 0.82);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --pos: #10b981;
+      --pos-glow: rgba(16, 185, 129, 0.35);
+      --zero: #f59e0b;
+      --zero-glow: rgba(245, 158, 11, 0.35);
+      --neg: #f43f5e;
+      --neg-glow: rgba(244, 63, 94, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background: radial-gradient(circle at 15% 15%, #132242 0%, #091020 55%, #050914 100%);
+      color: #f8fafc;
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Slide Container & Transitions */
+    .slides-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 1rem 2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(40px) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev-out {
+      opacity: 0;
+      transform: translateX(-40px) scale(0.985);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Floating animation for Slide 1 nodes */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    .bob-node {
+      animation: floatBob 3.2s ease-in-out infinite;
+    }
+
+    /* Pulse ring for mirror number */
+    @keyframes mirrorPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); transform: scale(1); }
+      50% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); transform: scale(1.12); }
+    }
+    .mirror-active {
+      animation: mirrorPulse 1.5s infinite;
+      border-color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.22) !important;
+      color: #e0f2fe !important;
+    }
+
+    /* Character parabolic hop */
+    @keyframes hopArc {
+      0% { transform: translate(-50%, 0) scale(1); }
+      45% { transform: translate(-50%, -34px) scale(1.12); }
+      100% { transform: translate(-50%, 0) scale(1); }
+    }
+    .hopping {
+      animation: hopArc 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Wallet coin fly animation */
+    @keyframes coinPop {
+      0% { opacity: 0; transform: translateY(15px) scale(0.7); }
+      30% { opacity: 1; transform: translateY(-8px) scale(1.08); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .coin-animate {
+      animation: coinPop 0.45s ease-out forwards;
+    }
+
+    /* Snowflakes for Slide 5 */
+    @keyframes snowFall {
+      0% { transform: translateY(-15px) translateX(0); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translateY(170px) translateX(14px); opacity: 0; }
+    }
+    .snowflake {
+      position: absolute;
+      color: #e0f2fe;
+      font-size: 1.15rem;
+      pointer-events: none;
+      animation: snowFall 2.6s linear infinite;
+    }
+
+    /* Ocean wave animation for Slide 4 */
+    @keyframes waveShift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .wave-track {
+      animation: waveShift 6s linear infinite;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].depth-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 50%, #10b981 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].depth-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    input[type="range"].depth-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Tactile Button */
+    .btn-tactile {
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.95);
+    }
+
+    /* Scrollbar hide on slides */
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 999px;
+    }
+  </style>
+
+  <style id="ttl-alg-bar-style">
+    .ttl-alg-bar {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #04100b;
+      border-bottom: 1px solid rgba(8, 223, 156, 0.28);
+      color: #e8f1ed;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.2;
+      z-index: 80;
+      box-sizing: border-box;
+    }
+    .ttl-alg-bar a {
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ttl-alg-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(161, 184, 178, 0.24);
+      color: #e8f1ed;
+      font-weight: 700;
+    }
+    .ttl-alg-back:hover {
+      background: rgba(8, 223, 156, 0.18);
+      border-color: rgba(8, 223, 156, 0.5);
+      color: #ffffff;
+    }
+    .ttl-alg-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ttl-alg-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(161, 184, 178, 0.2);
+      color: #c6ded5;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .ttl-alg-pill:hover {
+      background: rgba(8, 223, 156, 0.16);
+      color: #ffffff;
+    }
+    .ttl-alg-pill.is-cur {
+      background: #08df9c;
+      border-color: #08df9c;
+      color: #010704;
+    }
+    .ttl-alg-pn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ttl-alg-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(8, 223, 156, 0.4);
+      background: rgba(8, 223, 156, 0.14);
+      color: #7ef7d0;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .ttl-alg-nav:hover {
+      background: #08df9c;
+      color: #010704;
+    }
+    @media (max-width: 560px) {
+      .ttl-alg-bar { padding: 5px 8px; gap: 5px; font-size: 11.5px; }
+      .ttl-alg-back-txt { display: none; }
+      .ttl-alg-pill { min-width: 24px; height: 23px; padding: 0 6px; font-size: 11px; }
+      .ttl-alg-nav { padding: 3px 8px; font-size: 11px; }
+      .ttl-alg-prev-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="ttl-alg-bar" aria-label="Algebra Course Navigation">
+    <a class="ttl-alg-back" href="../">← <span class="ttl-alg-back-txt">Algebra Course</span></a>
+    <div class="ttl-alg-pills" aria-label="Switch Part"><a class="ttl-alg-pill is-cur" href="./ch1-t1-part-a.html" title="Part A · গল্প ও ধারণা" aria-current="page">A</a><a class="ttl-alg-pill" href="./ch1-t1-part-b.html" title="Part B · গভীর লজিক">B</a><a class="ttl-alg-pill" href="./ch1-t1-part-c.html" title="Part C · অনুশীলন ল্যাব">C</a><a class="ttl-alg-pill" href="./ch1-t1-part-d.html" title="Part D · গেম কুইজ">D</a></div>
+    <div class="ttl-alg-pn"><a class="ttl-alg-nav" href="./ch1-t1-part-b.html">Part B →</a></div>
+  </nav>
+
+
+  <!-- Top Header Bar -->
+  <header class="w-full px-4 sm:px-6 py-2.5 flex items-center justify-between border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md z-20 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        TimeTale Learning • Agragami Classes
+      </span>
+    </div>
+
+    <div class="hidden md:block text-sm lg:text-base font-semibold text-slate-200 tracking-wide">
+      অধ্যায় ১ • টপিক ১ • পার্ট A: <span class="text-amber-300">ঋণাত্মক সংখ্যা ও সংখ্যারেখার গল্প</span>
+    </div>
+
+    <button id="fullscreenBtn" onclick="toggleFullscreen()" title="ফুলস্ক্রিন করুন"
+      class="btn-tactile flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-slate-700">
+      <svg id="fsIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+      </svg>
+      <span class="hidden sm:inline">ফুলস্ক্রিন</span>
+    </button>
+  </header>
+
+  <!-- Main Slides Stage -->
+  <main class="slides-stage" id="slidesStage">
+
+    <!-- ==================== SLIDE 1: TITLE SLIDE ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="max-w-5xl w-full flex flex-col items-center text-center gap-5 sm:gap-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-sm sm:text-base font-semibold">
+          <span>বীজগণিত ফাউন্ডেশন কোর্স (Class 5–8)</span>
+          <span class="opacity-50">|</span>
+          <span>অধ্যায় ১ • টপিক ১ • পার্ট A</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight bg-gradient-to-r from-rose-300 via-amber-200 to-emerald-300 bg-clip-text text-transparent">
+          মাইনাস (-) সংখ্যার রহস্য ও সংখ্যারেখার গল্প
+        </h1>
+
+        <p class="text-lg sm:text-2xl text-slate-300 max-w-3xl font-medium">
+          শূন্যের নিচেও কি সংখ্যা থাকে? চলো মজার গল্প আর অ্যানিমেশনে শিখি!
+        </p>
+
+        <!-- Animated Floating Number Line Visual -->
+        <div class="w-full max-w-4xl py-6 px-3 sm:px-6 glass-card relative overflow-hidden">
+          <div class="absolute inset-x-8 top-1/2 h-1.5 bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500 rounded-full opacity-70 -translate-y-1/2"></div>
+          <div class="relative flex items-center justify-between gap-2 sm:gap-4 z-10">
+            <!-- -3 to +3 bobbing nodes -->
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 0s;">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-rose-500/20 border-2 border-rose-400 text-rose-300 font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.4)]">-3</div>
+            </div>
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 0.25s;">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-rose-500/20 border-2 border-rose-400 text-rose-300 font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.4)]">-2</div>
+            </div>
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 0.5s;">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-rose-500/20 border-2 border-rose-400 text-rose-300 font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.4)]">-1</div>
+            </div>
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 0.75s;">
+              <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-amber-500/25 border-2 border-amber-400 text-amber-300 font-extrabold text-2xl sm:text-3xl flex items-center justify-center shadow-[0_0_28px_rgba(245,158,11,0.55)]">0</div>
+            </div>
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 1s;">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">+1</div>
+            </div>
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 1.25s;">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">+2</div>
+            </div>
+            <div class="bob-node flex flex-col items-center" style="animation-delay: 1.5s;">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)]">+3</div>
+            </div>
+          </div>
+          <div class="flex justify-between text-xs sm:text-sm font-semibold mt-4 px-2">
+            <span class="text-rose-400">← ঋণাত্মক (Negative)</span>
+            <span class="text-amber-300">শূন্য (সীমানা)</span>
+            <span class="text-emerald-400">ধনাত্মক (Positive) →</span>
+          </div>
+        </div>
+
+        <button onclick="goToSlide(2)"
+          class="btn-tactile mt-1 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-xl sm:text-2xl shadow-[0_0_28px_rgba(16,185,129,0.45)] flex items-center gap-3">
+          <span>শুরু করো</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: WALLET / LOAN STORY ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="max-w-5xl w-full flex flex-col gap-4 sm:gap-5">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">শূন্য (0) কি সবচেয়ে ছোট সংখ্যা?</h2>
+          <p class="text-slate-300 text-base sm:text-xl mt-1">আমরা ভাবি ০ মানে 'কিছুই নেই'। কিন্তু ০-এর চেয়েও কি কম কিছু হতে পারে? নিচের ধাপগুলোতে ক্লিক করে দেখো!</p>
+        </div>
+
+        <!-- Interactive 3-Step Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button id="walletBtn1" onclick="setWalletStep(1)"
+            class="btn-tactile p-3.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 font-bold text-base sm:text-lg text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">১</span>
+            <span>ধাপ ১: ১০ টাকা আছে</span>
+          </button>
+          <button id="walletBtn2" onclick="setWalletStep(2)"
+            class="btn-tactile p-3.5 rounded-xl border-2 border-slate-700 bg-slate-800/70 hover:border-amber-400/60 text-slate-200 font-bold text-base sm:text-lg text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0">২</span>
+            <span>ধাপ ২: ১০ টাকার চিপস কিনলে</span>
+          </button>
+          <button id="walletBtn3" onclick="setWalletStep(3)"
+            class="btn-tactile p-3.5 rounded-xl border-2 border-slate-700 bg-slate-800/70 hover:border-rose-400/60 text-slate-200 font-bold text-base sm:text-lg text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-rose-500 text-white font-extrabold flex items-center justify-center shrink-0">৩</span>
+            <span>ধাপ ৩: ৫ টাকা ধার করে কলম কিনলে</span>
+          </button>
+        </div>
+
+        <!-- Wallet Visual Stage -->
+        <div class="glass-card p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Illustrated Wallet -->
+          <div class="flex flex-col items-center justify-center">
+            <div id="walletBox" class="relative w-64 h-44 rounded-3xl border-4 border-emerald-400 bg-gradient-to-br from-emerald-950/90 to-slate-900 flex flex-col items-center justify-center transition-all duration-500 shadow-[0_0_35px_rgba(16,185,129,0.35)]">
+              <!-- Wallet clasp -->
+              <div class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-12 rounded-l-xl bg-slate-800 border-y-2 border-l-2 border-slate-500 flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-amber-300"></div>
+              </div>
+              <div class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-1">আমার মানিব্যাগ</div>
+              <div id="walletAmount" class="text-4xl sm:text-5xl font-extrabold text-emerald-300 transition-all duration-300">+10 টাকা</div>
+              <div id="walletBadge" class="mt-2 px-3 py-0.5 rounded-full text-sm font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 coin-animate">
+                জমা আছে (প্লাস +)
+              </div>
+            </div>
+          </div>
+
+          <!-- Story Explanation -->
+          <div class="flex flex-col gap-3">
+            <div id="walletStoryTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">
+              পকেটে ১০ টাকা জমা আছে!
+            </div>
+            <p id="walletStoryDesc" class="text-lg sm:text-xl text-slate-200 leading-relaxed">
+              তোমার মানিব্যাগে এখন ১০ টাকা আছে। নিজের কাছে টাকা থাকা মানে হলো <strong class="text-emerald-300">জমা</strong>, তাই আমরা একে লিখব <strong class="text-emerald-300">+10</strong>।
+            </p>
+            <div id="walletEquation" class="mt-1 p-3 rounded-xl bg-slate-900/90 border border-slate-700 text-center text-xl sm:text-2xl font-bold text-slate-100">
+              হিসাব: <span class="text-emerald-400">+10 টাকা</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Takeaway Box -->
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-slate-800/80 to-rose-500/15 border border-slate-700 text-center text-lg sm:text-2xl font-extrabold">
+          <span class="text-emerald-300">পাওনা বা জমা = প্লাস (+)</span>
+          <span class="mx-4 text-slate-500">|</span>
+          <span class="text-rose-400">ধার বা ঘাটতি = মাইনাস (-)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: BUILDING ELEVATOR ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="max-w-5xl w-full flex flex-col gap-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">বাস্তব উদাহরণ ১: বহুতল বাড়ির লিফট</h2>
+          <p class="text-slate-300 text-base sm:text-lg">লিফটের বোতামে ক্লিক করে মাটির ওপরে আর মাটির নিচের (বেসমেন্ট) তলায় ঘুরে এসো!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- Building Cross-Section Visual -->
+          <div class="md:col-span-7 glass-card p-4 relative overflow-hidden flex items-center justify-center min-h-[340px] sm:min-h-[380px]">
+            <!-- Sky & Underground Split Background -->
+            <div class="absolute inset-0 flex flex-col pointer-events-none">
+              <div class="h-1/2 bg-gradient-to-b from-sky-900/40 to-sky-800/20"></div>
+              <div class="h-1/2 bg-gradient-to-b from-amber-950/50 to-stone-950/90 border-t-4 border-amber-400/80"></div>
+            </div>
+
+            <!-- Building Structure -->
+            <div class="relative z-10 w-full max-w-md flex items-stretch gap-3">
+              <!-- Floor Labels Column -->
+              <div class="flex-1 flex flex-col justify-between py-1 text-sm sm:text-base font-bold">
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                  <span>৩য় তলা</span><span>+3</span>
+                </div>
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                  <span>২য় তলা</span><span>+2</span>
+                </div>
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+                  <span>১ম তলা</span><span>+1</span>
+                </div>
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-amber-500/25 border-2 border-amber-400 text-amber-200">
+                  <span>গ্রাউন্ড ফ্লোর</span><span>0</span>
+                </div>
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-rose-500/15 border border-rose-400/30 text-rose-300">
+                  <span>বেসমেন্ট ১</span><span>-1</span>
+                </div>
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-rose-500/15 border border-rose-400/30 text-rose-300">
+                  <span>বেসমেন্ট ২</span><span>-2</span>
+                </div>
+                <div class="h-11 flex items-center justify-between px-3 rounded-lg bg-rose-500/15 border border-rose-400/30 text-rose-300">
+                  <span>বেসমেন্ট ৩</span><span>-3</span>
+                </div>
+              </div>
+
+              <!-- Elevator Shaft -->
+              <div class="w-20 sm:w-24 bg-slate-900/90 border-2 border-slate-600 rounded-xl relative overflow-hidden">
+                <!-- Cable -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full bg-slate-600/60"></div>
+                <!-- Moving Elevator Cabin -->
+                <div id="elevatorCabin"
+                  class="absolute left-1.5 right-1.5 h-10 rounded-lg bg-gradient-to-b from-amber-400 to-amber-500 border-2 border-white shadow-[0_0_18px_rgba(251,191,36,0.7)] flex items-center justify-center font-extrabold text-slate-950 text-lg transition-all duration-700 ease-in-out"
+                  style="top: 156px;">
+                  0
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Elevator Control Panel -->
+          <div class="md:col-span-5 glass-card p-5 flex flex-col justify-between gap-4">
+            <!-- Digital LED Display -->
+            <div class="bg-black/80 border-2 border-slate-700 rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400 uppercase tracking-widest mb-1">বর্তমান ফ্লোর (LED)</div>
+              <div id="elevatorLed" class="text-5xl font-extrabold text-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.6)]">0</div>
+            </div>
+
+            <!-- Tactile Floor Buttons -->
+            <div class="grid grid-cols-4 sm:grid-cols-4 gap-2">
+              <button onclick="moveElevator(3)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400 text-emerald-200 font-extrabold text-lg">+3</button>
+              <button onclick="moveElevator(2)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400 text-emerald-200 font-extrabold text-lg">+2</button>
+              <button onclick="moveElevator(1)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400 text-emerald-200 font-extrabold text-lg">+1</button>
+              <button onclick="moveElevator(0)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-amber-500/30 hover:bg-amber-500/45 border-2 border-amber-400 text-amber-200 font-extrabold text-lg">0</button>
+              <button onclick="moveElevator(-1)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400 text-rose-200 font-extrabold text-lg">-1</button>
+              <button onclick="moveElevator(-2)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400 text-rose-200 font-extrabold text-lg">-2</button>
+              <button onclick="moveElevator(-3)" class="elev-btn btn-tactile py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400 text-rose-200 font-extrabold text-lg col-span-2">-3 (সবচেয়ে নিচে)</button>
+            </div>
+
+            <!-- Dynamic Explanation -->
+            <div id="elevatorExplain" class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100 text-base sm:text-lg font-semibold text-center">
+              লিফট এখন ঠিক মাটির লেভেলে (গ্রাউন্ড ফ্লোর) আছে → <span class="font-extrabold text-amber-300">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MOUNTAIN & SUBMARINE SLIDER ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="max-w-5xl w-full flex flex-col gap-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">বাস্তব উদাহরণ ২: আকাশের উচ্চতা ও সমুদ্রের গভীরতা</h2>
+          <p class="text-slate-300 text-base sm:text-lg">স্লাইডারটি ডানে-বামে সরিয়ে বেলুনকে আকাশে ওড়াও আর সাবমেরিনকে সমুদ্রের গভীরে নামাও!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- Animated Sky + Ocean SVG Scene -->
+          <div class="md:col-span-7 glass-card relative overflow-hidden h-[300px] sm:h-[350px]">
+            <!-- Sky half -->
+            <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-sky-600/40 to-sky-400/25">
+              <!-- Clouds -->
+              <div class="absolute top-4 left-8 text-3xl opacity-70">☁️</div>
+              <div class="absolute top-10 right-12 text-2xl opacity-60">☁️</div>
+            </div>
+
+            <!-- Ocean half -->
+            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-cyan-700/55 via-blue-900/80 to-slate-950">
+              <!-- Waving water surface line -->
+              <div class="absolute -top-3 left-0 w-[200%] h-5 overflow-hidden opacity-85">
+                <svg class="wave-track w-full h-full" viewBox="0 0 1200 40" preserveAspectRatio="none">
+                  <path d="M0,20 Q75,0 150,20 T300,20 T450,20 T600,20 T750,20 T900,20 T1050,20 T1200,20 L1200,40 L0,40 Z" fill="#38bdf8" />
+                </svg>
+              </div>
+              <div class="absolute bottom-3 left-6 text-xl opacity-50">🐠</div>
+              <div class="absolute bottom-8 right-10 text-2xl opacity-45">🐋</div>
+            </div>
+
+            <!-- Sea Level 0m Reference Line -->
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-amber-300/90 z-10 flex justify-end pr-3">
+              <span class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full -mt-3.5 shadow">
+                সমুদ্রপৃষ্ঠ = 0 মিটার
+              </span>
+            </div>
+
+            <!-- Hot Air Balloon (Positive) -->
+            <div id="balloonEl" class="absolute left-1/3 -translate-x-1/2 z-20 transition-all duration-300 flex flex-col items-center" style="top: 42%;">
+              <div class="text-4xl sm:text-5xl drop-shadow-[0_4px_10px_rgba(16,185,129,0.7)]">🎈</div>
+            </div>
+
+            <!-- Submarine (Negative) -->
+            <div id="subEl" class="absolute left-2/3 -translate-x-1/2 z-20 transition-all duration-300 flex flex-col items-center opacity-40" style="top: 52%;">
+              <div class="text-4xl sm:text-5xl drop-shadow-[0_4px_10px_rgba(244,63,94,0.7)]">🚤</div>
+            </div>
+          </div>
+
+          <!-- Slider & Live Altitude/Depth Meter -->
+          <div class="md:col-span-5 glass-card p-5 flex flex-col justify-between gap-4">
+            <div class="text-center">
+              <div class="text-sm text-slate-400 font-semibold">লাইভ উচ্চতা / গভীরতা মিটার</div>
+              <div id="depthMeterVal" class="text-5xl sm:text-6xl font-extrabold text-amber-300 my-2">0 মিটার</div>
+              <div id="depthMeterText" class="text-lg sm:text-xl font-bold text-amber-100 bg-amber-500/15 border border-amber-400/40 rounded-xl p-3">
+                ঠিক সমুদ্রপৃষ্ঠের ওপরে (0 মিটার)
+              </div>
+            </div>
+
+            <!-- Interactive Slider -->
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between text-xs sm:text-sm font-bold">
+                <span class="text-rose-400">-300m (গভীর)</span>
+                <span class="text-amber-300">0m</span>
+                <span class="text-emerald-400">+300m (আকাশ)</span>
+              </div>
+              <input id="depthSlider" type="range" min="-300" max="300" step="50" value="0" class="depth-slider" oninput="updateDepth(this.value)" />
+            </div>
+
+            <!-- Quick Preset Buttons -->
+            <div class="grid grid-cols-5 gap-1.5">
+              <button onclick="setDepth(-300)" class="btn-tactile py-2 rounded-lg bg-rose-500/20 border border-rose-400/60 text-rose-200 font-bold text-xs sm:text-sm">-300</button>
+              <button onclick="setDepth(-150)" class="btn-tactile py-2 rounded-lg bg-rose-500/20 border border-rose-400/60 text-rose-200 font-bold text-xs sm:text-sm">-150</button>
+              <button onclick="setDepth(0)" class="btn-tactile py-2 rounded-lg bg-amber-500/25 border border-amber-400 text-amber-200 font-bold text-xs sm:text-sm">0</button>
+              <button onclick="setDepth(150)" class="btn-tactile py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-bold text-xs sm:text-sm">+150</button>
+              <button onclick="setDepth(300)" class="btn-tactile py-2 rounded-lg bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-bold text-xs sm:text-sm">+300</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: INTERACTIVE THERMOMETER ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="max-w-5xl w-full flex flex-col gap-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">বাস্তব উদাহরণ ৩: গরম আর বরফের দেশের তাপমাত্রা</h2>
+          <p class="text-slate-300 text-base sm:text-lg">বিভিন্ন জায়গার বোতামে ক্লিক করে থার্মোমিটারের পারদ কীভাবে ওঠানামা করে দেখো!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- Thermometer Visual -->
+          <div id="thermoStage" class="md:col-span-5 glass-card p-5 relative overflow-hidden flex items-center justify-center gap-6 min-h-[310px]">
+            <!-- Snow Container (visible in Ladakh mode) -->
+            <div id="snowContainer" class="absolute inset-0 pointer-events-none hidden"></div>
+
+            <!-- Glass Thermometer -->
+            <div class="relative flex flex-col items-center">
+              <div class="w-10 h-56 rounded-t-full bg-slate-900 border-4 border-slate-500 relative overflow-hidden flex items-end justify-center p-1">
+                <!-- 0°C Mark -->
+                <div class="absolute inset-x-0 bottom-[38%] border-t-2 border-dashed border-amber-300 z-20"></div>
+                <!-- Mercury Fill -->
+                <div id="mercuryBar" class="w-full rounded-t-full bg-gradient-to-t from-orange-500 to-rose-500 transition-all duration-700 ease-out" style="height: 85%;"></div>
+              </div>
+              <!-- Thermometer Bulb -->
+              <div id="mercuryBulb" class="w-16 h-16 -mt-3 rounded-full bg-rose-500 border-4 border-slate-500 shadow-[0_0_25px_rgba(244,63,94,0.6)] flex items-center justify-center font-extrabold text-white text-sm z-10 transition-colors duration-500">
+                +35°
+              </div>
+            </div>
+
+            <!-- Scale & Weather Icon -->
+            <div class="flex flex-col justify-between h-56 py-1 text-left">
+              <div class="text-sm font-bold text-orange-400">+35°C (খুব গরম)</div>
+              <div class="text-sm font-bold text-emerald-300">+5°C (ঠান্ডা)</div>
+              <div class="text-sm font-extrabold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/50">0°C (জল জমে বরফ!)</div>
+              <div class="text-sm font-bold text-sky-300">-15°C (তুষারপাত)</div>
+            </div>
+
+            <!-- Big Weather Icon -->
+            <div id="weatherEmoji" class="absolute top-4 right-4 text-5xl transition-transform duration-500">☀️</div>
+          </div>
+
+          <!-- City Buttons & Insight -->
+          <div class="md:col-span-7 flex flex-col justify-between gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="setTemp('kolkata')" class="btn-tactile p-4 rounded-2xl bg-orange-500/15 hover:bg-orange-500/25 border-2 border-orange-400/70 text-left">
+                <div class="text-xl font-extrabold text-orange-300">☀️ কলকাতার গরম</div>
+                <div class="text-2xl font-black text-white mt-1">+35°C</div>
+              </button>
+              <button onclick="setTemp('darjeeling')" class="btn-tactile p-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border-2 border-emerald-400/70 text-left">
+                <div class="text-xl font-extrabold text-emerald-300">🧥 দার্জিলিং-এর শীত</div>
+                <div class="text-2xl font-black text-white mt-1">+5°C</div>
+              </button>
+              <button onclick="setTemp('ice')" class="btn-tactile p-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border-2 border-amber-400/70 text-left">
+                <div class="text-xl font-extrabold text-amber-300">🧊 বরফ জমার বিন্দু</div>
+                <div class="text-2xl font-black text-white mt-1">0°C</div>
+              </button>
+              <button onclick="setTemp('ladakh')" class="btn-tactile p-4 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border-2 border-sky-400/70 text-left">
+                <div class="text-xl font-extrabold text-sky-300">❄️ লাদাখের তুষারপাত</div>
+                <div class="text-2xl font-black text-white mt-1">-15°C</div>
+              </button>
+            </div>
+
+            <!-- Dynamic Insight Box -->
+            <div id="tempInsight" class="glass-card p-4 border-l-4 border-orange-400 text-lg sm:text-xl font-semibold text-slate-100">
+              কলকাতার গরমে তাপমাত্রা শূন্যের চেয়ে ৩৫ ডিগ্রি বেশি, তাই <span class="text-orange-300 font-extrabold">+35°C</span>।
+            </div>
+
+            <div class="p-3 rounded-xl bg-sky-500/15 border border-sky-400/40 text-center text-base sm:text-lg font-bold text-sky-200">
+              💡 মনে রাখো: <span class="text-rose-300">-15°C</span> মানে <span class="text-amber-300">0°C</span>-এর থেকেও ১৫ ডিগ্রি বেশি ঠান্ডা!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: INTRODUCING THE NUMBER LINE ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="max-w-5xl w-full flex flex-col gap-5">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">এবার পরিচয় হোক: সংখ্যারেখা (Number Line)</h2>
+          <p class="text-slate-300 text-base sm:text-lg">নিচের বোতামগুলোতে ক্লিক করে সংখ্যারেখার ৩টি অংশ ভালো করে চিনে নাও!</p>
+        </div>
+
+        <!-- Zone Highlight Buttons -->
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button onclick="highlightZone('all')" class="btn-tactile px-4 py-2 rounded-xl bg-indigo-500/25 border-2 border-indigo-400 text-indigo-200 font-bold text-base sm:text-lg">সব দেখাও</button>
+          <button onclick="highlightZone('zero')" class="btn-tactile px-4 py-2 rounded-xl bg-amber-500/20 border-2 border-amber-400 text-amber-200 font-bold text-base sm:text-lg">মাঝখানে 0</button>
+          <button onclick="highlightZone('pos')" class="btn-tactile px-4 py-2 rounded-xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 font-bold text-base sm:text-lg">ডানদিকে (+)</button>
+          <button onclick="highlightZone('neg')" class="btn-tactile px-4 py-2 rounded-xl bg-rose-500/20 border-2 border-rose-400 text-rose-200 font-bold text-base sm:text-lg">বামদিকে (-)</button>
+        </div>
+
+        <!-- Crisp Horizontal Number Line (-5 to +5) -->
+        <div class="glass-card p-6 sm:p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between relative">
+            <!-- Left Arrow -->
+            <span class="text-rose-400 text-2xl sm:text-3xl font-black mr-1">◀</span>
+            <!-- Line Track -->
+            <div class="flex-1 relative flex items-center justify-between py-6">
+              <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 bg-slate-600 rounded-full"></div>
+              <!-- Nodes generated via JS or static for crispness -->
+              <div id="introNumberLine" class="relative z-10 w-full flex items-center justify-between"></div>
+            </div>
+            <!-- Right Arrow -->
+            <span class="text-emerald-400 text-2xl sm:text-3xl font-black ml-1">▶</span>
+          </div>
+          <div class="flex justify-between text-xs sm:text-sm text-slate-400 font-semibold mt-2 px-4">
+            <span>← অসীম পর্যন্ত কমে</span>
+            <span>অসীম পর্যন্ত বাড়ে →</span>
+          </div>
+        </div>
+
+        <!-- 3 Zone Explanation Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div id="zoneCardNeg" class="glass-card p-4 border-2 border-rose-500/50 transition-all duration-300">
+            <div class="text-xl font-extrabold text-rose-400 mb-1">বামদিক (-1, -2, -3...)</div>
+            <p class="text-slate-200 text-base sm:text-lg">এরা <strong>ঋণাত্মক সংখ্যা (Negative)</strong>। যত বামদিকে যাবে, সংখ্যার মান তত <span class="text-rose-300 font-bold">কমবে</span>।</p>
+          </div>
+          <div id="zoneCardZero" class="glass-card p-4 border-2 border-amber-400/60 transition-all duration-300">
+            <div class="text-xl font-extrabold text-amber-300 mb-1">মাঝখানে 0 (শূন্য)</div>
+            <p class="text-slate-200 text-base sm:text-lg">এটি <strong>নিরপেক্ষ সীমানা</strong>। এর কোনো (+) বা (-) চিহ্ন <span class="text-amber-300 font-bold">নেই</span>!</p>
+          </div>
+          <div id="zoneCardPos" class="glass-card p-4 border-2 border-emerald-500/50 transition-all duration-300">
+            <div class="text-xl font-extrabold text-emerald-400 mb-1">ডানদিক (+1, +2, +3...)</div>
+            <p class="text-slate-200 text-base sm:text-lg">এরা <strong>ধনাত্মক সংখ্যা (Positive)</strong>। যত ডানদিকে যাবে, সংখ্যার মান তত <span class="text-emerald-300 font-bold">বাড়বে</span>।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: INTERACTIVE JUMP LAB ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="max-w-5xl w-full flex flex-col gap-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">ইন্টার‍্যাক্টিভ সংখ্যারেখা ল্যাব: লাফিয়ে শিখি!</h2>
+          <p class="text-slate-300 text-base sm:text-lg">বোতামে ক্লিক করে চরিত্রটিকে লাফিয়ে নিয়ে যাও আর আয়নার মতো তার বিপরীত সংখ্যা দেখো!</p>
+        </div>
+
+        <!-- Number Line Lab Stage (-6 to +6) -->
+        <div class="glass-card px-4 sm:px-6 pt-16 pb-6 relative overflow-hidden">
+          <div class="relative w-full">
+            <!-- Jumping Character Orb -->
+            <div id="jumperChar"
+              class="absolute -top-14 z-30 transition-all duration-500 ease-out flex flex-col items-center pointer-events-none"
+              style="left: 50%; transform: translateX(-50%);">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-300 to-indigo-500 border-2 border-white shadow-[0_0_20px_rgba(56,189,248,0.8)] flex items-center justify-center text-xl">
+                🤖
+              </div>
+              <div class="w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-white"></div>
+            </div>
+
+            <!-- Line -->
+            <div class="absolute inset-x-2 top-1/2 -translate-y-1/2 h-1.5 bg-slate-600 rounded-full"></div>
+            <!-- Nodes -6 to +6 -->
+            <div id="labNumberLine" class="relative z-10 w-full flex items-center justify-between"></div>
+          </div>
+        </div>
+
+        <!-- Tactile Jump Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="jumpBy(-3)" class="btn-tactile px-4 py-2.5 rounded-xl bg-rose-600/30 hover:bg-rose-600/45 border-2 border-rose-400 text-rose-200 font-extrabold text-base sm:text-lg">← বামে ৩ ঘর (-3)</button>
+          <button onclick="jumpBy(-1)" class="btn-tactile px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border-2 border-rose-400 text-rose-200 font-extrabold text-base sm:text-lg">← বামে যাও (-1)</button>
+          <button onclick="jumpTo(0)" class="btn-tactile px-5 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border-2 border-amber-400 text-amber-200 font-extrabold text-base sm:text-lg">রিসেট (0)</button>
+          <button onclick="jumpBy(1)" class="btn-tactile px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border-2 border-emerald-400 text-emerald-200 font-extrabold text-base sm:text-lg">ডানে যাও (+1) →</button>
+          <button onclick="jumpBy(3)" class="btn-tactile px-4 py-2.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/45 border-2 border-emerald-400 text-emerald-200 font-extrabold text-base sm:text-lg">ডানে ৩ ঘর (+3) →</button>
+        </div>
+
+        <!-- Live Info Dashboard (3 Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass-card p-4 text-center">
+            <div class="text-sm text-slate-400 font-semibold">বর্তমান অবস্থান</div>
+            <div id="labPosVal" class="text-4xl font-extrabold text-amber-300 mt-1">0</div>
+          </div>
+          <div class="glass-card p-4 text-center">
+            <div class="text-sm text-slate-400 font-semibold">সংখ্যার ধরন</div>
+            <div id="labTypeVal" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2">শূন্য (নিরপেক্ষ)</div>
+          </div>
+          <div class="glass-card p-4 text-center border border-sky-400/40">
+            <div class="text-sm text-sky-300 font-semibold">বিপরীত সংখ্যা (আয়নার মতো)</div>
+            <div id="labMirrorVal" class="text-4xl font-extrabold text-sky-300 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SUMMARY & NEXT TEASER ==================== -->
+    <section class="slide" data-slide="8">
+      <div class="max-w-5xl w-full flex flex-col gap-5">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">আজকের ক্লাসে আমরা কী শিখলাম? (মূল ৪টি কথা)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-card p-5 border-l-4 border-amber-400 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 font-black text-2xl flex items-center justify-center shrink-0">0</div>
+            <div>
+              <h3 class="text-xl font-extrabold text-amber-300">শূন্য (0) হলো মাঝের সীমানা</h3>
+              <p class="text-slate-200 text-base sm:text-lg mt-1">এটা ধনাত্মকও নয়, ঋণাত্মকও নয়। এর কোনো চিহ্ন নেই।</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 border-l-4 border-emerald-400 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 font-black text-2xl flex items-center justify-center shrink-0">+</div>
+            <div>
+              <h3 class="text-xl font-extrabold text-emerald-300">প্লাস (+) মানে জমা বা বেশি</h3>
+              <p class="text-slate-200 text-base sm:text-lg mt-1">ওপরে, ডানদিকে, গরম বা পাওনা টাকা বোঝায়।</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 border-l-4 border-rose-400 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-300 font-black text-2xl flex items-center justify-center shrink-0">-</div>
+            <div>
+              <h3 class="text-xl font-extrabold text-rose-300">মাইনাস (-) মানে ধার বা কম</h3>
+              <p class="text-slate-200 text-base sm:text-lg mt-1">নিচে, বামদিকে, প্রচণ্ড ঠান্ডা বা ঘাটতি বোঝায়।</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 border-l-4 border-sky-400 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-300 font-black text-2xl flex items-center justify-center shrink-0">↔</div>
+            <div>
+              <h3 class="text-xl font-extrabold text-sky-300">সংখ্যারেখার নিয়ম</h3>
+              <p class="text-slate-200 text-base sm:text-lg mt-1">ডানদিকে গেলে মান বাড়ে, আর বামদিকে গেলে মান কমে।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Part Teaser Banner -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-600/30 via-purple-600/25 to-rose-600/30 border-2 border-indigo-400/50 text-center">
+          <div class="text-sm uppercase tracking-widest text-indigo-300 font-bold mb-1">আসছে পরের ক্লাসে (Part B)</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-white">
+            মাইনাস সংখ্যার মজার ধাঁধা — <span class="text-rose-300">(-2)</span> বড় নাকি <span class="text-rose-300">(-10)</span> বড়? এবং চিহ্নের গভীর লজিক!
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Control Bar -->
+  <footer class="w-full px-4 sm:px-6 py-3 bg-slate-950/85 border-t border-slate-800/80 backdrop-blur-md flex items-center justify-between z-20 shrink-0">
+    <button id="prevBtn" onclick="prevSlide()"
+      class="btn-tactile px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:pointer-events-none text-slate-100 font-bold text-sm sm:text-base flex items-center gap-2 border border-slate-700">
+      <span>←</span>
+      <span class="hidden sm:inline">আগের স্লাইড</span>
+    </button>
+
+    <!-- Progress Dots + Counter -->
+    <div class="flex items-center gap-3">
+      <div id="progressDots" class="flex items-center gap-1.5 sm:gap-2"></div>
+      <span id="slideCounter" class="text-sm sm:text-base font-bold text-slate-300 ml-2">1 / 8</span>
+    </div>
+
+    <button id="nextBtn" onclick="nextSlide()"
+      class="btn-tactile px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-35 disabled:pointer-events-none text-slate-950 font-extrabold text-sm sm:text-base flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.35)]">
+      <span class="hidden sm:inline">পরের স্লাইড</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <script>
+    // ==================== GLOBAL SLIDE NAVIGATION ====================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    function buildDots() {
+      const container = document.getElementById('progressDots');
+      container.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.setAttribute('aria-label', `স্লাইড ${i}`);
+        dot.onclick = () => goToSlide(i);
+        dot.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+          (i === currentSlide ? 'w-7 bg-emerald-400' : 'w-2.5 bg-slate-600 hover:bg-slate-400');
+        container.appendChild(dot);
+      }
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      slides.forEach((s, idx) => {
+        const slideNum = idx + 1;
+        s.classList.remove('active', 'prev-out');
+        if (slideNum === n) {
+          s.classList.add('active');
+        } else if (slideNum < n) {
+          s.classList.add('prev-out');
+        }
+      });
+      currentSlide = n;
+      document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById('prevBtn').disabled = currentSlide === 1;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+      buildDots();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) goToSlide(currentSlide - 1);
+    }
+
+    // Keyboard Support (ArrowRight, ArrowLeft, Space)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Safe Fullscreen Toggle (fails gracefully in iframes)
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      } catch (err) {
+        // Gracefully ignore fullscreen restriction in sandboxed iframe
+      }
+    }
+
+    // ==================== SLIDE 2: WALLET STORY ====================
+    function setWalletStep(step) {
+      const box = document.getElementById('walletBox');
+      const amt = document.getElementById('walletAmount');
+      const badge = document.getElementById('walletBadge');
+      const title = document.getElementById('walletStoryTitle');
+      const desc = document.getElementById('walletStoryDesc');
+      const eq = document.getElementById('walletEquation');
+
+      // Reset button highlights
+      [1, 2, 3].forEach(i => {
+        const btn = document.getElementById(`walletBtn${i}`);
+        btn.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-amber-400', 'bg-amber-500/20', 'border-rose-400', 'bg-rose-500/20');
+        btn.classList.add('border-slate-700', 'bg-slate-800/70');
+      });
+
+      badge.classList.remove('coin-animate');
+      void badge.offsetWidth; // trigger reflow for animation
+      badge.classList.add('coin-animate');
+
+      if (step === 1) {
+        const btn = document.getElementById('walletBtn1');
+        btn.classList.replace('border-slate-700', 'border-emerald-400');
+        btn.classList.replace('bg-slate-800/70', 'bg-emerald-500/20');
+
+        box.className = 'relative w-64 h-44 rounded-3xl border-4 border-emerald-400 bg-gradient-to-br from-emerald-950/90 to-slate-900 flex flex-col items-center justify-center transition-all duration-500 shadow-[0_0_35px_rgba(16,185,129,0.35)]';
+        amt.className = 'text-4xl sm:text-5xl font-extrabold text-emerald-300 transition-all duration-300';
+        amt.textContent = '+10 টাকা';
+        badge.className = 'mt-2 px-3 py-0.5 rounded-full text-sm font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 coin-animate';
+        badge.textContent = 'জমা আছে (প্লাস +)';
+        title.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-300';
+        title.textContent = 'পকেটে ১০ টাকা জমা আছে!';
+        desc.innerHTML = 'তোমার মানিব্যাগে এখন ১০ টাকা আছে। নিজের কাছে টাকা থাকা মানে হলো <strong class="text-emerald-300">জমা</strong>, তাই আমরা একে লিখব <strong class="text-emerald-300">+10</strong>।';
+        eq.innerHTML = 'হিসাব: <span class="text-emerald-400">+10 টাকা</span>';
+      } else if (step === 2) {
+        const btn = document.getElementById('walletBtn2');
+        btn.classList.replace('border-slate-700', 'border-amber-400');
+        btn.classList.replace('bg-slate-800/70', 'bg-amber-500/20');
+
+        box.className = 'relative w-64 h-44 rounded-3xl border-4 border-amber-400 bg-gradient-to-br from-amber-950/80 to-slate-900 flex flex-col items-center justify-center transition-all duration-500 shadow-[0_0_35px_rgba(245,158,11,0.35)]';
+        amt.className = 'text-4xl sm:text-5xl font-extrabold text-amber-300 transition-all duration-300';
+        amt.textContent = '0 টাকা';
+        badge.className = 'mt-2 px-3 py-0.5 rounded-full text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 coin-animate';
+        badge.textContent = 'ফাঁকা মানিব্যাগ (শূন্য)';
+        title.className = 'text-2xl sm:text-3xl font-extrabold text-amber-300';
+        title.textContent = '১০ টাকার চিপস কিনে ফেললে!';
+        desc.innerHTML = 'তোমার কাছে ১০ টাকা ছিল, পুরোটাই খরচ হয়ে গেল। এখন মানিব্যাগে <strong class="text-amber-300">কিছুই নেই</strong>, মানে <strong class="text-amber-300">0 টাকা</strong>।';
+        eq.innerHTML = 'হিসাব: 10 - 10 = <span class="text-amber-300">0 টাকা</span>';
+      } else if (step === 3) {
+        const btn = document.getElementById('walletBtn3');
+        btn.classList.replace('border-slate-700', 'border-rose-400');
+        btn.classList.replace('bg-slate-800/70', 'bg-rose-500/20');
+
+        box.className = 'relative w-64 h-44 rounded-3xl border-4 border-rose-500 bg-gradient-to-br from-rose-950/90 to-slate-900 flex flex-col items-center justify-center transition-all duration-500 shadow-[0_0_35px_rgba(244,63,94,0.45)]';
+        amt.className = 'text-4xl sm:text-5xl font-extrabold text-rose-400 transition-all duration-300';
+        amt.textContent = '-5 টাকা';
+        badge.className = 'mt-2 px-3 py-0.5 rounded-full text-sm font-bold bg-rose-500/25 text-rose-300 border border-rose-400/50 coin-animate';
+        badge.textContent = '৫ টাকা ধার বা ঋণ! (মাইনাস -)';
+        title.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400';
+        title.textContent = 'বন্ধুর থেকে ৫ টাকা ধার নিলে!';
+        desc.innerHTML = 'টাকা না থাকা সত্ত্বেও ৫ টাকার কলম কিনলে। এখন তুমি <strong class="text-rose-400">০-এর থেকেও নিচে</strong> নেমে গেলে! এই ৫ টাকা ধারকেই অঙ্কে বলে <strong class="text-rose-400">-5</strong>।';
+        eq.innerHTML = 'হিসাব: 0 - 5 = <span class="text-rose-400">-5 টাকা (ধার)</span>';
+      }
+    }
+
+    // ==================== SLIDE 3: ELEVATOR ====================
+    // Map floor (+3 to -3) to top pixel offset inside shaft
+    const floorTopMap = {
+      3: 6,
+      2: 56,
+      1: 106,
+      0: 156,
+      '-1': 206,
+      '-2': 256,
+      '-3': 306
+    };
+
+    function moveElevator(floor) {
+      const cabin = document.getElementById('elevatorCabin');
+      const led = document.getElementById('elevatorLed');
+      const explain = document.getElementById('elevatorExplain');
+      const label = floor > 0 ? `+${floor}` : `${floor}`;
+
+      cabin.style.top = `${floorTopMap[floor]}px`;
+      cabin.textContent = label;
+      led.textContent = label;
+
+      if (floor > 0) {
+        cabin.className = 'absolute left-1.5 right-1.5 h-10 rounded-lg bg-gradient-to-b from-emerald-400 to-emerald-500 border-2 border-white shadow-[0_0_18px_rgba(16,185,129,0.7)] flex items-center justify-center font-extrabold text-slate-950 text-lg transition-all duration-700 ease-in-out';
+        led.className = 'text-5xl font-extrabold text-emerald-400 drop-shadow-[0_0_12px_rgba(16,185,129,0.6)]';
+        explain.className = 'p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-100 text-base sm:text-lg font-semibold text-center';
+        explain.innerHTML = `লিফট এখন মাটির ${floor} তলা ওপরে আছে → <span class="font-extrabold text-emerald-300">+${floor}</span>`;
+      } else if (floor === 0) {
+        cabin.className = 'absolute left-1.5 right-1.5 h-10 rounded-lg bg-gradient-to-b from-amber-400 to-amber-500 border-2 border-white shadow-[0_0_18px_rgba(251,191,36,0.7)] flex items-center justify-center font-extrabold text-slate-950 text-lg transition-all duration-700 ease-in-out';
+        led.className = 'text-5xl font-extrabold text-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.6)]';
+        explain.className = 'p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100 text-base sm:text-lg font-semibold text-center';
+        explain.innerHTML = `লিফট এখন ঠিক মাটির লেভেলে (গ্রাউন্ড ফ্লোর) আছে → <span class="font-extrabold text-amber-300">0</span>`;
+      } else {
+        cabin.className = 'absolute left-1.5 right-1.5 h-10 rounded-lg bg-gradient-to-b from-rose-400 to-rose-600 border-2 border-white shadow-[0_0_18px_rgba(244,63,94,0.7)] flex items-center justify-center font-extrabold text-white text-lg transition-all duration-700 ease-in-out';
+        led.className = 'text-5xl font-extrabold text-rose-400 drop-shadow-[0_0_12px_rgba(244,63,94,0.6)]';
+        explain.className = 'p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-100 text-base sm:text-lg font-semibold text-center';
+        explain.innerHTML = `লিফট এখন মাটির ${Math.abs(floor)} তলা নিচে (বেসমেন্টে) আছে → <span class="font-extrabold text-rose-300">${floor}</span>`;
+      }
+    }
+
+    // ==================== SLIDE 4: DEPTH SLIDER ====================
+    function setDepth(val) {
+      document.getElementById('depthSlider').value = val;
+      updateDepth(val);
+    }
+
+    function updateDepth(val) {
+      const v = parseInt(val, 10);
+      const meterVal = document.getElementById('depthMeterVal');
+      const meterText = document.getElementById('depthMeterText');
+      const balloon = document.getElementById('balloonEl');
+      const sub = document.getElementById('subEl');
+
+      if (v > 0) {
+        meterVal.textContent = `+${v} মিটার`;
+        meterVal.className = 'text-5xl sm:text-6xl font-extrabold text-emerald-400 my-2';
+        meterText.className = 'text-lg sm:text-xl font-bold text-emerald-100 bg-emerald-500/15 border border-emerald-400/40 rounded-xl p-3';
+        meterText.textContent = `সমুদ্রপৃষ্ঠ থেকে +${v} মিটার ওপরে (আকাশে)`;
+        // Move balloon up (42% down to 6%)
+        const topPct = 42 - (v / 300) * 36;
+        balloon.style.top = `${topPct}%`;
+        balloon.style.opacity = '1';
+        sub.style.top = '52%';
+        sub.style.opacity = '0.35';
+      } else if (v === 0) {
+        meterVal.textContent = '0 মিটার';
+        meterVal.className = 'text-5xl sm:text-6xl font-extrabold text-amber-300 my-2';
+        meterText.className = 'text-lg sm:text-xl font-bold text-amber-100 bg-amber-500/15 border border-amber-400/40 rounded-xl p-3';
+        meterText.textContent = 'ঠিক সমুদ্রপৃষ্ঠের ওপরে (0 মিটার)';
+        balloon.style.top = '42%';
+        balloon.style.opacity = '0.85';
+        sub.style.top = '52%';
+        sub.style.opacity = '0.85';
+      } else {
+        meterVal.textContent = `${v} মিটার`;
+        meterVal.className = 'text-5xl sm:text-6xl font-extrabold text-rose-400 my-2';
+        meterText.className = 'text-lg sm:text-xl font-bold text-rose-100 bg-rose-500/15 border border-rose-400/40 rounded-xl p-3';
+        meterText.textContent = `সমুদ্রপৃষ্ঠ থেকে ${Math.abs(v)} মিটার গভীরে (${v} মিটার)`;
+        // Move submarine down (52% to 82%)
+        const topPct = 52 + (Math.abs(v) / 300) * 30;
+        sub.style.top = `${topPct}%`;
+        sub.style.opacity = '1';
+        balloon.style.top = '42%';
+        balloon.style.opacity = '0.35';
+      }
+    }
+
+    // ==================== SLIDE 5: THERMOMETER ====================
+    function setTemp(city) {
+      const bar = document.getElementById('mercuryBar');
+      const bulb = document.getElementById('mercuryBulb');
+      const emoji = document.getElementById('weatherEmoji');
+      const insight = document.getElementById('tempInsight');
+      const snow = document.getElementById('snowContainer');
+
+      snow.classList.add('hidden');
+      snow.innerHTML = '';
+
+      if (city === 'kolkata') {
+        bar.style.height = '88%';
+        bar.className = 'w-full rounded-t-full bg-gradient-to-t from-orange-500 to-rose-500 transition-all duration-700 ease-out';
+        bulb.className = 'w-16 h-16 -mt-3 rounded-full bg-rose-500 border-4 border-slate-500 shadow-[0_0_25px_rgba(244,63,94,0.6)] flex items-center justify-center font-extrabold text-white text-sm z-10';
+        bulb.textContent = '+35°';
+        emoji.textContent = '☀️';
+        insight.className = 'glass-card p-4 border-l-4 border-orange-400 text-lg sm:text-xl font-semibold text-slate-100';
+        insight.innerHTML = 'কলকাতার গরমে তাপমাত্রা শূন্যের চেয়ে ৩৫ ডিগ্রি বেশি, তাই <span class="text-orange-300 font-extrabold">+35°C</span>।';
+      } else if (city === 'darjeeling') {
+        bar.style.height = '50%';
+        bar.className = 'w-full rounded-t-full bg-gradient-to-t from-emerald-500 to-teal-400 transition-all duration-700 ease-out';
+        bulb.className = 'w-16 h-16 -mt-3 rounded-full bg-emerald-500 border-4 border-slate-500 shadow-[0_0_25px_rgba(16,185,129,0.6)] flex items-center justify-center font-extrabold text-slate-950 text-sm z-10';
+        bulb.textContent = '+5°';
+        emoji.textContent = '🧥';
+        insight.className = 'glass-card p-4 border-l-4 border-emerald-400 text-lg sm:text-xl font-semibold text-slate-100';
+        insight.innerHTML = 'দার্জিলিং-এ বেশ শীত, কিন্তু তাপমাত্রা এখনো শূন্যের ওপরে আছে, তাই <span class="text-emerald-300 font-extrabold">+5°C</span>।';
+      } else if (city === 'ice') {
+        bar.style.height = '38%';
+        bar.className = 'w-full rounded-t-full bg-gradient-to-t from-amber-500 to-amber-300 transition-all duration-700 ease-out';
+        bulb.className = 'w-16 h-16 -mt-3 rounded-full bg-amber-400 border-4 border-slate-500 shadow-[0_0_25px_rgba(251,191,36,0.6)] flex items-center justify-center font-extrabold text-slate-950 text-sm z-10';
+        bulb.textContent = '0°';
+        emoji.textContent = '🧊';
+        insight.className = 'glass-card p-4 border-l-4 border-amber-400 text-lg sm:text-xl font-semibold text-slate-100';
+        insight.innerHTML = 'ঠিক <span class="text-amber-300 font-extrabold">0°C</span> তাপমাত্রায় জল জমে বরফ হতে শুরু করে!';
+      } else if (city === 'ladakh') {
+        bar.style.height = '18%';
+        bar.className = 'w-full rounded-t-full bg-gradient-to-t from-blue-600 to-sky-400 transition-all duration-700 ease-out';
+        bulb.className = 'w-16 h-16 -mt-3 rounded-full bg-sky-500 border-4 border-slate-500 shadow-[0_0_25px_rgba(56,189,248,0.7)] flex items-center justify-center font-extrabold text-white text-sm z-10';
+        bulb.textContent = '-15°';
+        emoji.textContent = '❄️';
+        insight.className = 'glass-card p-4 border-l-4 border-sky-400 text-lg sm:text-xl font-semibold text-slate-100';
+        insight.innerHTML = 'লাদাখে পারদ শূন্যেরও ১৫ ঘর নিচে নেমে গেছে! ভীষণ ঠান্ডা, তাই <span class="text-sky-300 font-extrabold">-15°C</span>।';
+
+        // Spawn falling snowflakes
+        snow.classList.remove('hidden');
+        for (let i = 0; i < 14; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = '❄';
+          flake.style.left = `${Math.random() * 92}%`;
+          flake.style.animationDelay = `${Math.random() * 2.4}s`;
+          flake.style.animationDuration = `${2 + Math.random() * 1.5}s`;
+          snow.appendChild(flake);
+        }
+      }
+    }
+
+    // ==================== SLIDE 6: INTRO NUMBER LINE ====================
+    function renderIntroNumberLine() {
+      const container = document.getElementById('introNumberLine');
+      container.innerHTML = '';
+      for (let i = -5; i <= 5; i++) {
+        const node = document.createElement('div');
+        const zone = i < 0 ? 'neg' : i === 0 ? 'zero' : 'pos';
+        const colorCls = i < 0
+          ? 'bg-rose-500/20 border-rose-400 text-rose-300'
+          : i === 0
+            ? 'bg-amber-500/30 border-amber-400 text-amber-200 scale-110'
+            : 'bg-emerald-500/20 border-emerald-400 text-emerald-300';
+
+        node.dataset.zone = zone;
+        node.className = `intro-node w-9 h-9 sm:w-12 sm:h-12 rounded-xl border-2 font-extrabold text-sm sm:text-xl flex items-center justify-center transition-all duration-300 ${colorCls}`;
+        node.textContent = i > 0 ? `+${i}` : `${i}`;
+        container.appendChild(node);
+      }
+    }
+
+    function highlightZone(zone) {
+      const nodes = document.querySelectorAll('.intro-node');
+      nodes.forEach(n => {
+        if (zone === 'all' || n.dataset.zone === zone) {
+          n.style.opacity = '1';
+          n.style.transform = n.dataset.zone === 'zero' ? 'scale(1.18)' : 'scale(1.08)';
+        } else {
+          n.style.opacity = '0.2';
+          n.style.transform = 'scale(0.9)';
+        }
+      });
+
+      const cards = {
+        neg: document.getElementById('zoneCardNeg'),
+        zero: document.getElementById('zoneCardZero'),
+        pos: document.getElementById('zoneCardPos')
+      };
+      Object.keys(cards).forEach(k => {
+        if (zone === 'all' || zone === k) {
+          cards[k].style.opacity = '1';
+          cards[k].style.transform = 'scale(1.02)';
+        } else {
+          cards[k].style.opacity = '0.35';
+          cards[k].style.transform = 'scale(0.97)';
+        }
+      });
+    }
+
+    // ==================== SLIDE 7: JUMP LAB ====================
+    let labPos = 0;
+
+    function renderLabNumberLine() {
+      const container = document.getElementById('labNumberLine');
+      container.innerHTML = '';
+      for (let i = -6; i <= 6; i++) {
+        const node = document.createElement('button');
+        node.id = `labNode_${i}`;
+        node.onclick = () => jumpTo(i);
+        const baseCls = i < 0
+          ? 'bg-rose-500/15 border-rose-400/70 text-rose-300'
+          : i === 0
+            ? 'bg-amber-500/25 border-amber-400 text-amber-200'
+            : 'bg-emerald-500/15 border-emerald-400/70 text-emerald-300';
+
+        node.className = `w-8 h-8 sm:w-11 sm:h-11 rounded-xl border-2 font-extrabold text-xs sm:text-lg flex items-center justify-center transition-all duration-300 cursor-pointer ${baseCls}`;
+        node.textContent = i > 0 ? `+${i}` : `${i}`;
+        container.appendChild(node);
+      }
+      updateLabUI(false);
+    }
+
+    function jumpBy(delta) {
+      const target = Math.max(-6, Math.min(6, labPos + delta));
+      jumpTo(target);
+    }
+
+    function jumpTo(target) {
+      labPos = target;
+      updateLabUI(true);
+    }
+
+    function updateLabUI(animateHop) {
+      const charEl = document.getElementById('jumperChar');
+      // Percentage from -6 (index 0) to +6 (index 12)
+      const pct = ((labPos + 6) / 12) * 100;
+      // Slight inward padding so ends align cleanly over nodes
+      const adjustedPct = 3.5 + (pct * 0.93);
+      charEl.style.left = `${adjustedPct}%`;
+
+      if (animateHop) {
+        charEl.classList.remove('hopping');
+        void charEl.offsetWidth;
+        charEl.classList.add('hopping');
+      }
+
+      // Highlight mirror opposite number
+      for (let i = -6; i <= 6; i++) {
+        const el = document.getElementById(`labNode_${i}`);
+        if (el) el.classList.remove('mirror-active');
+      }
+      const mirror = labPos === 0 ? 0 : -labPos;
+      if (labPos !== 0) {
+        const mirrorEl = document.getElementById(`labNode_${mirror}`);
+        if (mirrorEl) mirrorEl.classList.add('mirror-active');
+      }
+
+      // Update Dashboard
+      const posVal = document.getElementById('labPosVal');
+      const typeVal = document.getElementById('labTypeVal');
+      const mirrorVal = document.getElementById('labMirrorVal');
+
+      posVal.textContent = labPos > 0 ? `+${labPos}` : `${labPos}`;
+      mirrorVal.textContent = mirror > 0 ? `+${mirror}` : `${mirror}`;
+
+      if (labPos > 0) {
+        posVal.className = 'text-4xl font-extrabold text-emerald-400 mt-1';
+        typeVal.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-2';
+        typeVal.textContent = 'ধনাত্মক সংখ্যা (+)';
+      } else if (labPos === 0) {
+        posVal.className = 'text-4xl font-extrabold text-amber-300 mt-1';
+        typeVal.className = 'text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2';
+        typeVal.textContent = 'শূন্য (নিরপেক্ষ)';
+      } else {
+        posVal.className = 'text-4xl font-extrabold text-rose-400 mt-1';
+        typeVal.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400 mt-2';
+        typeVal.textContent = 'ঋণাত্মক সংখ্যা (-)';
+      }
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      buildDots();
+      goToSlide(1);
+      renderIntroNumberLine();
+      renderLabNumberLine();
+    });
+  </script>
+</body>
+</html>

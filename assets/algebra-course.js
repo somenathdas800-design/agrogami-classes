@@ -83,7 +83,12 @@
           enTitle: "BODMAS & Using Brackets",
           bnDesc: "প্রথম, দ্বিতীয় ও তৃতীয় বন্ধনী (Bracket) কীভাবে ধাপে ধাপে তুলতে হয়।",
           enDesc: "How to remove round, curly, and square brackets cleanly step by step.",
-          liveParts: {}
+          liveParts: {
+            a: { url: "./lessons/ch1-t3-part-a", slides: 10, titleBn: "BODMAS ও বন্ধনীর জাদু", titleEn: "Story of BODMAS & Brackets", subBn: "মজার গল্প ও ভিজ্যুয়াল উদাহরণে সঠিক ক্রমের ধারণা", subEn: "Intuitive stories for order of operations" },
+            b: { url: "./lessons/ch1-t3-part-b", slides: 10, titleBn: "গভীর লজিক ও নিয়মের খেলা", titleEn: "Deep Logic of Brackets", subBn: "প্রথম, দ্বিতীয় ও তৃতীয় বন্ধনী তোলার আসল নিয়ম", subEn: "Step-by-step logic for ( ), { } & [ ]" },
+            c: { url: "./lessons/ch1-t3-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On BODMAS Lab", subBn: "ধাপে ধাপে সরলীকরণ ও ইন্টার‍্যাক্টিভ অনুশীলন", subEn: "Guided interactive simplification practice" },
+            d: { url: "./lessons/ch1-t3-part-d", slides: 10, titleBn: "BODMAS ও বন্ধনীর মহাযুদ্ধ!", titleEn: "BODMAS Quiz Battle Arena!", subBn: "মজার কুইজ গেম ও ফাইনাল চ্যালেঞ্জে যাচাই", subEn: "Final game arena & speed challenge" }
+          }
         },
         {
           id: "ch1-t4",
@@ -269,7 +274,7 @@
       labLeft: "← Smaller (Negative)",
       labRight: "Bigger (Positive) →",
       labNote: "Tap any number to compare with 0 ·",
-      featBadge: "LIVE NOW · CHAPTER 1 · TOPICS 1 & 2 COMPLETE",
+      featBadge: "LIVE NOW · CHAPTER 1 · TOPICS 1, 2 & 3 COMPLETE",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "All 4 interactive HTML lessons (38 animated slides total) are live and free to practice right now on phone, tablet, laptop, or classroom TV.",
       progLabel: "Course Progress",
@@ -279,7 +284,7 @@
       sylTitle: "4 Chapters · 17 Topics · 68 Bite-Sized Parts",
       sylLead: "No topic is compressed or skipped. Every single topic unfolds across Part A (Story), Part B (Deep Logic), Part C (Hands-On Lab), and Part D (Game Quiz).",
       fAll: "All Chapters",
-      fLive: "Live Now (8)",
+      fLive: "Live Now (12)",
       searchPh: "Search topic (e.g. BODMAS, x, সূত্র)...",
       expandAll: "Expand All",
       collapseAll: "Collapse All",
@@ -327,7 +332,7 @@
       labLeft: "← ছোট (ঋণাত্মক)",
       labRight: "বড় (ধনাত্মক) →",
       labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ট্যাপ করো ·",
-      featBadge: "লাইভ আছে · ধাপ ১ · টপিক ১ ও ২ সম্পূর্ণ",
+      featBadge: "লাইভ আছে · ধাপ ১ · টপিক ১, ২ ও ৩ সম্পূর্ণ",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট ৩৮টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।",
       progLabel: "কোর্স অগ্রগতি",
@@ -337,7 +342,7 @@
       sylTitle: "৪টি ধাপ · ১৭টি টপিক · ৬৮টি সহজ পার্ট",
       sylLead: "কোনো টপিক তাড়াহুড়ো করে ছোট করা হয়নি — প্রতিটি টপিককে Part A (গল্প), Part B (লজিক), Part C (অনুশীলন) এবং Part D (গেম কুইজ) এই ৪টি ভাগে সাজানো হয়েছে।",
       fAll: "সব ধাপ",
-      fLive: "লাইভ (৮)",
+      fLive: "লাইভ (১২)",
       searchPh: "টপিক খুঁজুন (BODMAS, x, সূত্র)...",
       expandAll: "সব খুলুন",
       collapseAll: "সব বন্ধ করুন",
@@ -373,7 +378,7 @@
     query: "",
     openChapters: { 1: true, 2: false, 3: false, 4: false },
     activeNum: -2,
-    featuredTopicId: "ch1-t2"
+    featuredTopicId: "ch1-t3"
   };
 
   function getLang() {

@@ -403,6 +403,7 @@
               '<li><a href="' + base + 'offline-batches/" data-i18n="nav.batches">Offline Batches</a></li>' +
               '<li><a href="' + base + 'notes/" data-i18n="funnel.chip.notes">Important Notes &amp; PYQ</a></li>' +
               '<li><a href="' + base + 'algebra-foundation/">Algebra Foundation (Class 5–8)</a></li>' +
+              '<li><a href="' + base + 'classes/">Class 1–10 Syllabus</a></li>' +
               '<li><a href="' + base + 'fees/" data-i18n="nav.fees">Fixed Fees</a></li>' +
               '<li><a href="' + base + 'location/" data-i18n="nav.location">Location &amp; Map</a></li>' +
               '<li><a href="' + base + 'reviews/" data-i18n="funnel.chip.reviews">Reviews &amp; Gallery</a></li>' +

@@ -50,11 +50,11 @@
   }
 
   function bnToEnDigits(s) {
-    return String(s || "").replace(/[০-৯]/g, function (d) { return String("০১২৩৪৫৬৭৮৯".indexOf(d)); });
+    return String(s || "").replace(/[0-9]/g, function (d) { return String("0123456789".indexOf(d)); });
   }
 
   function toBnDigits(s) {
-    return String(s || "").replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
+    return String(s || "").replace(/[0-9]/g, function (d) { return "0123456789"[d]; });
   }
 
   function normalizeSubj(s, cls) {
@@ -77,7 +77,7 @@
     return String(raw || "")
       .replace(/\(WBBSE[^)]*\)/gi, "")
       .replace(/Complete\s*Solved\s*(?:Workbook|Study\s*Guide)/i, "সমাধান গাইড")
-      .replace(/^(?:পর্ব|Part)\s*[0-9০-৯]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
+      .replace(/^(?:পর্ব|Part)\s*[0-90-9]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
       .replace(/^\([^)]{2,40}\)\s*[:：\-]?\s*/, "")
       .trim() || String(raw || "Study Item");
   }

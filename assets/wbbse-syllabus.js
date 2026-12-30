@@ -12,7 +12,7 @@
       subjects: [
         {
           id: "Amar Boi",
-          bookBn: "নবপল্লব (পার্ট ১–৩ · পূর্বনাম: আমার বই)",
+          bookBn: "নবপল্লব (পার্ট 1–3 · পূর্বনাম: আমার বই)",
           bookEn: "Nabapallab Part 1–3 (formerly Amar Boi) · Class 1",
           icon: "fa-solid fa-book-open",
           chapters: [
@@ -73,7 +73,7 @@
       subjects: [
         {
           id: "Amar Boi",
-          bookBn: "নবদিগন্ত (পার্ট ১–৩ · পূর্বনাম: আমার বই)",
+          bookBn: "নবদিগন্ত (পার্ট 1–3 · পূর্বনাম: আমার বই)",
           bookEn: "Nabadiganta Part 1–3 (formerly Amar Boi) · Class 2",
           icon: "fa-solid fa-book-open",
           chapters: [
@@ -417,19 +417,19 @@
           bookEn: "Wings-V (Official Support Book)",
           icon: "fa-solid fa-dove",
           chapters: [
-            [1, "Revision Lesson (পৃ. ১–১২)", "Activities 1–19 · Grammar & Reading"],
-            [2, "Lesson 1: Rakhi Bandhan & Tagore (পৃ. ১৩–৩০)", "Wh-Words, Subject-Predicate, Punctuation, Articles, Adverbs"],
-            [3, "Lesson 2: Trekking to Kedarkantak (পৃ. ৩১–৪২)", "Young Doctors' Expedition"],
-            [4, "Lesson 3: Handicrafts of Bankura (পৃ. ৪৩–৫৪)", "Terracotta Horse & Dokra Art"],
-            [5, "Lesson 4: A Visit to Kolkata Zoo (পৃ. ৫৫–৭০)", "Moumita's Educational Tour"],
-            [6, "Lesson 5: Akash's School Life (পৃ. ৭১–৯০)", "School, Friends & Daily Routine"],
-            [7, "Lesson 6: The Wise Rabbit & The Lion (পৃ. ৯১–১০২)", "Fable & Comprehension"],
-            [8, "Lesson 7: Independence Day (পৃ. ১০৩–১১৬)", "15th August Cultural Programme"],
-            [9, "Lesson 8: A Visit to Hazarduari (পৃ. ১১৭–১৩০)", "Murshidabad Heritage Tour"],
-            [10, "Lesson 9: Stories from the Mahabharata (পৃ. ১৩১–১৪৪)", "Indian Epic Tales"],
-            [11, "Lesson 10: 19th-Century Bengali Women (পৃ. ১৪৫–১৫৪)", "History & Social Reform"],
-            [12, "Lesson 11: Swapna Barman (পৃ. ১৫৫–১৬৪)", "Indian Heptathlete Biography"],
-            [13, "Lesson 12: Neil Armstrong (পৃ. ১৬৫–১৭৫)", "First Man on the Moon"]
+            [1, "Revision Lesson (পৃ. 1–12)", "Activities 1–19 · Grammar & Reading"],
+            [2, "Lesson 1: Rakhi Bandhan & Tagore (পৃ. 13–30)", "Wh-Words, Subject-Predicate, Punctuation, Articles, Adverbs"],
+            [3, "Lesson 2: Trekking to Kedarkantak (পৃ. 31–42)", "Young Doctors' Expedition"],
+            [4, "Lesson 3: Handicrafts of Bankura (পৃ. 43–54)", "Terracotta Horse & Dokra Art"],
+            [5, "Lesson 4: A Visit to Kolkata Zoo (পৃ. 55–70)", "Moumita's Educational Tour"],
+            [6, "Lesson 5: Akash's School Life (পৃ. 71–90)", "School, Friends & Daily Routine"],
+            [7, "Lesson 6: The Wise Rabbit & The Lion (পৃ. 91–102)", "Fable & Comprehension"],
+            [8, "Lesson 7: Independence Day (পৃ. 103–116)", "15th August Cultural Programme"],
+            [9, "Lesson 8: A Visit to Hazarduari (পৃ. 117–130)", "Murshidabad Heritage Tour"],
+            [10, "Lesson 9: Stories from the Mahabharata (পৃ. 131–144)", "Indian Epic Tales"],
+            [11, "Lesson 10: 19th-Century Bengali Women (পৃ. 145–154)", "History & Social Reform"],
+            [12, "Lesson 11: Swapna Barman (পৃ. 155–164)", "Indian Heptathlete Biography"],
+            [13, "Lesson 12: Neil Armstrong (পৃ. 165–175)", "First Man on the Moon"]
           ]
         },
         {
@@ -1210,7 +1210,7 @@
             [5, "বিকল্প চিন্তা ও উদ্যোগ: বৈশিষ্ট্য ও পর্যালোচনা", "Alternative Ideas & Initiatives"],
             [6, "বিশ শতকের ভারতে কৃষক, শ্রমিক ও বামপন্থী আন্দোলন", "Peasant, Working Class & Left Movements"],
             [7, "বিশ শতকের ভারতে নারী, ছাত্র ও প্রান্তিক জনগোষ্ঠীর আন্দোলন", "Women, Students & Marginal Movements"],
-            [8, "উত্তর-ঔপনিবেশিক ভারত (১৯৪৭–১৯৬৪)", "Post-Colonial India"]
+            [8, "উত্তর-ঔপনিবেশিক ভারত (1947–1964)", "Post-Colonial India"]
           ]
         },
         {
@@ -1232,14 +1232,14 @@
   };
 
   function bnToEnDigits(s) {
-    return String(s == null ? "" : s).replace(/[০-৯]/g, function (d) {
-      return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+    return String(s == null ? "" : s).replace(/[0-9]/g, function (d) {
+      return String("0123456789".indexOf(d));
     });
   }
 
   function toBnDigits(s) {
     return String(s == null ? "" : s).replace(/[0-9]/g, function (d) {
-      return "০১২৩৪৫৬৭৮৯"[d];
+      return "0123456789"[d];
     });
   }
 

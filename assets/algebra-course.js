@@ -69,7 +69,12 @@
           enTitle: "Plus-Minus Sign Rules",
           bnDesc: "যোগ-বিয়োগের সময় চিহ্ন কখন বদলায় আর গুণ-ভাগের সময় চিহ্ন কী হয় (এটা সবচেয়ে জরুরি)।",
           enDesc: "When signs change during addition/subtraction vs multiplication/division (most essential!).",
-          liveParts: {}
+          liveParts: {
+            a: { url: "./lessons/ch1-t2-part-a", slides: 10, titleBn: "প্লাস-মাইনাসের মজার গল্প", titleEn: "Story of Plus & Minus Rules", subBn: "মজার গল্প ও ভিজ্যুয়াল উদাহরণে চিহ্নের আসল রহস্য", subEn: "Intuitive visual stories behind sign rules" },
+            b: { url: "./lessons/ch1-t2-part-b", slides: 10, titleBn: "গভীর লজিক ও নিয়মের খেলা", titleEn: "Deep Logic of Sign Rules", subBn: "যোগ-বিয়োগ বনাম গুণ-ভাগের চিহ্নের আসল কারণ", subEn: "Why +/− and ×/÷ sign rules work differently" },
+            c: { url: "./lessons/ch1-t2-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Sign Practice Lab", subBn: "ধাপে ধাপে চিহ্ন মিলিয়ে প্র্যাকটিস ও সমাধান", subEn: "Step-by-step interactive sign-rule exercises" },
+            d: { url: "./lessons/ch1-t2-part-d", slides: 10, titleBn: "ফাইনাল গেম এরিনা ও কুইজ", titleEn: "Final Game Arena & Quiz", subBn: "মজার গেম, স্পিড রাউন্ড ও চূড়ান্ত চ্যালেঞ্জ", subEn: "Game-style quiz arena & final challenge" }
+          }
         },
         {
           id: "ch1-t3",
@@ -264,7 +269,7 @@
       labLeft: "← Smaller (Negative)",
       labRight: "Bigger (Positive) →",
       labNote: "Tap any number to compare with 0 ·",
-      featBadge: "LIVE NOW · CHAPTER 1 · TOPIC 1 COMPLETE",
+      featBadge: "LIVE NOW · CHAPTER 1 · TOPICS 1 & 2 COMPLETE",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "All 4 interactive HTML lessons (38 animated slides total) are live and free to practice right now on phone, tablet, laptop, or classroom TV.",
       progLabel: "Course Progress",
@@ -274,7 +279,7 @@
       sylTitle: "4 Chapters · 17 Topics · 68 Bite-Sized Parts",
       sylLead: "No topic is compressed or skipped. Every single topic unfolds across Part A (Story), Part B (Deep Logic), Part C (Hands-On Lab), and Part D (Game Quiz).",
       fAll: "All Chapters",
-      fLive: "Live Now (4)",
+      fLive: "Live Now (8)",
       searchPh: "Search topic (e.g. BODMAS, x, সূত্র)...",
       expandAll: "Expand All",
       collapseAll: "Collapse All",
@@ -322,7 +327,7 @@
       labLeft: "← ছোট (ঋণাত্মক)",
       labRight: "বড় (ধনাত্মক) →",
       labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ট্যাপ করো ·",
-      featBadge: "লাইভ আছে · ধাপ ১ · টপিক ১ সম্পূর্ণ",
+      featBadge: "লাইভ আছে · ধাপ ১ · টপিক ১ ও ২ সম্পূর্ণ",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট ৩৮টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।",
       progLabel: "কোর্স অগ্রগতি",
@@ -332,7 +337,7 @@
       sylTitle: "৪টি ধাপ · ১৭টি টপিক · ৬৮টি সহজ পার্ট",
       sylLead: "কোনো টপিক তাড়াহুড়ো করে ছোট করা হয়নি — প্রতিটি টপিককে Part A (গল্প), Part B (লজিক), Part C (অনুশীলন) এবং Part D (গেম কুইজ) এই ৪টি ভাগে সাজানো হয়েছে।",
       fAll: "সব ধাপ",
-      fLive: "লাইভ (৪)",
+      fLive: "লাইভ (৮)",
       searchPh: "টপিক খুঁজুন (BODMAS, x, সূত্র)...",
       expandAll: "সব খুলুন",
       collapseAll: "সব বন্ধ করুন",
@@ -367,7 +372,8 @@
     filter: "all",
     query: "",
     openChapters: { 1: true, 2: false, 3: false, 4: false },
-    activeNum: -2
+    activeNum: -2,
+    featuredTopicId: "ch1-t2"
   };
 
   function getLang() {
@@ -464,13 +470,56 @@
     }
   }
 
+  function getLiveTopics() {
+    const list = [];
+    SYLLABUS.forEach(function (ch) {
+      ch.topics.forEach(function (tp) {
+        if (tp.liveParts && Object.keys(tp.liveParts).length > 0) list.push(tp);
+      });
+    });
+    return list;
+  }
+
   function renderFeaturedTopic(lang) {
     const mount = document.getElementById("alg-featured-parts");
+    const tabsEl = document.getElementById("alg-feat-tabs");
+    const titleEl = document.getElementById("alg-feat-title");
+    const subEl = document.getElementById("alg-feat-sub");
     if (!mount) return;
     const c = UI_COPY[lang] || UI_COPY.en;
-    const topic1 = SYLLABUS[0].topics[0];
+    const liveTopics = getLiveTopics();
+    if (!liveTopics.length) return;
+
+    let active = liveTopics.find(function (tp) { return tp.id === state.featuredTopicId; }) || liveTopics[liveTopics.length - 1];
+    state.featuredTopicId = active.id;
+
+    if (tabsEl) {
+      tabsEl.innerHTML = liveTopics.map(function (tp) {
+        const isAct = tp.id === active.id;
+        const star = tp.priority ? " ★" : "";
+        const lbl = lang === "bn" ? tp.tNum + " " + tp.bnTitle + star : tp.tNum + " " + tp.enTitle + star;
+        return '<button type="button" class="alg-feat-tab' + (isAct ? " is-active" : "") + '" data-feat-topic="' + esc(tp.id) + '" aria-pressed="' + isAct + '">' + esc(lbl) + "</button>";
+      }).join("");
+    }
+
+    const slideSum = ["a", "b", "c", "d"].reduce(function (s, k) {
+      return s + ((active.liveParts[k] && active.liveParts[k].slides) || 0);
+    }, 0);
+
+    if (titleEl) {
+      titleEl.textContent = lang === "bn"
+        ? active.tNum + " · " + active.bnTitle + (active.priority ? " (সবচেয়ে জরুরি)" : "")
+        : active.bnTitle + " (" + active.enTitle + ")";
+    }
+    if (subEl) {
+      subEl.textContent = lang === "bn"
+        ? "এই টপিকের ৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট " + slideSum + "টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।"
+        : "All 4 interactive HTML lessons (" + slideSum + " animated slides in this topic) are live and free to practice right now on phone, tablet, laptop, or TV.";
+    }
+
     mount.innerHTML = ["a", "b", "c", "d"].map(function (k) {
-      const p = topic1.liveParts[k];
+      const p = active.liveParts[k];
+      if (!p) return "";
       return (
         '<a class="alg-launch-tile is-' + k + '" href="' + esc(p.url) + '">' +
           '<div>' +
@@ -519,6 +568,8 @@
     const progFill = document.getElementById("alg-prog-fill");
     if (progCount) progCount.textContent = stats.liveParts + " / " + stats.totalParts + " " + c.progUnit;
     if (progFill) progFill.style.width = ((stats.liveParts / stats.totalParts) * 100).toFixed(2) + "%";
+    const slidesMetric = document.getElementById("alg-live-slides-count");
+    if (slidesMetric) slidesMetric.textContent = String(stats.liveSlides);
 
     const html = SYLLABUS.map(function (ch) {
       if (state.filter.startsWith("ch") && state.filter !== "ch" + ch.num) return "";
@@ -624,6 +675,13 @@
 
   function wireEvents() {
     document.addEventListener("click", function (ev) {
+      const ftBtn = ev.target.closest("[data-feat-topic]");
+      if (ftBtn) {
+        state.featuredTopicId = ftBtn.getAttribute("data-feat-topic");
+        renderFeaturedTopic(getLang());
+        return;
+      }
+
       const nlBtn = ev.target.closest("[data-nl-val]");
       if (nlBtn) {
         state.activeNum = Number(nlBtn.getAttribute("data-nl-val"));

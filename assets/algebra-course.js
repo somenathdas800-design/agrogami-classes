@@ -122,7 +122,12 @@
           enTitle: "Reading Expressions",
           bnDesc: "পদ (Term), সহগ (Coefficient) এবং ঘাত বা পাওয়ার (Power) কাকে বলে।",
           enDesc: "Clearly identify Term, Coefficient, and Power in any expression.",
-          liveParts: {}
+          liveParts: {
+            a: { url: "./lessons/ch2-t1-part-a", slides: 10, titleBn: "বীজগাণিতিক রাশিমালার ট্রেন!", titleEn: "The Algebraic Expression Train!", subBn: "মজার ট্রেনের উদাহরণে পদ, সহগ ও ঘাতের পরিচয়", subEn: "Intuitive train story for terms, coefficients & powers" },
+            b: { url: "./lessons/ch2-t1-part-b", slides: 10, titleBn: "গভীর লজিক, মাত্রা ও ৫টি ভুল", titleEn: "Deep Logic, Degree & 5 Mistakes", subBn: "রাশির মাত্রা (Degree) ও সাধারণ ভুল এড়ানোর নিয়ম", subEn: "Master degree rules & avoid 5 common errors" },
+            c: { url: "./lessons/ch2-t1-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Expression Lab", subBn: "পদ, সহগ ও পাওয়ার আলাদা করার মজার অনুশীলন", subEn: "Interactive lab dissecting terms, coeff & powers" },
+            d: { url: "./lessons/ch2-t1-part-d", slides: 10, titleBn: "রাশিমালা চেনার মহাযুদ্ধ!", titleEn: "Expression Mastery Quiz Arena!", subBn: "মজার কুইজ গেম ও ফাইনাল চ্যালেঞ্জে যাচাই", subEn: "Game-style quiz battle & final mastery check" }
+          }
         },
         {
           id: "ch2-t2",
@@ -279,7 +284,7 @@
       labLeft: "← Smaller (Negative)",
       labRight: "Bigger (Positive) →",
       labNote: "Tap any number to compare with 0 ·",
-      featBadge: "CHAPTER 1 COMPLETE · ALL 16 PARTS LIVE",
+      featBadge: "CH 1 COMPLETE · CH 2 NOW LIVE · 20 PARTS",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "All 4 interactive HTML lessons (38 animated slides total) are live and free to practice right now on phone, tablet, laptop, or classroom TV.",
       progLabel: "Course Progress",
@@ -289,7 +294,7 @@
       sylTitle: "4 Chapters · 17 Topics · 68 Bite-Sized Parts",
       sylLead: "No topic is compressed or skipped. Every single topic unfolds across Part A (Story), Part B (Deep Logic), Part C (Hands-On Lab), and Part D (Game Quiz).",
       fAll: "All Chapters",
-      fLive: "Live Now (16)",
+      fLive: "Live Now (20)",
       searchPh: "Search topic (e.g. BODMAS, x, সূত্র)...",
       expandAll: "Expand All",
       collapseAll: "Collapse All",
@@ -338,7 +343,7 @@
       labLeft: "← ছোট (ঋণাত্মক)",
       labRight: "বড় (ধনাত্মক) →",
       labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ট্যাপ করো ·",
-      featBadge: "ধাপ ১ সম্পূর্ণ · ১৬টি পার্টই লাইভ",
+      featBadge: "ধাপ ১ সম্পূর্ণ · ধাপ ২ শুরু · ২০টি পার্ট লাইভ",
       featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
       featSub: "৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট ৩৮টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।",
       progLabel: "কোর্স অগ্রগতি",
@@ -348,7 +353,7 @@
       sylTitle: "৪টি ধাপ · ১৭টি টপিক · ৬৮টি সহজ পার্ট",
       sylLead: "কোনো টপিক তাড়াহুড়ো করে ছোট করা হয়নি — প্রতিটি টপিককে Part A (গল্প), Part B (লজিক), Part C (অনুশীলন) এবং Part D (গেম কুইজ) এই ৪টি ভাগে সাজানো হয়েছে।",
       fAll: "সব ধাপ",
-      fLive: "লাইভ (১৬)",
+      fLive: "লাইভ (২০)",
       searchPh: "টপিক খুঁজুন (BODMAS, x, সূত্র)...",
       expandAll: "সব খুলুন",
       collapseAll: "সব বন্ধ করুন",
@@ -383,9 +388,9 @@
   let state = {
     filter: "all",
     query: "",
-    openChapters: { 1: true, 2: false, 3: false, 4: false },
+    openChapters: { 1: true, 2: true, 3: false, 4: false },
     activeNum: -2,
-    featuredTopicId: "ch1-t4"
+    featuredTopicId: "ch2-t1"
   };
 
   function getLang() {
@@ -509,8 +514,8 @@
       tabsEl.innerHTML = liveTopics.map(function (tp) {
         const isAct = tp.id === active.id;
         const star = tp.priority ? " ★" : "";
-        const shortEn = { "ch1-t1": "Number Line", "ch1-t2": "Sign Rules", "ch1-t3": "BODMAS", "ch1-t4": "Variables & Constants" }[tp.id] || tp.enTitle;
-        const shortBn = { "ch1-t1": "সংখ্যারেখা", "ch1-t2": "প্লাস-মাইনাস", "ch1-t3": "BODMAS", "ch1-t4": "চলরাশি ও ধ্রুবক" }[tp.id] || tp.bnTitle;
+        const shortEn = { "ch1-t1": "Number Line", "ch1-t2": "Sign Rules", "ch1-t3": "BODMAS", "ch1-t4": "Variables", "ch2-t1": "Expressions" }[tp.id] || tp.enTitle;
+        const shortBn = { "ch1-t1": "সংখ্যারেখা", "ch1-t2": "প্লাস-মাইনাস", "ch1-t3": "BODMAS", "ch1-t4": "চলরাশি", "ch2-t1": "রাশিমালা" }[tp.id] || tp.bnTitle;
         const lbl = lang === "bn" ? tp.tNum + " " + shortBn + star : tp.tNum + " " + shortEn + star;
         return '<button type="button" class="alg-feat-tab' + (isAct ? " is-active" : "") + '" data-feat-topic="' + esc(tp.id) + '" aria-pressed="' + isAct + '">' + esc(lbl) + "</button>";
       }).join("");

@@ -168,7 +168,10 @@
     } catch {}
   }
 
-  async function sbSignUp(email, password, fullName) {
+  async function sbSignUp(email, password, fullName, gender) {
+    const meta = {};
+    if (fullName) meta.full_name = fullName;
+    if (gender === "male" || gender === "female") meta.gender = gender;
     const res = await fetch(CFG.SUPABASE_URL + "/auth/v1/signup", {
       method: "POST",
       headers: {
@@ -178,7 +181,7 @@
       body: JSON.stringify({
         email: email,
         password: password,
-        data: fullName ? { full_name: fullName } : {}
+        data: meta
       })
     });
     const data = await res.json();
@@ -226,22 +229,127 @@
     }
   }
 
+  const GENDER_KEY_PREFIX = "ttl_profile_gender_v1_";
+
+  function getUserGender(s) {
+    const sess = s !== undefined ? s : readSession();
+    if (!sess || !sess.user) return "";
+    const metaG = sess.user.user_metadata && sess.user.user_metadata.gender;
+    if (metaG === "male" || metaG === "female") return metaG;
+    try {
+      const uid = sess.user.id || sess.user.email || "me";
+      const local = localStorage.getItem(GENDER_KEY_PREFIX + uid);
+      if (local === "male" || local === "female") return local;
+    } catch {}
+    return "";
+  }
+
+  function getUserDisplayName(s) {
+    const sess = s !== undefined ? s : readSession();
+    if (!sess || !sess.user) return "";
+    const metaName = sess.user.user_metadata && sess.user.user_metadata.full_name;
+    if (metaName && String(metaName).trim()) return String(metaName).trim();
+    if (sess.user.email) return sess.user.email.split("@")[0];
+    return "Student";
+  }
+
+  function avatarImgSrc(gender, base) {
+    if (gender === "male") return base + "images/avatar-male.jpg";
+    if (gender === "female") return base + "images/avatar-female.jpg";
+    return "";
+  }
+
+  async function saveUserGender(gender) {
+    const g = (gender === "male" || gender === "female") ? gender : "";
+    const s = readRawSession();
+    if (!s || !s.user) return g;
+    const uid = s.user.id || s.user.email || "me";
+    try {
+      if (g) localStorage.setItem(GENDER_KEY_PREFIX + uid, g);
+      else localStorage.removeItem(GENDER_KEY_PREFIX + uid);
+    } catch {}
+    s.user.user_metadata = Object.assign({}, s.user.user_metadata || {}, { gender: g });
+    saveSession(s);
+    syncAuthButtons();
+    try {
+      const fresh = await ensureFreshSession();
+      if (fresh && fresh.access_token) {
+        await fetch(CFG.SUPABASE_URL + "/auth/v1/user", {
+          method: "PUT",
+          headers: authHeaders({ "Content-Type": "application/json" }, fresh),
+          body: JSON.stringify({ data: { gender: g } })
+        });
+      }
+    } catch {}
+    return g;
+  }
+
   function syncAuthButtons() {
     const s = readSession();
+    const signedIn = Boolean(s && s.user);
     const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
     const isTeacher = Boolean(s && s.isTeacher);
-    const label = s && s.user
-      ? (isTeacher ? (isBn ? "অ্যাডমিন" : "Admin") : (s.user.email ? s.user.email.split("@")[0].slice(0, 12) : (isBn ? "অ্যাকাউন্ট" : "Account")))
+    const base = basePath();
+    const gender = signedIn ? getUserGender(s) : "";
+    const avSrc = avatarImgSrc(gender, base);
+    const dispName = signedIn ? getUserDisplayName(s) : "";
+    const shortLabel = signedIn
+      ? (isTeacher ? (isBn ? "অ্যাডমিন" : "Admin") : dispName.slice(0, 12))
       : (isBn ? "লগইন" : "Login");
+
     document.querySelectorAll("[data-auth-nav-btn]").forEach(function (btn) {
-      btn.innerHTML = s && s.user
-        ? (isTeacher ? '<i class="fa-solid fa-shield-halved"></i> <span>' + esc(label) + '</span>' : '<i class="fa-solid fa-circle-user"></i> <span>' + esc(label) + '</span>')
-        : '<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">' + esc(label) + '</span>';
-      btn.classList.toggle("is-signed-in", Boolean(s && s.user));
+      if (signedIn) {
+        const iconHtml = avSrc
+          ? '<img class="ttl-nav-mini-avatar" src="' + esc(avSrc) + '" alt="">'
+          : (isTeacher ? '<i class="fa-solid fa-shield-halved"></i>' : '<i class="fa-solid fa-circle-user"></i>');
+        btn.innerHTML = iconHtml + ' <span>' + esc(shortLabel) + '</span>';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">' + esc(shortLabel) + '</span>';
+      }
+      btn.classList.toggle("is-signed-in", signedIn);
       btn.classList.toggle("is-teacher", isTeacher);
+    });
+
+    // Strictly hide Login/Sign Up rows & guest-only links when signed in
+    document.querySelectorAll(".ttl-mobile-auth-row, [data-guest-only]").forEach(function (el) {
+      el.hidden = signedIn;
+    });
+    document.querySelectorAll(".ttl-mobile-profile-card, [data-auth-only]").forEach(function (el) {
+      el.hidden = !signedIn;
     });
     document.querySelectorAll("[data-teacher-only]").forEach(function (el) {
       el.hidden = !isTeacher;
+    });
+
+    // Sync mobile profile card content
+    const mpCard = document.getElementById("ttl-mobile-profile-card");
+    if (mpCard && signedIn) {
+      const mpAv = mpCard.querySelector("[data-mp-avatar]");
+      const mpName = mpCard.querySelector("[data-mp-name]");
+      const mpRole = mpCard.querySelector("[data-mp-role]");
+      const mpProfTxt = mpCard.querySelector("[data-mp-profile-txt]");
+      const mpOutTxt = mpCard.querySelector("[data-mp-logout-txt]");
+      if (mpAv) {
+        mpAv.innerHTML = avSrc
+          ? '<img src="' + esc(avSrc) + '" alt="' + esc(dispName) + '">'
+          : '<i class="fa-solid fa-circle-user"></i>';
+      }
+      if (mpName) mpName.textContent = dispName;
+      if (mpRole) mpRole.textContent = isTeacher ? (isBn ? "✓ ভেরিফায়েড টিচার / অ্যাডমিন" : "✓ Verified Teacher · Admin") : (isBn ? "স্টুডেন্ট অ্যাকাউন্ট" : "Student Account");
+      if (mpProfTxt) mpProfTxt.textContent = isBn ? "আমার প্রোফাইল" : "My Profile";
+      if (mpOutTxt) mpOutTxt.textContent = isBn ? "লগ আউট" : "Log Out";
+    }
+
+    // Sync homepage hero & 3-door portal CTA labels when signed in
+    document.querySelectorAll("[data-portal-cta]").forEach(function (btn) {
+      btn.innerHTML = signedIn
+        ? '<i class="fa-solid fa-circle-user"></i> <span>' + (isBn ? "আমার প্রোফাইল" : "My Profile") + '</span>'
+        : '<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="hero.ctaPortal">' + (isBn ? "স্টুডেন্ট পোর্টাল" : "Student Portal") + '</span>';
+    });
+    document.querySelectorAll("[data-portal-door-cta]").forEach(function (el) {
+      el.textContent = signedIn
+        ? (isBn ? "প্রোফাইল খুলুন" : "Open Profile")
+        : (isBn ? "লগইন" : "Sign In");
     });
   }
 
@@ -347,9 +455,19 @@
         '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">' +
           '<div class="ttl-mobile-lang">' + langToggleHtml + '</div>' +
           linksHtml +
-          '<div class="ttl-mobile-auth-row">' +
+          '<div class="ttl-mobile-auth-row" data-guest-only>' +
             '<button type="button" class="btn btn-outline btn-sm" data-open-auth="login"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav.login">Login</span></button>' +
             '<button type="button" class="btn btn-brand btn-sm" data-open-auth="signup"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav.signup">Sign Up</span></button>' +
+          '</div>' +
+          '<div class="ttl-mobile-profile-card" id="ttl-mobile-profile-card" hidden>' +
+            '<div class="ttl-mp-head">' +
+              '<div class="ttl-mp-avatar" data-mp-avatar><i class="fa-solid fa-circle-user"></i></div>' +
+              '<div class="ttl-mp-info"><strong data-mp-name>Account</strong><small data-mp-role>Student Account</small></div>' +
+            '</div>' +
+            '<div class="ttl-mp-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-open-auth="profile"><i class="fa-solid fa-id-badge"></i> <span data-mp-profile-txt>My Profile</span></button>' +
+              '<button type="button" class="btn btn-brand btn-sm" data-quick-logout><i class="fa-solid fa-right-from-bracket"></i> <span data-mp-logout-txt>Log Out</span></button>' +
+            '</div>' +
           '</div>' +
           '<a class="btn btn-primary btn-block" href="' + base + 'teacher-admin/" data-teacher-only hidden style="margin-top:8px;"><i class="fa-solid fa-shield-halved"></i> Teacher Admin Panel</a>' +
           '<button type="button" class="btn btn-outline btn-block mobile-cta" data-open-app><i class="fa-solid fa-download"></i> <span data-i18n="nav.downloadApp">Download App</span></button>' +
@@ -840,14 +958,37 @@
               '<div class="field"><label for="auth-signup-name" data-i18n="auth.nameLabel">Full Name *</label><input id="auth-signup-name" type="text" required placeholder="e.g. Riya Das"></div>' +
               '<div class="field"><label for="auth-signup-email" data-i18n="auth.emailLabel">Email *</label><input id="auth-signup-email" type="email" required placeholder="student@example.com"></div>' +
               '<div class="field"><label for="auth-signup-pass" data-i18n="auth.passMinLabel">Password (min 6 chars) *</label><input id="auth-signup-pass" type="password" required minlength="6" placeholder="Create password"></div>' +
+              '<div class="ttl-gender-block">' +
+                '<span class="ttl-gender-lbl" id="auth-signup-gender-lbl">Choose Avatar / Gender (optional)</span>' +
+                '<div class="ttl-gender-grid">' +
+                  '<button type="button" class="ttl-gender-btn" data-signup-gender="male"><img src="' + base + 'images/avatar-male.jpg" alt=""> <span>Male / ছেলে</span></button>' +
+                  '<button type="button" class="ttl-gender-btn" data-signup-gender="female"><img src="' + base + 'images/avatar-female.jpg" alt=""> <span>Female / মেয়ে</span></button>' +
+                '</div>' +
+              '</div>' +
               '<div id="auth-signup-msg" class="form-msg" hidden></div>' +
               '<button type="submit" class="btn btn-primary btn-block" id="auth-signup-submit"><i class="fa-solid fa-user-plus"></i> <span data-i18n="auth.signupBtn">Create Free Account</span></button>' +
             '</form>' +
           '</div>' +
           '<div id="auth-user-view" hidden>' +
-            '<div class="ttl-account-card">' +
-              '<div class="ttl-account-avatar"><i class="fa-solid fa-circle-user"></i></div>' +
-              '<div><strong id="auth-user-email">student@example.com</strong><small data-i18n="auth.signedInNote">Signed in — unlocked notes refresh automatically.</small></div>' +
+            '<div class="ttl-profile-hero">' +
+              '<div class="ttl-avatar-stage">' +
+                '<div class="ttl-avatar-ring" aria-hidden="true"></div>' +
+                '<div class="ttl-avatar-core" id="auth-avatar-core"><i class="fa-solid fa-circle-user"></i></div>' +
+                '<span class="ttl-avatar-spark s1" aria-hidden="true"></span>' +
+                '<span class="ttl-avatar-spark s2" aria-hidden="true"></span>' +
+                '<span class="ttl-avatar-spark s3" aria-hidden="true"></span>' +
+              '</div>' +
+              '<h4 class="ttl-profile-name" id="auth-user-name">Account</h4>' +
+              '<p class="ttl-profile-email" id="auth-user-email">student@example.com</p>' +
+              '<span class="ttl-profile-role" id="auth-user-role">Student Account</span>' +
+            '</div>' +
+            '<div class="ttl-gender-block">' +
+              '<span class="ttl-gender-lbl" id="auth-profile-gender-lbl">Choose Profile Avatar (Male / Female)</span>' +
+              '<div class="ttl-gender-grid">' +
+                '<button type="button" class="ttl-gender-btn" data-profile-gender="male" aria-pressed="false"><img src="' + base + 'images/avatar-male.jpg" alt=""> <span>Male / ছেলে</span></button>' +
+                '<button type="button" class="ttl-gender-btn" data-profile-gender="female" aria-pressed="false"><img src="' + base + 'images/avatar-female.jpg" alt=""> <span>Female / মেয়ে</span></button>' +
+              '</div>' +
+              '<div class="ttl-gender-msg" id="auth-gender-msg"></div>' +
             '</div>' +
             '<div class="ttl-account-actions">' +
               '<a class="ttl-btn-mint" href="' + base + 'teacher-admin/" data-teacher-only hidden><i class="fa-solid fa-shield-halved"></i> <span>Open Teacher Admin Panel</span></a>' +
@@ -882,13 +1023,54 @@
       signupMsg.hidden = true;
     }
 
+    let signupGender = "";
+    const userNameEl = document.getElementById("auth-user-name");
+    const userRoleEl = document.getElementById("auth-user-role");
+    const avatarCoreEl = document.getElementById("auth-avatar-core");
+    const genderMsgEl = document.getElementById("auth-gender-msg");
+    const modalTitleEl = document.getElementById("auth-modal-title");
+    const modalSubEl = document.getElementById("auth-modal-sub");
+
+    function renderProfileView(s, animatePop) {
+      const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+      const gender = getUserGender(s);
+      const dispName = getUserDisplayName(s);
+      const src = avatarImgSrc(gender, base);
+      if (modalTitleEl) modalTitleEl.textContent = isBn ? "আমার প্রোফাইল" : "My Profile";
+      if (modalSubEl) modalSubEl.textContent = isBn ? "আপনার অবতার, অ্যাকাউন্ট ও দ্রুত অ্যাক্সেস ম্যানেজ করুন।" : "Manage your avatar, account & quick access.";
+      if (userNameEl) userNameEl.textContent = dispName;
+      if (userEmailEl) userEmailEl.textContent = (s.user && s.user.email) || "";
+      if (userRoleEl) userRoleEl.textContent = s.isTeacher ? (isBn ? "✓ ভেরিফায়েড টিচার / অ্যাডমিন" : "✓ Verified Teacher · Admin") : (isBn ? "স্টুডেন্ট অ্যাকাউন্ট" : "Student Account");
+      if (avatarCoreEl) {
+        avatarCoreEl.innerHTML = src
+          ? '<img src="' + esc(src) + '" alt="' + esc(dispName) + '">'
+          : '<i class="fa-solid fa-circle-user"></i>';
+        if (animatePop) {
+          avatarCoreEl.classList.remove("is-pop");
+          void avatarCoreEl.offsetWidth;
+          avatarCoreEl.classList.add("is-pop");
+        }
+      }
+      modal.querySelectorAll("[data-profile-gender]").forEach(function (btn) {
+        const active = btn.getAttribute("data-profile-gender") === gender;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      const lbl = document.getElementById("auth-profile-gender-lbl");
+      if (lbl) lbl.textContent = isBn ? "প্রোফাইল অবতার নির্বাচন করুন (Male / Female)" : "Choose Profile Avatar (Male / Female)";
+    }
+
     function openAuthModal(mode) {
       const s = readSession();
+      const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+      if (genderMsgEl) genderMsgEl.textContent = "";
       if (s && s.user) {
         guestView.hidden = true;
         userView.hidden = false;
-        userEmailEl.textContent = s.user.email || "Account";
+        renderProfileView(s, false);
       } else {
+        if (modalTitleEl) modalTitleEl.textContent = isBn ? "স্টুডেন্ট ও টিচার পোর্টাল" : "Student & Teacher Portal";
+        if (modalSubEl) modalSubEl.textContent = isBn ? "নোটস ও অধ্যায় আনলক করতে লগইন বা অ্যাকাউন্ট খুলুন।" : "Sign in or create a free account to access your notes & chapters.";
         guestView.hidden = false;
         userView.hidden = true;
         setTab(mode === "signup" ? "signup" : "login");
@@ -896,6 +1078,27 @@
       modal.hidden = false;
       document.body.style.overflow = "hidden";
     }
+
+    modal.querySelectorAll("[data-signup-gender]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const g = btn.getAttribute("data-signup-gender");
+        signupGender = signupGender === g ? "" : g;
+        modal.querySelectorAll("[data-signup-gender]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-signup-gender") === signupGender);
+        });
+      });
+    });
+
+    modal.querySelectorAll("[data-profile-gender]").forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        const g = btn.getAttribute("data-profile-gender");
+        const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+        await saveUserGender(g);
+        const cur = readSession();
+        if (cur && cur.user) renderProfileView(cur, true);
+        if (genderMsgEl) genderMsgEl.textContent = isBn ? "✓ অবতার আপডেট হয়েছে!" : "✓ Avatar updated!";
+      });
+    });
 
     function closeAuthModal() {
       modal.hidden = true;
@@ -956,7 +1159,7 @@
       btn.disabled = true;
       signupMsg.hidden = true;
       try {
-        const res = await sbSignUp(email, pass, name);
+        const res = await sbSignUp(email, pass, name, signupGender);
         signupMsg.hidden = false;
         signupMsg.className = "form-msg ok";
         if (res.needsConfirm) {
@@ -983,6 +1186,12 @@
     });
 
     document.addEventListener("click", function (ev) {
+      const qOut = ev.target.closest("[data-quick-logout]");
+      if (qOut) {
+        ev.preventDefault();
+        sbSignOut();
+        return;
+      }
       const trigger = ev.target.closest("[data-open-auth]");
       if (trigger) {
         ev.preventDefault();
@@ -992,6 +1201,8 @@
 
     window.addEventListener("ttl:langchange", function () {
       syncAuthButtons();
+      const s = readSession();
+      if (!modal.hidden && s && s.user) renderProfileView(s, false);
     });
   }
 

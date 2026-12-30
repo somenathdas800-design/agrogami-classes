@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./assets/home-stage.css?v=20261228r17">
   <link rel="stylesheet" href="./assets/theme-zebeyond.css?v=20261228r17">
   <link rel="stylesheet" href="./assets/premium-home.css?v=20261228r17">
-  <link rel="stylesheet" href="./assets/cinema-stage.css?v=20261228r17">
+  <link rel="stylesheet" href="./assets/cinema-stage.css?v=20261230auth1">
   <link rel="stylesheet" href="./assets/bento-courses.css?v=20261228r17">
   <link rel="stylesheet" href="./assets/grow-with-us.css?v=20261228r17">
   <!-- ttl-seo-start -->
@@ -65,7 +65,7 @@
             <button type="button" class="ttl-btn-mint" data-open-lead data-lead-mode="Offline">
               <i class="fa-solid fa-graduation-cap"></i> <span data-i18n="hero.ctaOffline">Begin Admission</span>
             </button>
-            <button type="button" class="ttl-btn-glass" data-open-auth="login">
+            <button type="button" class="ttl-btn-glass" data-open-auth="login" data-portal-cta>
               <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="hero.ctaPortal">Student Portal</span>
             </button>
           </div>
@@ -79,8 +79,8 @@
           <div class="ttl-hero-auth-row">
             <span data-i18n="hero.haveAccount">Explore before you enroll:</span>
             <a class="ttl-hero-auth-link" href="./notes/" data-i18n="hero.ctaFree">Preview Chapter 1 Free</a>
-            <span aria-hidden="true">·</span>
-            <button type="button" class="ttl-hero-auth-link" data-open-auth="signup" data-i18n="hero.createAcc">Create Student Account</button>
+            <span aria-hidden="true" data-guest-only>·</span>
+            <button type="button" class="ttl-hero-auth-link" data-open-auth="signup" data-guest-only data-i18n="hero.createAcc">Create Student Account</button>
           </div>
         </div>
 
@@ -139,7 +139,7 @@
             <strong data-i18n="door.pt.t">Student &amp; Faculty Portal</strong>
             <span data-i18n="door.pt.s">Access notes, PYQs, assessments &amp; dashboard</span>
           </div>
-          <span class="ttl-door-go"><span data-i18n="door.pt.cta">Sign In</span> <i class="fa-solid fa-arrow-right"></i></span>
+          <span class="ttl-door-go"><span data-portal-door-cta data-i18n="door.pt.cta">Sign In</span> <i class="fa-solid fa-arrow-right"></i></span>
         </button>
       </div>
     </div>
@@ -801,7 +801,7 @@
 
   <script src="./assets/config.js?v=20261228r17"></script>
   <script src="./assets/i18n.js?v=20261230ennum1"></script>
-  <script src="./assets/app.js?v=20261230ennum1"></script>
+  <script src="./assets/app.js?v=20261230auth1"></script>
   <script src="./assets/editorial.js?v=20261228r17"></script>
   <script src="./assets/home-stage.js?v=20261228r17"></script>
   <script src="./assets/premium-slider.js?v=20261228r17"></script>

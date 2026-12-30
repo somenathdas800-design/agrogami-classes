@@ -1226,9 +1226,251 @@ body.lang-bn {
   font-size: 12.5px;
   margin-top: 2px;
 }
+.ttl-mobile-auth-row[hidden],
+.ttl-mobile-profile-card[hidden],
+[data-guest-only][hidden],
+[data-auth-only][hidden] {
+  display: none !important;
+}
+
+.ttl-mobile-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  margin: 10px 0 6px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(8, 223, 156, 0.14) 0%, rgba(11, 46, 34, 0.55) 100%);
+  border: 1px solid rgba(8, 223, 156, 0.34);
+}
+.ttl-mp-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.ttl-mp-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #08df9c;
+  background: #0b2e22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #08df9c;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(8, 223, 156, 0.18);
+}
+.ttl-mp-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ttl-mp-info {
+  min-width: 0;
+  flex: 1;
+}
+.ttl-mp-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ttl-mp-info small {
+  display: block;
+  font-size: 11.5px;
+  color: #8af0cc;
+  font-weight: 600;
+}
+.ttl-mp-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ttl-nav-mini-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #08df9c;
+  flex-shrink: 0;
+}
+
+/* Profile Modal Animated Male/Female Avatar Orb */
+.ttl-profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 12px 14px;
+  border-radius: 20px;
+  background: radial-gradient(75% 75% at 50% 25%, rgba(8, 223, 156, 0.18), rgba(7, 25, 18, 0.65));
+  border: 1px solid rgba(8, 223, 156, 0.28);
+  margin-bottom: 14px;
+}
+.ttl-avatar-stage {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.ttl-avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 0deg, #08df9c, #18d770, #59b99b, rgba(8, 223, 156, 0.15), #08df9c);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  animation: ttlAvatarSpin 6s linear infinite;
+}
+.ttl-avatar-core {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0b2e22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #08df9c;
+  font-size: 40px;
+  box-shadow: 0 12px 30px -10px rgba(8, 223, 156, 0.42);
+  animation: ttlAvatarFloat 3.4s ease-in-out infinite;
+}
+.ttl-avatar-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ttl-avatar-core.is-pop {
+  animation: ttlAvatarPop 0.36s cubic-bezier(0.22, 1.35, 0.42, 1), ttlAvatarFloat 3.4s ease-in-out 0.36s infinite;
+}
+.ttl-avatar-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #08df9c;
+  box-shadow: 0 0 10px rgba(8, 223, 156, 0.9);
+  pointer-events: none;
+  animation: ttlSparkPulse 2.4s ease-in-out infinite;
+}
+.ttl-avatar-spark.s1 { top: 4px; right: 12px; animation-delay: 0s; }
+.ttl-avatar-spark.s2 { bottom: 10px; left: 6px; width: 5px; height: 5px; background: #9be8cd; animation-delay: 0.8s; }
+.ttl-avatar-spark.s3 { top: 32px; left: -2px; width: 4px; height: 4px; background: #18d770; animation-delay: 1.5s; }
+@keyframes ttlAvatarSpin { to { transform: rotate(360deg); } }
+@keyframes ttlAvatarFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes ttlAvatarPop {
+  0% { transform: scale(0.84); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes ttlSparkPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.ttl-profile-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.ttl-profile-email {
+  margin: 2px 0 6px;
+  font-size: 12.5px;
+  color: #a9c7bc;
+  word-break: break-all;
+}
+.ttl-profile-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: rgba(8, 223, 156, 0.16);
+  border: 1px solid rgba(8, 223, 156, 0.38);
+  color: #6df5c8;
+}
+
+/* Gender / Avatar Selector */
+.ttl-gender-block {
+  margin-bottom: 14px;
+}
+.ttl-gender-lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c2dbd1;
+  margin-bottom: 7px;
+}
+.ttl-gender-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ttl-gender-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(161, 184, 178, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dcebe5;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+}
+.ttl-gender-btn:hover {
+  border-color: rgba(8, 223, 156, 0.5);
+  background: rgba(8, 223, 156, 0.1);
+}
+.ttl-gender-btn.is-active {
+  border-color: #08df9c;
+  background: rgba(8, 223, 156, 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 223, 156, 0.16);
+}
+.ttl-gender-btn img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(8, 223, 156, 0.45);
+  flex-shrink: 0;
+}
+.ttl-gender-msg {
+  font-size: 11.5px;
+  color: #6df5c8;
+  margin-top: 6px;
+  text-align: center;
+  min-height: 16px;
+}
+
 .ttl-account-actions {
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 .ttl-account-actions .ttl-btn-mint,
 .ttl-account-actions .ttl-btn-glass {
@@ -1238,5 +1480,9 @@ body.lang-bn {
 @media (max-width: 1024px) {
   .site-header .nav-actions .ttl-login-btn { display: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .ttl-avatar-ring, .ttl-avatar-core, .ttl-avatar-spark { animation: none !important; }
+}
+
 
 

@@ -23,7 +23,7 @@
       topicBn: "মহাবিশ্ব · সৌরজগৎ",
       formula: "F = G·m₁m₂ / r²",
       caption: "Earth orbits the Sun every 365.25 days while the Moon circles Earth every 27.3 days.",
-      captionBn: "পৃথিবী ৩৬৫.২৫ দিনে সূর্যকে ও চাঁদ ২৭.৩ দিনে পৃথিবীকে প্রদক্ষিণ করে।"
+      captionBn: "পৃথিবী 365.25 দিনে সূর্যকে ও চাঁদ 27.3 দিনে পৃথিবীকে প্রদক্ষিণ করে।"
     },
     {
       icon: "fa-solid fa-dna",
@@ -36,10 +36,10 @@
     {
       icon: "fa-solid fa-person-walking",
       topic: "Evolution · 360° Particle Morph",
-      topicBn: "বিবর্তন · ৩৬০° থ্রিডি মডেল",
+      topicBn: "বিবর্তন · 360° থ্রিডি মডেল",
       formula: "450 cc → 1350 cc",
       caption: "Watch 3D particles swirl as the 360° camera orbits from early primates to modern humans.",
-      captionBn: "আদি প্রাইমেট থেকে আধুনিক মানুষ — ৩৬০° ক্যামেরায় বিবর্তনের ধাপ।"
+      captionBn: "আদি প্রাইমেট থেকে আধুনিক মানুষ — 360° ক্যামেরায় বিবর্তনের ধাপ।"
     },
     {
       icon: "fa-solid fa-shapes",
@@ -47,7 +47,7 @@
       topicBn: "গণিত · জ্যামিতি ও পরিমিতি",
       formula: "a² + b² = c²  ·  V = ⅓πr²h",
       caption: "Watch right-triangle squares and 3D cone geometry draw themselves step by step.",
-      captionBn: "পিথাগোরাসের প্রমাণ এবং শঙ্কুর ৩ডি গঠন ধাপে ধাপে দেখে শিখুন।"
+      captionBn: "পিথাগোরাসের প্রমাণ এবং শঙ্কুর 3ডি গঠন ধাপে ধাপে দেখে শিখুন।"
     },
     {
       icon: "fa-solid fa-atom",

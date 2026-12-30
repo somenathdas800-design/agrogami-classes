@@ -40,11 +40,11 @@
   const SYLLABUS = [
     {
       num: 1,
-      bnTitle: "ধাপ ১: বেসিক ও চিহ্নের খেলা (পাটিগণিত থেকে বীজগণিত)",
+      bnTitle: "ধাপ 1: বেসিক ও চিহ্নের খেলা (পাটিগণিত থেকে বীজগণিত)",
       enTitle: "Chapter 1: Basics & Sign Mastery (Arithmetic → Algebra)",
       subBn: "মাইনাস সংখ্যা, প্লাস-মাইনাসের নিয়ম, BODMAS ও চলরাশির প্রথম পরিচয়",
       subEn: "Negative numbers, sign rules, BODMAS brackets & intro to variables",
-      levelBn: "ক্লাস ৫–৮",
+      levelBn: "ক্লাস 5–8",
       levelEn: "Class 5–8",
       topics: [
         {
@@ -101,18 +101,18 @@
             a: { url: "./lessons/ch1-t4-part-a", slides: 10, titleBn: "অজানা বাক্সের রহস্য!", titleEn: "Mystery of the Unknown Box", subBn: "চলরাশি (x, y) ও ধ্রুবকের (1, 2, 3) মজার গল্প", subEn: "Intuitive story of variables (x, y) & constants" },
             b: { url: "./lessons/ch1-t4-part-b", slides: 10, titleBn: "গভীর লজিক ও নিয়মের খেলা", titleEn: "Deep Logic of Variables", subBn: "অঙ্কে কেন x ধরা হয় ও বীজগণিতের আসল নিয়ম", subEn: "Why algebra uses x & core variable rules" },
             c: { url: "./lessons/ch1-t4-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Algebra Lab", subBn: "চলরাশি ও ধ্রুবক আলাদা করা ও মজার অনুশীলন", subEn: "Interactive practice identifying terms & values" },
-            d: { url: "./lessons/ch1-t4-part-d", slides: 10, titleBn: "চলরাশি ও ধ্রুবকের মহাযুদ্ধ!", titleEn: "Chapter 1 Finale Quiz Arena!", subBn: "অধ্যায় ১-এর ফাইনাল চ্যালেঞ্জ ও কুইজ গেম", subEn: "Chapter 1 finale battle & mastery challenge" }
+            d: { url: "./lessons/ch1-t4-part-d", slides: 10, titleBn: "চলরাশি ও ধ্রুবকের মহাযুদ্ধ!", titleEn: "Chapter 1 Finale Quiz Arena!", subBn: "অধ্যায় 1-এর ফাইনাল চ্যালেঞ্জ ও কুইজ গেম", subEn: "Chapter 1 finale battle & mastery challenge" }
           }
         }
       ]
     },
     {
       num: 2,
-      bnTitle: "ধাপ ২: বীজগাণিতিক রাশি ও সাধারণ হিসাব",
+      bnTitle: "ধাপ 2: বীজগাণিতিক রাশি ও সাধারণ হিসাব",
       enTitle: "Chapter 2: Algebraic Expressions & Operations",
       subBn: "পদ, সহগ, পাওয়ার চেনা এবং রাশির যোগ, বিয়োগ, গুণ ও ভাগ",
       subEn: "Terms, coefficients, powers & algebraic +, −, ×, ÷",
-      levelBn: "ক্লাস ৫–৮",
+      levelBn: "ক্লাস 5–8",
       levelEn: "Class 5–8",
       topics: [
         {
@@ -124,7 +124,7 @@
           enDesc: "Clearly identify Term, Coefficient, and Power in any expression.",
           liveParts: {
             a: { url: "./lessons/ch2-t1-part-a", slides: 10, titleBn: "বীজগাণিতিক রাশিমালার ট্রেন!", titleEn: "The Algebraic Expression Train!", subBn: "মজার ট্রেনের উদাহরণে পদ, সহগ ও ঘাতের পরিচয়", subEn: "Intuitive train story for terms, coefficients & powers" },
-            b: { url: "./lessons/ch2-t1-part-b", slides: 10, titleBn: "গভীর লজিক, মাত্রা ও ৫টি ভুল", titleEn: "Deep Logic, Degree & 5 Mistakes", subBn: "রাশির মাত্রা (Degree) ও সাধারণ ভুল এড়ানোর নিয়ম", subEn: "Master degree rules & avoid 5 common errors" },
+            b: { url: "./lessons/ch2-t1-part-b", slides: 10, titleBn: "গভীর লজিক, মাত্রা ও 5টি ভুল", titleEn: "Deep Logic, Degree & 5 Mistakes", subBn: "রাশির মাত্রা (Degree) ও সাধারণ ভুল এড়ানোর নিয়ম", subEn: "Master degree rules & avoid 5 common errors" },
             c: { url: "./lessons/ch2-t1-part-c", slides: 10, titleBn: "হাতে-কলমে সমাধান ল্যাব", titleEn: "Hands-On Expression Lab", subBn: "পদ, সহগ ও পাওয়ার আলাদা করার মজার অনুশীলন", subEn: "Interactive lab dissecting terms, coeff & powers" },
             d: { url: "./lessons/ch2-t1-part-d", slides: 10, titleBn: "রাশিমালা চেনার মহাযুদ্ধ!", titleEn: "Expression Mastery Quiz Arena!", subBn: "মজার কুইজ গেম ও ফাইনাল চ্যালেঞ্জে যাচাই", subEn: "Game-style quiz battle & final mastery check" }
           }
@@ -160,11 +160,11 @@
     },
     {
       num: 3,
-      bnTitle: "ধাপ ৩: সমীকরণ ও সমাধান (Equations)",
+      bnTitle: "ধাপ 3: সমীকরণ ও সমাধান (Equations)",
       enTitle: "Chapter 3: Linear Equations & Solutions",
       subBn: "দাঁড়িপাল্লার যুক্তি, সাইড চেঞ্জ, ভগ্নাংশের সমীকরণ ও কথার অঙ্ক",
       subEn: "Balance-scale intuition, transposition, fractions & word problems",
-      levelBn: "ক্লাস ৬–৮",
+      levelBn: "ক্লাস 6–8",
       levelEn: "Class 6–8",
       topics: [
         {
@@ -217,11 +217,11 @@
     },
     {
       num: 4,
-      bnTitle: "ধাপ ৪: সূত্র ও উৎপাদকে বিশ্লেষণ (ক্লাস ৭ ও ৮-এর জন্য)",
+      bnTitle: "ধাপ 4: সূত্র ও উৎপাদকে বিশ্লেষণ (ক্লাস 7 ও 8-এর জন্য)",
       enTitle: "Chapter 4: Identities & Factorization (Class 7–8)",
       subBn: "সূচকের নিয়ম, বর্গের সূত্র, কমন নেওয়া ও মিডল টার্ম ফ্যাক্টর",
       subEn: "Laws of exponents, square identities, common factor & middle-term split",
-      levelBn: "ক্লাস ৭–৮",
+      levelBn: "ক্লাস 7–8",
       levelEn: "Class 7–8",
       topics: [
         {
@@ -324,30 +324,30 @@
     },
     bn: {
       crumb: "বীজগণিত ফাউন্ডেশন",
-      pill1: "গণিত ফাউন্ডেশন কোর্স · ক্লাস ৫–৮",
+      pill1: "গণিত ফাউন্ডেশন কোর্স · ক্লাস 5–8",
       pill2: "WBBSE · CBSE · ICSE",
       titleMain: "শূন্য থেকে তৈরি হোক",
       titleAccent: "বীজগণিতের শক্ত ভিত।",
-      heroSub: "ক্লাস ৫ থেকে ৮-এর ছাত্রছাত্রীদের জন্য ধাপে ধাপে সাজানো কোর্স — পাটিগণিত থেকে সহজ ও আত্মবিশ্বাসী বীজগণিতের পথে। ঋণাত্মক সংখ্যা, প্লাস-মাইনাসের নিয়ম, BODMAS, রাশিমালা, সমীকরণ ও সূত্র সহজ বাংলা ও ইংরেজিতে।",
-      ctaStart: "অধ্যায় ১ শুরু করুন (ফ্রি)",
+      heroSub: "ক্লাস 5 থেকে 8-এর ছাত্রছাত্রীদের জন্য ধাপে ধাপে সাজানো কোর্স — পাটিগণিত থেকে সহজ ও আত্মবিশ্বাসী বীজগণিতের পথে। ঋণাত্মক সংখ্যা, প্লাস-মাইনাসের নিয়ম, BODMAS, রাশিমালা, সমীকরণ ও সূত্র সহজ বাংলা ও ইংরেজিতে।",
+      ctaStart: "অধ্যায় 1 শুরু করুন (ফ্রি)",
       ctaSyllabus: "সম্পূর্ণ সিলেবাস দেখুন",
       ctaDemo: "ফ্রি ডেমো বুক করুন",
       m1l: "সাজানো ধাপ (Modules)",
       m2l: "মূল টপিক (Topics)",
-      m3l: "৪-ধাপের শেখার পদ্ধতি",
+      m3l: "4-ধাপের শেখার পদ্ধতি",
       m4l: "উপযোগী শ্রেণি",
       labTitle: "সংখ্যারেখা এক্সপ্লোরার",
       labChip: "দেখো",
       labLeft: "← ছোট (ঋণাত্মক)",
       labRight: "বড় (ধনাত্মক) →",
-      labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ক্লিক করো ·",
+      labNote: "0-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ক্লিক করো ·",
       featBadge: "উন্মুক্ত লেসনসমূহ",
       progLabel: "প্রকাশিত টপিক",
       topicsWord: "টি টপিক",
       ofWord: "টির মধ্যে",
       openBtn: "লেসন শুরু করো",
       sylKicker: "সম্পূর্ণ পাঠ্যক্রম",
-      sylTitle: "৪টি ধাপ · ১৭টি মূল টপিক",
+      sylTitle: "4টি ধাপ · 17টি মূল টপিক",
       sylLead: "প্রতিটি অধ্যায় সহজ মূল ধারণা থেকে ধীরে ধীরে সমাধান ও প্রয়োগের দিকে সাজানো হয়েছে — যাতে ছাত্রছাত্রীরা বুঝে শিখতে পারে।",
       fAll: "সব ধাপ",
       fLive: "চালু আছে",
@@ -362,20 +362,20 @@
       openArrow: "শুরু",
       emptyText: "এই নামে কোনো টপিক পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন বা 'সব ধাপ' নির্বাচন করুন।",
       methKicker: "শেখার পদ্ধতি",
-      methTitle: "প্রতিটি টপিকের ৪-ধাপের পরিষ্কার কাঠামো",
+      methTitle: "প্রতিটি টপিকের 4-ধাপের পরিষ্কার কাঠামো",
       methLead: "প্রতিটি ধারণা গল্প, লজিক, অনুশীলন ও কুইজের মাধ্যমে ধাপে ধাপে ঝালিয়ে নেওয়া হয় যাতে নিয়মগুলো দীর্ঘদিন মনে থাকে।",
       tipKicker: "গুরুত্বপূর্ণ ফোকাস",
       tipTitle: "যে দুটি জায়গায় নির্ভুলতা সবচেয়ে বেশি জরুরি",
       tipBody: "গোড়া থেকে ভিত মজবুত করার জন্য প্লাস-মাইনাসের নিয়ম এবং সাইড চেঞ্জ (Transposition)-এ বিশেষ গুরুত্ব ও অতিরিক্ত অনুশীলন রাখা হয়েছে — কারণ মাধ্যমিক গণিতের নির্ভুলতা এই দুটি দক্ষতার ওপরই নির্ভর করে।",
-      tip1: "ধাপ ১ · টপিক ২: প্লাস-মাইনাসের নিয়ম (+ / − / × / ÷)",
-      tip2: "ধাপ ৩ · টপিক ২: সাইড চেঞ্জের নিয়ম (Transposition)",
+      tip1: "ধাপ 1 · টপিক 2: প্লাস-মাইনাসের নিয়ম (+ / − / × / ÷)",
+      tip2: "ধাপ 3 · টপিক 2: সাইড চেঞ্জের নিয়ম (Transposition)",
       tip3: "প্রতিটি সমাধানের ধাপে ধাপে পরিষ্কার ব্যাখ্যা",
       ctaTitle: "নৈহাটি ব্যাচে বা অনলাইনে যুক্ত হতে চান?",
-      ctaBody: "ছোট ব্যাচ (সর্বোচ্চ ১০ জন), সাপ্তাহিক পরীক্ষা ও ব্যক্তিগত গাইডেন্স। সব ক্লাসের অধ্যায় ১ ফ্রি — অফলাইনের ফি-দেওয়া ছাত্ররা সব অনলাইন অধ্যায় ফ্রি পান।",
-      fee1: "ক্লাস ১–৭ (সব বোর্ড)",
-      fee2: "ক্লাস ৮–১০ WBBSE",
-      fee3: "ক্লাস ৮–১০ ICSE/CBSE",
-      fee4: "অনলাইন অধ্যায় ২+ প্ল্যান",
+      ctaBody: "ছোট ব্যাচ (সর্বোচ্চ 10 জন), সাপ্তাহিক পরীক্ষা ও ব্যক্তিগত গাইডেন্স। সব ক্লাসের অধ্যায় 1 ফ্রি — অফলাইনের ফি-দেওয়া ছাত্ররা সব অনলাইন অধ্যায় ফ্রি পান।",
+      fee1: "ক্লাস 1–7 (সব বোর্ড)",
+      fee2: "ক্লাস 8–10 WBBSE",
+      fee3: "ক্লাস 8–10 ICSE/CBSE",
+      fee4: "অনলাইন অধ্যায় 2+ প্ল্যান",
       ctaNotes: "নোটস ও PYQ লাইব্রেরি",
       ctaWa: "হোয়াটসঅ্যাপ করুন"
     }
@@ -458,11 +458,11 @@
 
     if (lang === "bn") {
       if (v < 0) {
-        meaningEl.innerHTML = "<strong>ঋণাত্মক সংখ্যা (Negative)</strong>০ থেকে " + Math.abs(v) + " ঘর বামে · নিচে বা ধার";
+        meaningEl.innerHTML = "<strong>ঋণাত্মক সংখ্যা (Negative)</strong>0 থেকে " + Math.abs(v) + " ঘর বামে · নিচে বা ধার";
       } else if (v === 0) {
         meaningEl.innerHTML = "<strong>শূন্য (সীমারেখা / Origin)</strong>ধনাত্মক ও ঋণাত্মক সংখ্যার ঠিক মাঝখানে";
       } else {
-        meaningEl.innerHTML = "<strong>ধনাত্মক সংখ্যা (Positive)</strong>০ থেকে " + v + " ঘর ডানে · উপরে বা জমা";
+        meaningEl.innerHTML = "<strong>ধনাত্মক সংখ্যা (Positive)</strong>0 থেকে " + v + " ঘর ডানে · উপরে বা জমা";
       }
     } else {
       if (v < 0) {
@@ -524,7 +524,7 @@
     }
     if (subEl) {
       subEl.textContent = lang === "bn"
-        ? "এই টপিকটি ৪টি সুবিন্যস্ত ধাপে শেখানো হয়েছে — মূল ধারণা, গভীর লজিক, অনুশীলন এবং কুইজ।"
+        ? "এই টপিকটি 4টি সুবিন্যস্ত ধাপে শেখানো হয়েছে — মূল ধারণা, গভীর লজিক, অনুশীলন এবং কুইজ।"
         : "Learn this topic step by step across four focused visual lessons: concept story, core rules, guided practice, and quiz challenge.";
     }
 

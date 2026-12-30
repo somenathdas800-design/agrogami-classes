@@ -948,7 +948,7 @@
         signupMsg.hidden = false;
         signupMsg.className = "form-msg err";
         signupMsg.textContent = isBn
-          ? "নাম, সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।"
+          ? "নাম, সঠিক ইমেইল ও কমপক্ষে 6 অক্ষরের পাসওয়ার্ড দিন।"
           : "Enter your name, a valid email, and a password of at least 6 characters.";
         return;
       }

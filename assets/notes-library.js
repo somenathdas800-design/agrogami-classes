@@ -71,10 +71,10 @@
     return isBn() ? (SUBJECT_BN[s] || s) : s;
   }
   function toBnDigits(s) {
-    return UTIL.toBnDigits ? UTIL.toBnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; });
+    return UTIL.toBnDigits ? UTIL.toBnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return "0123456789"[d]; });
   }
   function bnToEnDigits(s) {
-    return UTIL.bnToEnDigits ? UTIL.bnToEnDigits(s) : String(s).replace(/[০-৯]/g, function (d) { return String("০১২৩৪৫৬৭৮৯".indexOf(d)); });
+    return UTIL.bnToEnDigits ? UTIL.bnToEnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return String("0123456789".indexOf(d)); });
   }
 
   function normalizeSubject(s, cls) {
@@ -148,8 +148,8 @@
     const parenMatch = rawTitle.match(/\(([^)]{2,40})\)\s*[:：\-]?/);
     if (parenMatch) {
       const inner = parenMatch[1];
-      const pgM = inner.match(/(?:পৃ\.|পৃষ্ঠা|pp?\.?)\s*([0-9০-৯]+\s*[–—\-]\s*[0-9০-৯]+)/i);
-      const actM = inner.match(/Activities?\s*([0-9০-৯]+\s*[–—\-]\s*[0-9০-৯]+)/i);
+      const pgM = inner.match(/(?:পৃ\.|পৃষ্ঠা|pp?\.?)\s*([0-90-9]+\s*[–—\-]\s*[0-90-9]+)/i);
+      const actM = inner.match(/Activities?\s*([0-90-9]+\s*[–—\-]\s*[0-90-9]+)/i);
       if (pgM) {
         pageTag = (isBn() ? "পৃ. " : "pp. ") + toDisplayDigits(pgM[1].replace(/\s*-\s*/, "–"));
       } else if (actM) {
@@ -169,21 +169,21 @@
       return {
         code: "PYQ",
         order: 99,
-        label: isBn() ? "বিগত বছরের প্রশ্ন ও সমাধান (২০১৫–২০২৬)" : "Previous Year Questions & Solutions (2015–2026)",
+        label: isBn() ? "বিগত বছরের প্রশ্ন ও সমাধান (2015–2026)" : "Previous Year Questions & Solutions (2015–2026)",
         desc: cleanDescText(rawDesc, isNotebook) || (isBn() ? "মাধ্যমিক পরীক্ষার গুরুত্বপূর্ণ প্রশ্নাবলি ও পূর্ণাঙ্গ সমাধান।" : "Board exam questions from 2015–2026 with detailed solutions."),
         chips: chips
       };
     }
 
-    // Match Exercise e.g. কষে দেখি 1.2 / Ex 6.1 / একক ১.২
+    // Match Exercise e.g. কষে দেখি 1.2 / Ex 6.1 / একক 1.2
     const exMatch = (titleEn + " " + chEn + " " + exEn).match(/(?:কষে\s*দেখি|ex(?:ercise)?\.?|একক)\s*(\d+(?:\.\d+)?[a-z]?)/i);
     if (exMatch) {
       const codeNum = exMatch[1];
       const numVal = parseFloat(codeNum) || 0;
       const cleanTitle = rawTitle
         .replace(/\(WBBSE[^)]*\)/gi, "")
-        .replace(/^কষে দেখি\s*[0-9০-৯.]+\s*[:：\-]?\s*/i, "")
-        .replace(/^পর্ব\s*[0-9০-৯]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
+        .replace(/^কষে দেখি\s*[0-90-9.]+\s*[:：\-]?\s*/i, "")
+        .replace(/^পর্ব\s*[0-90-9]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
         .replace(/^\([^)]{2,40}\)\s*[:：\-]?\s*/, "")
         .trim();
       return {
@@ -195,13 +195,13 @@
       };
     }
 
-    // Match পর্ব ১ / Part 1
+    // Match পর্ব 1 / Part 1
     const partMatch = titleEn.match(/(?:পর্ব|part)\s*(\d+)/i);
     if (partMatch) {
       const pNum = Number(partMatch[1]);
       const pPad = pNum < 10 ? "0" + pNum : String(pNum);
       const cleanTitle = rawTitle
-        .replace(/^(?:পর্ব|Part)\s*[0-9০-৯]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
+        .replace(/^(?:পর্ব|Part)\s*[0-90-9]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
         .replace(/^\([^)]{2,40}\)\s*[:：\-]?\s*/, "")
         .trim();
       return {
@@ -567,7 +567,7 @@
       const bookCnt = b === "WBBSE" ? getWbbseSubjects(state.selectedClass).length : 0;
       const badge = cnt > 0
         ? (isBn() ? toBnDigits(cnt) : String(cnt))
-        : (bookCnt > 0 ? (isBn() ? (toBnDigits(bookCnt) + "টি বই") : (bookCnt + " books")) : (isBn() ? "০" : "0"));
+        : (bookCnt > 0 ? (isBn() ? (toBnDigits(bookCnt) + "টি বই") : (bookCnt + " books")) : (isBn() ? "0" : "0"));
       return '<button type="button" class="nl-board-btn' + (active ? ' is-active' : '') + '" data-nl-board="' + b + '" aria-pressed="' + active + '">' + b + ' <small>' + badge + '</small></button>';
     }).join("");
   }

@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Time Tale Learning × Agragami Classes
+   Shared Styles for Class 1–10 Syllabus Hub & Free Lesson SEO Pages
+   Palette: ZeBeyond Obsidian (#010704) · Mint Ice (#E8F1ED) · Mint (#08DF9C)
+   ========================================================================== */
+
+.seo-main {
+  overflow-x: clip;
+  background: var(--zb-surface-light, #f7f9f8);
+}
+
+.seo-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.seo-hero {
+  position: relative;
+  margin: 10px 12px 0;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: clamp(28px, 4.5vw, 52px) clamp(18px, 4vw, 48px);
+  background:
+    radial-gradient(50% 66% at 88% 20%, rgba(8, 223, 156, 0.2), rgba(14, 77, 55, 0.34) 44%, transparent 74%),
+    linear-gradient(164deg, #0b231a 0%, #06120d 55%, #010704 100%);
+  border: 1px solid rgba(161, 184, 178, 0.18);
+  color: #f4faf7;
+}
+
+.seo-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.seo-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #9dc0b3;
+  margin-bottom: 14px;
+}
+
+.seo-crumb a {
+  color: #cde8de;
+  text-decoration: none;
+}
+
+.seo-crumb a:hover {
+  color: #08df9c;
+}
+
+.seo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.seo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(8, 223, 156, 0.14);
+  border: 1px solid rgba(8, 223, 156, 0.36);
+  color: #6df5c8;
+}
+
+.seo-pill-soft {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(161, 184, 178, 0.24);
+  color: #e8f1ed;
+}
+
+.seo-h1 {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.seo-sub {
+  margin: 12px 0 0;
+  font-size: clamp(14.5px, 1.3vw, 16px);
+  line-height: 1.65;
+  color: #c2dbd1;
+  max-width: 68ch;
+}
+
+.seo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.seo-btn-mint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: #08df9c;
+  color: #010704;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.seo-btn-mint:hover {
+  background: #18d770;
+  transform: translateY(-1px);
+}
+
+.seo-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(161, 184, 178, 0.34);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4faf7;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.seo-btn-glass:hover {
+  background: rgba(8, 223, 156, 0.14);
+  border-color: rgba(8, 223, 156, 0.45);
+}
+
+.seo-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  background: #071912;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.seo-btn-dark:hover { background: #0e4d37; }
+
+.seo-section {
+  padding: clamp(24px, 3.6vw, 42px) 0;
+}
+
+.seo-section-ice {
+  background: #e8f1ed;
+  border-top: 1px solid #d5e2dc;
+  border-bottom: 1px solid #d5e2dc;
+}
+
+.seo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0e6f4f;
+  margin-bottom: 6px;
+}
+
+.seo-h2 {
+  margin: 0;
+  font-family: 'Geist', 'Sora', 'Hind Siliguri', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #07120d;
+}
+
+.seo-lead {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #3a5249;
+  max-width: 68ch;
+}
+
+/* Grids */
+.seo-grid-classes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.seo-class-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #d4e2dc;
+  color: #07120d;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+.seo-class-card:hover {
+  transform: translateY(-2px);
+  border-color: #0d8d61;
+  box-shadow: 0 12px 26px -18px rgba(7, 25, 18, 0.3);
+}
+
+.seo-class-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #071912;
+  color: #08df9c;
+  font-family: 'Geist', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  align-self: flex-start;
+}
+
+.seo-class-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #07120d;
+}
+
+.seo-class-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #466156;
+}
+
+.seo-class-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0a6b4b;
+  padding-top: 8px;
+  border-top: 1px solid #e6eee9;
+}
+
+.seo-subj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.seo-subj-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #d5e2dc;
+}
+
+.seo-subj-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.seo-subj-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #07120d;
+}
+
+.seo-subj-book {
+  font-size: 12.5px;
+  color: #4c685d;
+  margin-top: 2px;
+}
+
+.seo-ch-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.seo-ch-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #213c32;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f5faf7;
+  border: 1px solid #e3eee8;
+}
+
+.seo-ch-idx {
+  font-family: 'Geist', monospace;
+  font-weight: 800;
+  font-size: 11.5px;
+  color: #0e6f4f;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.seo-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.seo-lesson-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #c9e1d6;
+  text-decoration: none;
+  color: #07120d;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.seo-lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: #0b7a54;
+  box-shadow: 0 12px 24px -18px rgba(7, 25, 18, 0.35);
+}
+
+.seo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e4f8f0;
+  color: #086344;
+  border: 1px solid #96e4c5;
+}
+
+.seo-lesson-card h3 {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #07120d;
+}
+
+.seo-lesson-foot {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0a6b4b;
+}
+
+/* Lesson Detail Box */
+.seo-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 18px;
+}
+
+.seo-card {
+  padding: 22px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #d5e2dc;
+}
+
+.seo-meta-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.seo-meta-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5faf7;
+  border: 1px solid #e1ede7;
+}
+
+.seo-meta-item small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4f6b60;
+}
+
+.seo-meta-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: #07120d;
+}
+
+.seo-cta-panel {
+  padding: 22px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #0b241a 0%, #05110c 100%);
+  border: 1px solid rgba(8, 223, 156, 0.28);
+  color: #f4faf7;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seo-cta-panel h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.seo-cta-panel p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #c2dbd1;
+}
+
+.seo-nav-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.seo-nav-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #c6d7d0;
+  background: #ffffff;
+  color: #163329;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.seo-nav-chip:hover { border-color: #0d8d61; background: #e8f5ef; }
+.seo-nav-chip.is-cur { background: #071912; border-color: #071912; color: #08df9c; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .seo-grid-classes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seo-lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seo-detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .seo-hero { margin: 8px 8px 0; border-radius: 20px; padding: 22px 16px; }
+  .seo-wrap { padding: 0 14px; }
+  .seo-grid-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seo-subj-grid, .seo-lesson-grid, .seo-meta-rows { grid-template-columns: 1fr; }
+  .seo-actions .seo-btn-mint, .seo-actions .seo-btn-glass { width: 100%; }
+}

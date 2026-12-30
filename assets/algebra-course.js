@@ -11,14 +11,14 @@
       code: "PART A",
       bn: "গল্প ও মূল ধারণা",
       en: "Story & Concept",
-      descBn: "বাস্তব জীবনের উদাহরণ ও অ্যানিমেশন দিয়ে ভয় কাটানো।",
+      descBn: "বাস্তব জীবনের উদাহরণ দিয়ে সহজভাবে মূল ধারণা বোঝা।",
       descEn: "Build fearless intuition through real-life visual stories."
     },
     b: {
       code: "PART B",
       bn: "গভীর লজিক ও নিয়ম",
       en: "Deep Logic & Rules",
-      descBn: "কোনো শর্টকাট নয় — প্রতিটি নিয়মের আসল কারণ বোঝা।",
+      descBn: "প্রতিটি নিয়মের পেছনের যুক্তি ধাপে ধাপে স্পষ্ট করা।",
       descEn: "Pure step-by-step logic — why every rule really works."
     },
     c: {
@@ -67,7 +67,7 @@
           priority: true,
           bnTitle: "প্লাস-মাইনাসের নিয়ম (Sign Rules)",
           enTitle: "Plus-Minus Sign Rules",
-          bnDesc: "যোগ-বিয়োগের সময় চিহ্ন কখন বদলায় আর গুণ-ভাগের সময় চিহ্ন কী হয় (এটা সবচেয়ে জরুরি)।",
+          bnDesc: "যোগ-বিয়োগের সময় চিহ্ন কখন বদলায় আর গুণ-ভাগের সময় চিহ্ন কী হয়।",
           enDesc: "When signs change during addition/subtraction vs multiplication/division (most essential!).",
           liveParts: {
             a: { url: "./lessons/ch1-t2-part-a", slides: 10, titleBn: "প্লাস-মাইনাসের মজার গল্প", titleEn: "Story of Plus & Minus Rules", subBn: "মজার গল্প ও ভিজ্যুয়াল উদাহরণে চিহ্নের আসল রহস্য", subEn: "Intuitive visual stories behind sign rules" },
@@ -267,120 +267,116 @@
   const UI_COPY = {
     en: {
       crumb: "Algebra Foundation",
-      pill1: "SPECIAL FOUNDATION COURSE · CLASS 5–8",
-      pill2: "Zero-to-Hero · EN + বাংলা",
-      titleMain: "Build an unbreakable",
+      pill1: "MATHEMATICS FOUNDATION · CLASS 5–8",
+      pill2: "WBBSE · CBSE · ICSE",
+      titleMain: "Build a strong, lasting",
       titleAccent: "Algebra Foundation.",
-      heroSub: "Designed for Class 5–8 students (WBBSE · CBSE · ICSE) who want to conquer minus signs, brackets, expressions, and equations from pure scratch. Every single topic is split into 4 bite-sized animated parts (A · B · C · D) so nothing ever feels rushed.",
-      ctaStart: "Start Ch 1 · Topic 1 (Free)",
-      ctaSyllabus: "Explore Full Syllabus",
+      heroSub: "A structured Class 5–8 program that takes students step by step from arithmetic to confident algebra — covering negative numbers, sign rules, BODMAS, expressions, equations, and basic factorization in clear Bengali and English.",
+      ctaStart: "Start Chapter 1 Free",
+      ctaSyllabus: "View Full Syllabus",
       ctaDemo: "Book Free Demo",
-      m1l: "Structured Chapters",
+      m1l: "Structured Modules",
       m2l: "Core Topics",
-      m3l: "Animated Parts (a–d)",
-      m4l: "Interactive Slides Live",
-      labTitle: "Interactive Number Line Preview",
-      labChip: "Try It Live",
+      m3l: "4-Stage Concept Flow",
+      m4l: "Ideal Age Group",
+      labTitle: "Number Line Explorer",
+      labChip: "Try It",
       labLeft: "← Smaller (Negative)",
       labRight: "Bigger (Positive) →",
-      labNote: "Tap any number to compare with 0 ·",
-      featBadge: "CH 1 COMPLETE · CH 2 NOW LIVE · 20 PARTS",
-      featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
-      featSub: "All 4 interactive HTML lessons (38 animated slides total) are live and free to practice right now on phone, tablet, laptop, or classroom TV.",
-      progLabel: "Course Progress",
-      progUnit: "Parts Live",
-      openBtn: "Open Lesson",
-      sylKicker: "Complete Course Roadmap",
-      sylTitle: "4 Chapters · 17 Topics · 68 Bite-Sized Parts",
-      sylLead: "No topic is compressed or skipped. Every single topic unfolds across Part A (Story), Part B (Deep Logic), Part C (Hands-On Lab), and Part D (Game Quiz).",
-      fAll: "All Chapters",
-      fLive: "Live Now (20)",
-      searchPh: "Search topic (e.g. BODMAS, x, সূত্র)...",
+      labNote: "Select any number to compare with 0 ·",
+      featBadge: "EXPLORE OPEN LESSONS",
+      progLabel: "Modules Open",
+      topicsWord: "Topics",
+      ofWord: "of",
+      openBtn: "Start Lesson",
+      sylKicker: "Complete Curriculum",
+      sylTitle: "4 Modules · 17 Core Topics",
+      sylLead: "Every chapter progresses naturally from foundations to problem solving — giving students clarity before speed.",
+      fAll: "All Modules",
+      fLive: "Open Now",
+      searchPh: "Search topic (BODMAS, x, সূত্র)...",
       expandAll: "Expand All",
       collapseAll: "Collapse All",
-      liveTag: "LIVE",
+      liveTag: "Open",
       completeTag: "✓ Complete",
       freeTag: "Free Preview",
-      priorityTag: "Most Important",
-      soonTag: "Coming Soon",
-      slidesWord: "slides",
-      openArrow: "Open",
-      emptyText: "No topics matched your search. Try another keyword or click All Chapters.",
-      methKicker: "The A → B → C → D Method",
-      methTitle: "Why every topic has 4 separate interactive parts",
-      methLead: "Long formulas overwhelm beginners when crammed into one sheet. Breaking each topic into 4 focused animated parts lets even a Class 5 student master algebra with confidence.",
-      tipKicker: "Teacher's Focus Note",
-      tipTitle: "Where students make 80% of algebra mistakes",
-      tipBody: "For students with a weak foundation, extra time and hands-on practice are dedicated to Chapter 1 Topic 2 (Plus-Minus Sign Rules) and Chapter 3 Topic 2 (Side Change / Transposition) — because most algebra errors happen right at those two steps.",
-      tip1: "Chapter 1 · Topic 2: Sign Rules (+ / − / × / ÷)",
+      priorityTag: "High Priority",
+      soonTag: "Upcoming",
+      openArrow: "Start",
+      emptyText: "No topics matched your search. Try another keyword or select All Modules.",
+      methKicker: "How Students Learn",
+      methTitle: "A clear 4-stage flow for every topic",
+      methLead: "Each concept is introduced gently and reinforced through logic, guided practice, and active recall so students remember rules long-term.",
+      tipKicker: "Key Learning Focus",
+      tipTitle: "Building accuracy where students need it most",
+      tipBody: "Students building their base from the ground up receive dedicated practice in Plus-Minus Sign Rules and Transposition (Side Change) — the two core skills behind accurate high-school mathematics.",
+      tip1: "Chapter 1 · Topic 2: Plus-Minus Sign Rules (+ / − / × / ÷)",
       tip2: "Chapter 3 · Topic 2: Side Change (Transposition)",
-      tip3: "Zero step-jumping — every single line explained clearly",
-      ctaTitle: "Want guided practice with your child?",
-      ctaBody: "Join our small Naihati offline batches (max 10 students) or study online across West Bengal. Chapter 1 is free to explore — fee-paid offline students unlock all online chapters free.",
+      tip3: "Clear line-by-line reasoning for every solution",
+      ctaTitle: "Join a guided batch in Naihati or online",
+      ctaBody: "Small focused batches (max 10 students) with weekly tests and personal doubt solving. Chapter 1 is free to explore — fee-paid offline students receive full online access free.",
       fee1: "Class 1–7 (All Boards)",
       fee2: "Class 8–10 WBBSE",
       fee3: "Class 8–10 ICSE/CBSE",
       fee4: "Online Ch 2+ Plan",
-      ctaNotes: "Open Notes & PYQ Portal",
+      ctaNotes: "Notes & PYQ Library",
       ctaWa: "WhatsApp Us"
     },
     bn: {
       crumb: "বীজগণিত ফাউন্ডেশন",
-      pill1: "স্পেশাল ফাউন্ডেশন কোর্স · ক্লাস ৫–৮",
-      pill2: "শূন্য থেকে শক্ত ভিত · বাংলা + EN",
+      pill1: "গণিত ফাউন্ডেশন কোর্স · ক্লাস ৫–৮",
+      pill2: "WBBSE · CBSE · ICSE",
       titleMain: "শূন্য থেকে তৈরি হোক",
       titleAccent: "বীজগণিতের শক্ত ভিত।",
-      heroSub: "ক্লাস ৫ থেকে ৮-এর ছাত্রছাত্রীদের (WBBSE · CBSE · ICSE) জন্য বিশেষভাবে সাজানো কোর্স। আগে পাটিগণিতের চিহ্নের ভয় কাটিয়ে তারপর ধাপে ধাপে বীজগণিতে ঢোকা — প্রতিটি টপিক ৪টি আলাদা অ্যানিমেটেড পার্টে (A · B · C · D) ভাগ করা, যাতে কোনো কিছুই সংক্ষিপ্ত বা কঠিন না লাগে।",
-      ctaStart: "ধাপ ১ · টপিক ১ শুরু করুন (ফ্রি)",
+      heroSub: "ক্লাস ৫ থেকে ৮-এর ছাত্রছাত্রীদের জন্য ধাপে ধাপে সাজানো কোর্স — পাটিগণিত থেকে সহজ ও আত্মবিশ্বাসী বীজগণিতের পথে। ঋণাত্মক সংখ্যা, প্লাস-মাইনাসের নিয়ম, BODMAS, রাশিমালা, সমীকরণ ও সূত্র সহজ বাংলা ও ইংরেজিতে।",
+      ctaStart: "অধ্যায় ১ শুরু করুন (ফ্রি)",
       ctaSyllabus: "সম্পূর্ণ সিলেবাস দেখুন",
       ctaDemo: "ফ্রি ডেমো বুক করুন",
-      m1l: "সাজানো ধাপ (Chapters)",
+      m1l: "সাজানো ধাপ (Modules)",
       m2l: "মূল টপিক (Topics)",
-      m3l: "অ্যানিমেটেড পার্ট (a–d)",
-      m4l: "লাইভ ইন্টার‍্যাক্টিভ স্লাইড",
-      labTitle: "সংখ্যারেখা লাইভ প্রিভিউ",
-      labChip: "ক্লিক করে দেখো",
+      m3l: "৪-ধাপের শেখার পদ্ধতি",
+      m4l: "উপযোগী শ্রেণি",
+      labTitle: "সংখ্যারেখা এক্সপ্লোরার",
+      labChip: "দেখো",
       labLeft: "← ছোট (ঋণাত্মক)",
       labRight: "বড় (ধনাত্মক) →",
-      labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ট্যাপ করো ·",
-      featBadge: "ধাপ ১ সম্পূর্ণ · ধাপ ২ শুরু · ২০টি পার্ট লাইভ",
-      featTitle: "সংখ্যারেখা ও ঋণাত্মক সংখ্যা (Number Line & Negatives)",
-      featSub: "৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট ৩৮টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।",
-      progLabel: "কোর্স অগ্রগতি",
-      progUnit: "টি পার্ট লাইভ",
-      openBtn: "লেসন খোলো",
-      sylKicker: "সম্পূর্ণ কোর্স রোডম্যাপ",
-      sylTitle: "৪টি ধাপ · ১৭টি টপিক · ৬৮টি সহজ পার্ট",
-      sylLead: "কোনো টপিক তাড়াহুড়ো করে ছোট করা হয়নি — প্রতিটি টপিককে Part A (গল্প), Part B (লজিক), Part C (অনুশীলন) এবং Part D (গেম কুইজ) এই ৪টি ভাগে সাজানো হয়েছে।",
+      labNote: "০-এর সাথে তুলনা করতে যেকোনো সংখ্যায় ক্লিক করো ·",
+      featBadge: "উন্মুক্ত লেসনসমূহ",
+      progLabel: "প্রকাশিত টপিক",
+      topicsWord: "টি টপিক",
+      ofWord: "টির মধ্যে",
+      openBtn: "লেসন শুরু করো",
+      sylKicker: "সম্পূর্ণ পাঠ্যক্রম",
+      sylTitle: "৪টি ধাপ · ১৭টি মূল টপিক",
+      sylLead: "প্রতিটি অধ্যায় সহজ মূল ধারণা থেকে ধীরে ধীরে সমাধান ও প্রয়োগের দিকে সাজানো হয়েছে — যাতে ছাত্রছাত্রীরা বুঝে শিখতে পারে।",
       fAll: "সব ধাপ",
-      fLive: "লাইভ (২০)",
+      fLive: "চালু আছে",
       searchPh: "টপিক খুঁজুন (BODMAS, x, সূত্র)...",
       expandAll: "সব খুলুন",
       collapseAll: "সব বন্ধ করুন",
-      liveTag: "লাইভ",
+      liveTag: "চালু",
       completeTag: "✓ সম্পূর্ণ",
       freeTag: "ফ্রি প্রিভিউ",
       priorityTag: "সবচেয়ে জরুরি",
-      soonTag: "শীঘ্রই আসছে",
-      slidesWord: "স্লাইড",
-      openArrow: "খোলো",
+      soonTag: "পরবর্তী ধাপ",
+      openArrow: "শুরু",
       emptyText: "এই নামে কোনো টপিক পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন বা 'সব ধাপ' নির্বাচন করুন।",
-      methKicker: "A → B → C → D শেখার পদ্ধতি",
-      methTitle: "কেন প্রতিটি টপিক ৪টি আলাদা পার্টে ভাগ করা হয়েছে",
-      methLead: "বড় টপিক একসাথে দিলে ছোটদের বুঝতে অসুবিধা হয়। তাই ৪টি মজার ও সহজ ধাপে ভাগ করে শেখানো হয় যাতে প্রতিটি নিয়ম একদম গভীরভাবে মাথায় বসে যায়।",
-      tipKicker: "বিশেষ ফোকাস নোট",
-      tipTitle: "বীজগণিতের বেশিরভাগ ভুল যে দুটি জায়গায় হয়",
-      tipBody: "দুর্বল ছাত্রছাত্রীদের ক্ষেত্রে ধাপ ১ (প্লাস-মাইনাসের নিয়ম) এবং ধাপ ৩ (সাইড চেঞ্জ)-এ সবচেয়ে বেশি সময় ও প্র্যাকটিস দেওয়া হয়, কারণ বীজগণিতের বেশিরভাগ ভুল এই দুটি জায়গাতেই হয়।",
+      methKicker: "শেখার পদ্ধতি",
+      methTitle: "প্রতিটি টপিকের ৪-ধাপের পরিষ্কার কাঠামো",
+      methLead: "প্রতিটি ধারণা গল্প, লজিক, অনুশীলন ও কুইজের মাধ্যমে ধাপে ধাপে ঝালিয়ে নেওয়া হয় যাতে নিয়মগুলো দীর্ঘদিন মনে থাকে।",
+      tipKicker: "গুরুত্বপূর্ণ ফোকাস",
+      tipTitle: "যে দুটি জায়গায় নির্ভুলতা সবচেয়ে বেশি জরুরি",
+      tipBody: "গোড়া থেকে ভিত মজবুত করার জন্য প্লাস-মাইনাসের নিয়ম এবং সাইড চেঞ্জ (Transposition)-এ বিশেষ গুরুত্ব ও অতিরিক্ত অনুশীলন রাখা হয়েছে — কারণ মাধ্যমিক গণিতের নির্ভুলতা এই দুটি দক্ষতার ওপরই নির্ভর করে।",
       tip1: "ধাপ ১ · টপিক ২: প্লাস-মাইনাসের নিয়ম (+ / − / × / ÷)",
       tip2: "ধাপ ৩ · টপিক ২: সাইড চেঞ্জের নিয়ম (Transposition)",
-      tip3: "কোনো স্টেপ জাম্প নয় — প্রতিটি লাইন পরিষ্কারভাবে বোঝানো",
-      ctaTitle: "নিয়মিত গাইডেন্স ও অফলাইন/অনলাইন ব্যাচে যোগ দিতে চান?",
-      ctaBody: "নৈহাটির ছোট ব্যাচে (সর্বোচ্চ ১০ জন ছাত্র) বা ঘরে বসে অনলাইনে শিখুন। সব ক্লাসের অধ্যায় ১ ফ্রি — অফলাইনের ফি-দেওয়া ছাত্ররা সব অনলাইন অধ্যায় একদম ফ্রি পান।",
+      tip3: "প্রতিটি সমাধানের ধাপে ধাপে পরিষ্কার ব্যাখ্যা",
+      ctaTitle: "নৈহাটি ব্যাচে বা অনলাইনে যুক্ত হতে চান?",
+      ctaBody: "ছোট ব্যাচ (সর্বোচ্চ ১০ জন), সাপ্তাহিক পরীক্ষা ও ব্যক্তিগত গাইডেন্স। সব ক্লাসের অধ্যায় ১ ফ্রি — অফলাইনের ফি-দেওয়া ছাত্ররা সব অনলাইন অধ্যায় ফ্রি পান।",
       fee1: "ক্লাস ১–৭ (সব বোর্ড)",
       fee2: "ক্লাস ৮–১০ WBBSE",
       fee3: "ক্লাস ৮–১০ ICSE/CBSE",
       fee4: "অনলাইন অধ্যায় ২+ প্ল্যান",
-      ctaNotes: "নোটস ও PYQ পোর্টাল",
+      ctaNotes: "নোটস ও PYQ লাইব্রেরি",
       ctaWa: "হোয়াটসঅ্যাপ করুন"
     }
   };
@@ -521,10 +517,6 @@
       }).join("");
     }
 
-    const slideSum = ["a", "b", "c", "d"].reduce(function (s, k) {
-      return s + ((active.liveParts[k] && active.liveParts[k].slides) || 0);
-    }, 0);
-
     if (titleEl) {
       titleEl.textContent = lang === "bn"
         ? active.tNum + " · " + active.bnTitle + (active.priority ? " (সবচেয়ে জরুরি)" : "")
@@ -532,8 +524,8 @@
     }
     if (subEl) {
       subEl.textContent = lang === "bn"
-        ? "এই টপিকের ৪টি সম্পূর্ণ ইন্টার‍্যাক্টিভ HTML লেসন (মোট " + slideSum + "টি অ্যানিমেটেড স্লাইড) এখনই ফোন, ট্যাব, ল্যাপটপ বা টিভিতে ফ্রি প্র্যাকটিস করা যাচ্ছে।"
-        : "All 4 interactive HTML lessons (" + slideSum + " animated slides in this topic) are live and free to practice right now on phone, tablet, laptop, or TV.";
+        ? "এই টপিকটি ৪টি সুবিন্যস্ত ধাপে শেখানো হয়েছে — মূল ধারণা, গভীর লজিক, অনুশীলন এবং কুইজ।"
+        : "Learn this topic step by step across four focused visual lessons: concept story, core rules, guided practice, and quiz challenge.";
     }
 
     mount.innerHTML = ["a", "b", "c", "d"].map(function (k) {
@@ -544,7 +536,7 @@
           '<div>' +
             '<div class="alg-launch-top">' +
               '<span class="alg-part-badge">' + PART_META[k].code + "</span>" +
-              '<span class="alg-launch-slides">' + p.slides + " " + esc(c.slidesWord) + "</span>" +
+              '<span class="alg-launch-slides">' + esc(lang === "bn" ? PART_META[k].bn : PART_META[k].en) + "</span>" +
             "</div>" +
             '<h3 style="margin-top:10px;">' + esc(lang === "bn" ? p.titleBn : p.titleEn) + "</h3>" +
             '<p style="margin-top:5px;">' + esc(lang === "bn" ? p.subBn : p.subEn) + "</p>" +
@@ -585,10 +577,13 @@
 
     const progCount = document.getElementById("alg-prog-count");
     const progFill = document.getElementById("alg-prog-fill");
-    if (progCount) progCount.textContent = stats.liveParts + " / " + stats.totalParts + " " + c.progUnit;
-    if (progFill) progFill.style.width = ((stats.liveParts / stats.totalParts) * 100).toFixed(2) + "%";
-    const slidesMetric = document.getElementById("alg-live-slides-count");
-    if (slidesMetric) slidesMetric.textContent = String(stats.liveSlides);
+    const liveTopicCount = getLiveTopics().length;
+    if (progCount) {
+      progCount.textContent = lang === "bn"
+        ? stats.topics + c.ofWord + " " + liveTopicCount + c.topicsWord
+        : liveTopicCount + " " + c.ofWord + " " + stats.topics + " " + c.topicsWord;
+    }
+    if (progFill) progFill.style.width = ((liveTopicCount / stats.topics) * 100).toFixed(2) + "%";
 
     const html = SYLLABUS.map(function (ch) {
       if (state.filter.startsWith("ch") && state.filter !== "ch" + ch.num) return "";
@@ -624,7 +619,7 @@
                   '<span class="alg-part-status">● ' + esc(c.liveTag) + "</span>" +
                 "</div>" +
                 '<span class="alg-part-name">' + esc(lang === "bn" ? meta.bn : meta.en) + "</span>" +
-                '<span class="alg-part-foot"><span>' + live.slides + " " + esc(c.slidesWord) + "</span><span>" + esc(c.openArrow) + " →</span></span>" +
+                '<span class="alg-part-foot"><span>' + esc(c.openArrow) + ' →</span></span>' +
               "</a>"
             );
           }
@@ -664,14 +659,14 @@
               '<div class="alg-ch-info">' +
                 '<div class="alg-ch-title-row">' +
                   '<h3 class="alg-ch-title">' + esc(lang === "bn" ? ch.bnTitle : ch.bnTitle) + "</h3>" +
-                  (chLive === chTotal && chTotal > 0 ? '<span class="alg-tag alg-tag-complete">' + esc(c.completeTag) + " (" + chLive + "/" + chTotal + ")</span>" : chLive > 0 ? '<span class="alg-tag alg-tag-live">' + chLive + " " + esc(c.liveTag) + "</span>" : "") +
+                  (chLive === chTotal && chTotal > 0 ? '<span class="alg-tag alg-tag-complete">' + esc(c.completeTag) + "</span>" : chLive > 0 ? '<span class="alg-tag alg-tag-live">' + esc(c.liveTag) + "</span>" : "") +
                   '<span class="alg-tag alg-tag-level">' + esc(lang === "bn" ? ch.levelBn : ch.levelEn) + "</span>" +
                 "</div>" +
                 '<p class="alg-ch-sub">' + esc(lang === "bn" ? ch.subBn : ch.enTitle + " · " + ch.subEn) + "</p>" +
               "</div>" +
             "</div>" +
             '<div class="alg-ch-right">' +
-              '<div class="alg-ch-stat"><strong>' + ch.topics.length + " Topics</strong>" + chLive + " / " + chTotal + " Parts Live</div>" +
+              '<div class="alg-ch-stat"><strong>' + ch.topics.length + (lang === "bn" ? "টি টপিক</strong>" : " Topics</strong>") + (chLive === chTotal ? esc(c.completeTag) : chLive > 0 ? Math.floor(chLive / 4) + "/" + ch.topics.length + (lang === "bn" ? " চালু" : " Open") : esc(c.soonTag)) + "</div>" +
               '<span class="alg-chevron"><i class="fa-solid fa-chevron-down"></i></span>' +
             "</div>" +
           "</button>" +

@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অধ্যায় ১ • টপিক ১ • পার্ট B — সংখ্যারেখার গভীর লজিক ও নিয়মের খেলা</title>
+  <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-top: #f8fafc;
+      --bg-bot: #eef2ff;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --emerald: #059669;
+      --coral: #dc2626;
+      --amber: #d97706;
+      --violet: #4f46e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background: linear-gradient(155deg, var(--bg-top) 0%, #f1f5f9 45%, var(--bg-bot) 100%);
+      color: var(--ink);
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Slide stage */
+    .slides-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 0.75rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(36px) scale(0.985);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    @media (min-width: 768px) {
+      .slide {
+        padding: 1rem 2rem 1.25rem;
+      }
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev-out {
+      opacity: 0;
+      transform: translateX(-36px) scale(0.985);
+    }
+
+    /* Elevated bright card */
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #e2e8f0;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Staggered entrance animation inside active slide */
+    .slide.active .stagger {
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide.active .stagger-1 { animation-delay: 0.06s; }
+    .slide.active .stagger-2 { animation-delay: 0.14s; }
+    .slide.active .stagger-3 { animation-delay: 0.22s; }
+    .slide.active .stagger-4 { animation-delay: 0.30s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tactile button */
+    .btn-tap {
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-tap:active {
+      transform: scale(0.95);
+    }
+
+    /* Gentle shake for wrong tile */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake {
+      animation: shakeX 0.4s ease;
+    }
+
+    /* Pop animation */
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* Sparkle burst on Slide 6 */
+    @keyframes sparkleOut {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+    }
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f59e0b;
+      animation: sparkleOut 0.8s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].tt-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #c7d2fe;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].tt-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+
+    /* Flip card reveal (Slide 9) */
+    .trap-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .trap-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      position: relative;
+      min-height: 126px;
+    }
+    .trap-card.revealed .trap-inner {
+      transform: rotateY(180deg);
+    }
+    .trap-face {
+      backface-visibility: hidden;
+      position: absolute;
+      inset: 0;
+      border-radius: 1.1rem;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .trap-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+
+  <style id="ttl-alg-bar-style">
+    .ttl-alg-bar {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #04100b;
+      border-bottom: 1px solid rgba(8, 223, 156, 0.28);
+      color: #e8f1ed;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.2;
+      z-index: 80;
+      box-sizing: border-box;
+    }
+    .ttl-alg-bar a {
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .ttl-alg-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(161, 184, 178, 0.24);
+      color: #e8f1ed;
+      font-weight: 700;
+    }
+    .ttl-alg-back:hover {
+      background: rgba(8, 223, 156, 0.18);
+      border-color: rgba(8, 223, 156, 0.5);
+      color: #ffffff;
+    }
+    .ttl-alg-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ttl-alg-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(161, 184, 178, 0.2);
+      color: #c6ded5;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .ttl-alg-pill:hover {
+      background: rgba(8, 223, 156, 0.16);
+      color: #ffffff;
+    }
+    .ttl-alg-pill.is-cur {
+      background: #08df9c;
+      border-color: #08df9c;
+      color: #010704;
+    }
+    .ttl-alg-pn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ttl-alg-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(8, 223, 156, 0.4);
+      background: rgba(8, 223, 156, 0.14);
+      color: #7ef7d0;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .ttl-alg-nav:hover {
+      background: #08df9c;
+      color: #010704;
+    }
+    @media (max-width: 560px) {
+      .ttl-alg-bar { padding: 5px 8px; gap: 5px; font-size: 11.5px; }
+      .ttl-alg-back-txt { display: none; }
+      .ttl-alg-pill { min-width: 24px; height: 23px; padding: 0 6px; font-size: 11px; }
+      .ttl-alg-nav { padding: 3px 8px; font-size: 11px; }
+      .ttl-alg-prev-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="ttl-alg-bar" aria-label="Algebra Course Navigation">
+    <a class="ttl-alg-back" href="../">← <span class="ttl-alg-back-txt">Algebra Course</span></a>
+    <div class="ttl-alg-pills" aria-label="Switch Part"><a class="ttl-alg-pill" href="./ch1-t1-part-a.html" title="Part A · গল্প ও ধারণা">A</a><a class="ttl-alg-pill is-cur" href="./ch1-t1-part-b.html" title="Part B · গভীর লজিক" aria-current="page">B</a><a class="ttl-alg-pill" href="./ch1-t1-part-c.html" title="Part C · অনুশীলন ল্যাব">C</a><a class="ttl-alg-pill" href="./ch1-t1-part-d.html" title="Part D · গেম কুইজ">D</a></div>
+    <div class="ttl-alg-pn"><a class="ttl-alg-nav ttl-alg-prev-sm" href="./ch1-t1-part-a.html">← A</a><a class="ttl-alg-nav" href="./ch1-t1-part-c.html">Part C →</a></div>
+  </nav>
+
+
+  <!-- Top Progress Bar -->
+  <div class="w-full h-1.5 bg-slate-200 shrink-0 z-30">
+    <div id="topProgressBar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-500 transition-all duration-400" style="width: 10%;"></div>
+  </div>
+
+  <!-- Header Bar -->
+  <header class="w-full px-3 sm:px-6 py-2 bg-white/90 backdrop-blur-md border-b border-slate-200/80 flex items-center justify-between gap-2 shrink-0 z-20">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        TimeTale Learning • Agragami Classes
+      </span>
+    </div>
+
+    <div class="hidden lg:block text-sm font-bold text-slate-600">
+      অধ্যায় ১ • টপিক ১ • পার্ট B — <span class="text-indigo-700">সংখ্যারেখার গভীর লজিক ও নিয়মের খেলা</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span id="headerSlideBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+        স্লাইড 1 / 10
+      </span>
+      <button id="soundToggleBtn" onclick="toggleSound()" title="সাউন্ড চালু/বন্ধ করুন"
+        class="btn-tap px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs sm:text-sm font-bold flex items-center gap-1">
+        <span id="soundIcon">🔊</span>
+        <span class="hidden sm:inline" id="soundLabel">সাউন্ড</span>
+      </button>
+      <button onclick="toggleFullscreen()" title="ফুলস্ক্রিন করুন"
+        class="btn-tap px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1">
+        <span>⛶</span>
+        <span class="hidden sm:inline">ফুলস্ক্রিন</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Slides Stage -->
+  <main class="slides-stage" id="slidesStage">
+
+    <!-- ==================== SLIDE 1: TITLE & PART A BRIDGE ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="max-w-5xl w-full flex flex-col items-center text-center gap-4 sm:gap-5">
+        <div class="stagger stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-sm sm:text-base font-bold">
+          <span>অধ্যায় ১ • টপিক ১ • পার্ট B</span>
+        </div>
+
+        <h1 class="stagger stagger-2 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+          সংখ্যারেখার গভীর লজিক ও নিয়মের খেলা
+        </h1>
+
+        <p class="stagger stagger-2 text-base sm:text-xl text-slate-600 font-medium max-w-3xl">
+          পার্ট A-তে আমরা মাইনাস সংখ্যা চিনেছি। এবার চলো শিখি বড়-ছোট, বিপরীত সংখ্যা আর <span class="mono font-bold text-indigo-700">| |</span> খাঁচার সব মজার নিয়ম!
+        </p>
+
+        <!-- Mini SVG Number Line (-5 to +5) -->
+        <div class="stagger stagger-3 card w-full max-w-4xl px-3 sm:px-6 py-4 sm:py-5">
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1 px-2">
+            <span class="text-rose-600">← বাঁদিকে গেলে মান কমে</span>
+            <span class="text-amber-600">নিরপেক্ষ</span>
+            <span class="text-emerald-600">ডানদিকে গেলে মান বাড়ে →</span>
+          </div>
+          <svg viewBox="0 0 760 110" class="w-full h-auto" aria-label="সংখ্যারেখা −5 থেকে +5">
+            <!-- Base track -->
+            <defs>
+              <linearGradient id="s1LineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#dc2626" />
+                <stop offset="50%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#059669" />
+              </linearGradient>
+            </defs>
+            <line x1="36" y1="50" x2="724" y2="50" stroke="url(#s1LineGrad)" stroke-width="6" stroke-linecap="round" />
+            <!-- Arrows -->
+            <polygon points="18,50 42,38 42,62" fill="#dc2626" />
+            <polygon points="742,50 718,38 718,62" fill="#059669" />
+            <!-- Ticks & labels generated by JS -->
+            <g id="s1Ticks"></g>
+          </svg>
+        </div>
+
+        <!-- 3 Recap Pills -->
+        <div class="stagger stagger-3 flex flex-wrap justify-center gap-2.5 sm:gap-4">
+          <div class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm sm:text-base">
+            ঋণাত্মক সংখ্যা (<span class="mono">&lt; 0</span>)
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 font-bold text-sm sm:text-base">
+            শূন্য (<span class="mono">0</span>) নিরপেক্ষ
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm sm:text-base">
+            ধনাত্মক সংখ্যা (<span class="mono">&gt; 0</span>)
+          </div>
+        </div>
+
+        <button onclick="goToSlide(2)"
+          class="stagger stagger-4 btn-tap mt-1 px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-lg sm:text-2xl shadow-lg shadow-indigo-500/30 flex items-center gap-2">
+          <span>নিয়মের খেলা শুরু করো</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: GOLDEN RULE COMPARATOR ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm">নিয়ম ১</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">সংখ্যারেখার সোনার নিয়ম (বাম বনাম ডান)</h2>
+        </div>
+
+        <!-- Golden Rule Banner -->
+        <div class="px-4 py-2.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-center text-base sm:text-xl font-extrabold text-amber-900">
+          ⭐ যে সংখ্যা ডানদিকে থাকে, সে সবসময় বড় (<span class="mono text-emerald-700">&gt;</span>)
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-500 mr-1">দ্রুত বেছে নাও:</span>
+          <button onclick="setS2Pair(-7, -2)" class="btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 font-bold mono text-sm sm:text-base text-slate-800">−7 ও −2</button>
+          <button onclick="setS2Pair(-3, 0)" class="btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 font-bold mono text-sm sm:text-base text-slate-800">−3 ও 0</button>
+          <button onclick="setS2Pair(1, -6)" class="btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 font-bold mono text-sm sm:text-base text-slate-800">+1 ও −6</button>
+          <button onclick="setS2Pair(-4, -4)" class="btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-indigo-500 font-bold mono text-sm sm:text-base text-slate-800">−4 ও −4</button>
+          <span class="text-xs sm:text-sm text-indigo-600 font-semibold ml-1">(অথবা লাইনের ওপর ক্লিক করো)</span>
+        </div>
+
+        <!-- Interactive SVG Number Line (-8 to +8) -->
+        <div class="card p-3 sm:p-4">
+          <svg id="s2Svg" viewBox="0 0 820 135" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- Giant Comparison Box + Money Logic -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+          <div class="md:col-span-5 card p-4 flex items-center justify-center gap-4">
+            <div id="s2ValA" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-100 border-2 border-sky-500 text-sky-900 mono text-2xl sm:text-3xl font-extrabold flex items-center justify-center">−7</div>
+            <div id="s2Symbol" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-700 mono text-3xl sm:text-4xl font-black flex items-center justify-center transition-transform duration-300">&lt;</div>
+            <div id="s2ValB" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-violet-100 border-2 border-violet-500 text-violet-900 mono text-2xl sm:text-3xl font-extrabold flex items-center justify-center">−2</div>
+          </div>
+          <div class="md:col-span-7 card p-4 flex flex-col justify-center bg-emerald-50/60 border-emerald-200">
+            <div class="text-xs sm:text-sm font-bold text-emerald-700 mb-1">টাকার হিসাব দিয়ে বোঝো:</div>
+            <div id="s2LogicText" class="text-base sm:text-xl font-bold text-slate-800 leading-snug">
+              ₹2 দেনা থাকা ভালো, নাকি ₹7 দেনা? অবশ্যই ₹2 দেনা! তাই <span class="mono text-emerald-700 font-extrabold">−2</span> বড় (<span class="mono font-extrabold">−2 &gt; −7</span>)।
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: MINUS SWITCH (FLIP SIGN) ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm">নিয়ম ২ • সবচেয়ে বড় ধাঁধা!</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">−8 বড় নাকি −2 বড়? (মাইনাস সুইচ)</h2>
+        </div>
+
+        <!-- Preset Selector + Flip Switch -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <div class="flex gap-1.5 bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+            <button onclick="setS3Base(2, 8)" id="s3Pair_2_8" class="btn-tap px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold mono text-sm sm:text-base">2 ও 8</button>
+            <button onclick="setS3Base(3, 10)" id="s3Pair_3_10" class="btn-tap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 font-bold mono text-sm sm:text-base">3 ও 10</button>
+            <button onclick="setS3Base(1, 5)" id="s3Pair_1_5" class="btn-tap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 font-bold mono text-sm sm:text-base">1 ও 5</button>
+          </div>
+
+          <button id="s3FlipBtn" onclick="toggleS3Sign()"
+            class="btn-tap px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg flex items-center gap-2">
+            <span>🔄 মাইনাস সুইচ টিপো! (প্লাস ↔ মাইনাস)</span>
+          </button>
+        </div>
+
+        <!-- Dual Towers Stage -->
+        <div class="card p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Towers SVG -->
+          <div class="md:col-span-7 flex justify-center">
+            <svg id="s3Svg" viewBox="0 0 460 270" class="w-full max-w-md h-auto"></svg>
+          </div>
+
+          <!-- Big Equation & Explanation -->
+          <div class="md:col-span-5 flex flex-col gap-3 text-center">
+            <div id="s3ModeBadge" class="inline-block mx-auto px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm">
+              প্লাস মোড (জমা টাকা ↑)
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 flex items-center justify-center gap-3 mono text-3xl sm:text-4xl font-extrabold">
+              <span id="s3LeftEq" class="text-emerald-700">+2</span>
+              <span id="s3Op" class="inline-block w-11 h-11 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center transition-transform duration-500">&lt;</span>
+              <span id="s3RightEq" class="text-emerald-700">+8</span>
+            </div>
+            <div id="s3Explain" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">
+              ৮ টাকা জমা &gt; ২ টাকা জমা! তাই <span class="mono text-emerald-700">+8</span> বড়।
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: POWER OF ZERO ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm">নিয়ম ৩</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">শূন্য (0)-এর আসল ক্ষমতা ও সীমারেখা</h2>
+        </div>
+
+        <!-- Zoomed Central Number Line -->
+        <div class="card px-3 sm:px-6 py-3">
+          <svg id="s4LineSvg" viewBox="0 0 760 80" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- 3 Crown Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="card p-4 border-t-4 border-rose-500 bg-rose-50/40">
+            <div class="flex items-center justify-between mb-1">
+              <span class="mono text-2xl sm:text-3xl font-extrabold text-rose-700">−1</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">👑 মাইনাসের রাজা</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">সবচেয়ে বড় ঋণাত্মক পূর্ণসংখ্যা = <strong class="mono text-rose-700">−1</strong>। এর চেয়ে বড় কোনো মাইনাস পূর্ণসংখ্যা নেই!</p>
+          </div>
+          <div class="card p-4 border-t-4 border-amber-500 bg-amber-50/50">
+            <div class="flex items-center justify-between mb-1">
+              <span class="mono text-2xl sm:text-3xl font-extrabold text-amber-700">0</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">🌉 নিরপেক্ষ সেতু</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">শূন্য সব মাইনাসের চেয়ে বড় (<span class="mono">0 &gt; −500</span>) এবং সব প্লাসের চেয়ে ছোট (<span class="mono">0 &lt; +1</span>)।</p>
+          </div>
+          <div class="card p-4 border-t-4 border-emerald-500 bg-emerald-50/40">
+            <div class="flex items-center justify-between mb-1">
+              <span class="mono text-2xl sm:text-3xl font-extrabold text-emerald-700">+1</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">🚀 প্লাসের শুরু</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">সবচেয়ে ছোট ধনাত্মক পূর্ণসংখ্যা = <strong class="mono text-emerald-700">+1</strong>।</p>
+          </div>
+        </div>
+
+        <!-- Balance Beam Verification Lab -->
+        <div class="card p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-6 flex flex-col gap-2">
+            <div class="text-sm font-bold text-slate-600">যাচাই করো (কোনটা বেশি বড় / ভারী?):</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setS4Scale(0, -1)" class="btn-tap py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 mono font-bold text-indigo-800 text-sm sm:text-base">0 বনাম −1</button>
+              <button onclick="setS4Scale(0, -100)" class="btn-tap py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 mono font-bold text-indigo-800 text-sm sm:text-base">0 বনাম −100</button>
+              <button onclick="setS4Scale(0, 1)" class="btn-tap py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 mono font-bold text-indigo-800 text-sm sm:text-base">0 বনাম +1</button>
+              <button onclick="setS4Scale(-1, -1000)" class="btn-tap py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 mono font-bold text-indigo-800 text-sm sm:text-base">−1 বনাম −1000</button>
+            </div>
+            <div id="s4ScaleText" class="text-sm sm:text-base font-bold text-emerald-700 mt-1">
+              কোনো দেনা না থাকা (0), ₹1 দেনা (−1)-এর চেয়ে ভালো! তাই 0 &gt; −1
+            </div>
+          </div>
+          <div class="md:col-span-6 flex justify-center">
+            <svg viewBox="0 0 360 120" class="w-full max-w-sm h-auto">
+              <!-- Fulcrum triangle -->
+              <polygon points="180,62 158,108 202,108" fill="#4f46e5" />
+              <line x1="120" y1="108" x2="240" y2="108" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+              <!-- Tilting beam group -->
+              <g id="s4Beam" style="transform-origin: 180px 62px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transform: rotate(-10deg);">
+                <rect x="45" y="56" width="270" height="8" rx="4" fill="#0f172a" />
+                <!-- Left pan -->
+                <rect x="52" y="20" width="76" height="34" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                <text id="s4PanLeft" x="90" y="43" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="18" fill="#92400e">0</text>
+                <!-- Right pan -->
+                <rect x="232" y="20" width="76" height="34" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" />
+                <text id="s4PanRight" x="270" y="43" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="18" fill="#991b1b">−1</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: PREDECESSOR & SUCCESSOR ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm">নিয়ম ৪</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">পূর্ববর্তী ও পরবর্তী সংখ্যা (আগের ও পরের ঘর)</h2>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2.5 text-sm sm:text-base font-bold">
+          <span class="px-3.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700">← পূর্ববর্তী সংখ্যা (−1): ১ ঘর বাঁদিকে</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">পরবর্তী সংখ্যা (+1) →: ১ ঘর ডানদিকে</span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900">⚠️ সাবধান! −5-এর পরের সংখ্যা −6 নয়, −4!</span>
+        </div>
+
+        <!-- Hopper SVG Number Line -->
+        <div class="card p-3 sm:p-4">
+          <svg id="s5Svg" viewBox="0 0 820 155" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- Quick Presets & Hop Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button onclick="s5Hop(-1)" class="btn-tap px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base sm:text-lg shadow">← ১ ঘর বাঁয়ে যাও (−1)</button>
+          <div class="flex items-center gap-1.5 px-2">
+            <span class="text-xs font-bold text-slate-500">জাম্প:</span>
+            <button onclick="s5SetPos(-5)" class="btn-tap px-2.5 py-1 rounded-lg bg-white border border-slate-300 mono font-bold text-sm">−5</button>
+            <button onclick="s5SetPos(-1)" class="btn-tap px-2.5 py-1 rounded-lg bg-white border border-slate-300 mono font-bold text-sm">−1</button>
+            <button onclick="s5SetPos(0)" class="btn-tap px-2.5 py-1 rounded-lg bg-white border border-slate-300 mono font-bold text-sm">0</button>
+            <button onclick="s5SetPos(3)" class="btn-tap px-2.5 py-1 rounded-lg bg-white border border-slate-300 mono font-bold text-sm">+3</button>
+            <button onclick="s5SetPos(-7)" class="btn-tap px-2.5 py-1 rounded-lg bg-white border border-slate-300 mono font-bold text-sm">−7</button>
+          </div>
+          <button onclick="s5Hop(1)" class="btn-tap px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-lg shadow">১ ঘর ডানে যাও (+1) →</button>
+        </div>
+
+        <!-- Formula Banner -->
+        <div id="s5Formula" class="card p-4 bg-indigo-50/70 border-indigo-200 text-center text-lg sm:text-2xl font-extrabold text-indigo-900">
+          এখন অবস্থান: <span class="mono text-indigo-700">−5</span> — ডানে বা বাঁয়ে লাফ দিয়ে দেখো!
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: MIRROR MAGIC (ADDITIVE INVERSE) ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm">নিয়ম ৫</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">বিপরীত সংখ্যা ও আয়নার ম্যাজিক</h2>
+          <p class="text-sm sm:text-lg text-slate-600 font-medium">০-এর দুদিকে সমান দূরে থাকা সংখ্যা দুটি হলো একে অপরের বিপরীত সংখ্যা!</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="card px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3 w-full sm:w-1/2">
+            <span class="text-sm font-bold text-slate-700 whitespace-nowrap">দূরত্ব বেছে নাও:</span>
+            <input id="s6Slider" type="range" min="1" max="8" value="4" class="tt-slider" oninput="setS6Dist(this.value)" />
+            <span id="s6DistLabel" class="mono font-extrabold text-indigo-700 text-lg w-8 text-center">4</span>
+          </div>
+          <div class="flex gap-2">
+            <button id="s6MergeBtn" onclick="mergeS6()" class="btn-tap px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow">
+              ✨ একসাথে মিশিয়ে দেখো!
+            </button>
+            <button onclick="resetS6()" class="btn-tap px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base border border-slate-300">
+              ↺ আলাদা করো
+            </button>
+          </div>
+        </div>
+
+        <!-- Mirror SVG Stage -->
+        <div class="card p-3 sm:p-4 relative overflow-hidden">
+          <div id="s6SparkleBox" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+          <svg id="s6Svg" viewBox="0 0 820 155" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- Dynamic Formula & Real-life Example -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+          <div class="md:col-span-5 card p-3.5 flex items-center justify-center bg-indigo-50/70 border-indigo-200">
+            <div id="s6Eq" class="mono text-xl sm:text-2xl font-extrabold text-slate-900">
+              <span class="text-emerald-700">(+4)</span> + <span class="text-rose-700">(−4)</span> = <span class="text-amber-600">0</span>
+            </div>
+          </div>
+          <div class="md:col-span-7 card p-3.5 flex flex-col justify-center">
+            <div id="s6Example" class="text-base sm:text-lg font-bold text-slate-800">
+              ৪ সিঁড়ি ওঠা + ৪ সিঁড়ি নামা = ঠিক আগের জায়গা (0)!
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-amber-700 mt-1">
+              মনে রেখো: <span class="mono font-bold">0</span>-এর বিপরীত সংখ্যা <span class="mono font-bold">0</span> নিজেই।
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: ABSOLUTE VALUE | | CAGE ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-700 font-bold text-xs sm:text-sm">নিয়ম ৬</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">পরম মান বা <span class="mono text-violet-700">| |</span> খাঁচার রহস্য</h2>
+          <p class="text-sm sm:text-lg text-slate-600 font-medium"><span class="mono font-bold text-violet-700">| |</span> খাঁচা মানে: ০ থেকে সংখ্যাটি কত ঘর দূরে? দূরত্ব কখনো মাইনাস হয় না!</p>
+        </div>
+
+        <!-- Number Pills + Measure Button -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button onclick="selectS7(-6)" class="s7-pill btn-tap px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-200 mono font-bold text-base">−6</button>
+          <button onclick="selectS7(-3)" class="s7-pill btn-tap px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-200 mono font-bold text-base">−3</button>
+          <button onclick="selectS7(-1)" class="s7-pill btn-tap px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-200 mono font-bold text-base">−1</button>
+          <button onclick="selectS7(0)" class="s7-pill btn-tap px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-200 mono font-bold text-base">0</button>
+          <button onclick="selectS7(4)" class="s7-pill btn-tap px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-200 mono font-bold text-base">+4</button>
+          <button onclick="selectS7(6)" class="s7-pill btn-tap px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-200 mono font-bold text-base">+6</button>
+          <button onclick="measureS7()" class="btn-tap px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm sm:text-base shadow ml-1">
+            📏 দূরত্ব মাপো!
+          </button>
+        </div>
+
+        <!-- SVG Distance Machine + Magic Cage Card -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+          <div class="md:col-span-8 card p-3 sm:p-4 flex items-center">
+            <svg id="s7Svg" viewBox="0 0 700 135" class="w-full h-auto"></svg>
+          </div>
+          <div class="md:col-span-4 card p-4 bg-violet-50/70 border-2 border-violet-200 flex flex-col items-center justify-center text-center gap-2">
+            <div class="text-xs sm:text-sm font-bold text-violet-700">ম্যাজিক খাঁচা (Absolute Value)</div>
+            <div class="flex items-center gap-3 mono text-3xl sm:text-4xl font-extrabold">
+              <span class="px-3 py-2 rounded-xl bg-white border-x-4 border-violet-600 text-slate-900" id="s7CageIn">−6</span>
+              <span class="text-violet-600">=</span>
+              <span id="s7CageOut" class="text-emerald-700">6 ঘর</span>
+            </div>
+            <div id="s7CountStatus" class="text-sm font-bold text-slate-600">
+              “দূরত্ব মাপো!” বোতামে ক্লিক করে ধাপগুলো গোনো!
+            </div>
+          </div>
+        </div>
+
+        <!-- Caution Strip -->
+        <div class="px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-center text-sm sm:text-base font-bold text-amber-900">
+          ⚠️ মনে রেখো: <span class="mono">|−6| = 6</span> মানে শুধু দূরত্ব সমান; কিন্তু এমনিতে <span class="mono text-rose-700">−6</span> আর <span class="mono text-emerald-700">+6</span> এক সংখ্যা নয়!
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: ASCENDING ORDER SORTING GAME ==================== -->
+    <section class="slide" data-slide="8">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm">নিয়ম ৭ • খেলার ছলে শেখা</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">সাজানোর খেলা: ছোট থেকে বড় (Ascending Order)</h2>
+        </div>
+
+        <!-- Round Switcher & Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5">
+            <button onclick="loadS8Round(0)" id="s8R0" class="btn-tap px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">রাউন্ড ১</button>
+            <button onclick="loadS8Round(1)" id="s8R1" class="btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm">রাউন্ড ২</button>
+            <button onclick="loadS8Round(2)" id="s8R2" class="btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm">রাউন্ড ৩</button>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="autoSolveS8()" class="btn-tap px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow">
+              ⚡ এক ক্লিকে সাজাও
+            </button>
+            <button onclick="nextS8Round()" class="btn-tap px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+              পরের রাউন্ড →
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Reference Number Line -->
+        <div class="card px-3 py-2">
+          <svg id="s8Svg" viewBox="0 0 820 82" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- Scrambled Tiles -->
+        <div class="card p-4 flex flex-col items-center gap-2">
+          <div class="text-sm font-bold text-slate-600">বাকি থাকা সবচেয়ে <strong>ছোট</strong> সংখ্যাটিতে ক্লিক করো:</div>
+          <div id="s8Pool" class="flex flex-wrap justify-center gap-3 min-h-[54px]"></div>
+        </div>
+
+        <!-- Sorted Slots + Feedback -->
+        <div class="card p-4 flex flex-col items-center gap-2 bg-emerald-50/40 border-emerald-200">
+          <div id="s8Slots" class="flex flex-wrap justify-center items-center gap-2 sm:gap-3 min-h-[54px]"></div>
+          <div id="s8Feedback" class="text-sm sm:text-base font-bold text-indigo-700 text-center">
+            শুরু করো! সবচেয়ে বাঁদিকের সংখ্যা কোনটি?
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: 5 COMMON MISTAKES FLIP CARDS ==================== -->
+    <section class="slide" data-slide="9">
+      <div class="max-w-5xl w-full flex flex-col gap-3 sm:gap-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div class="text-center sm:text-left">
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm">সতর্কতা!</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">এই ৫টি ভুলের ফাঁদে পা দিও না!</h2>
+          </div>
+          <button onclick="revealAllTraps()" class="btn-tap px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow">
+            👁️ সব উত্তর দেখাও
+          </button>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600 font-medium text-center sm:text-left">প্রতিটি কার্ডে ক্লিক করে দেখো সঠিক উত্তর ও তার আসল কারণ:</p>
+
+        <!-- 5 Flip Cards Grid -->
+        <div id="s9Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: SUMMARY & PART C TEASER ==================== -->
+    <section class="slide" data-slide="10">
+      <div class="max-w-4xl w-full flex flex-col items-center gap-4">
+        <div class="stagger stagger-1 w-full p-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-center shadow-lg">
+          <div class="text-2xl sm:text-3xl font-extrabold">🎉 দারুণ! সংখ্যারেখার সব আসল লজিক এখন পরিষ্কার!</div>
+        </div>
+
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="stagger stagger-1 card p-3.5 border-l-4 border-emerald-500 flex items-center gap-3">
+            <span class="text-2xl">✅</span>
+            <span class="font-bold text-slate-800 text-base sm:text-lg">ডানদিকের সংখ্যা সবসময় বড় (<span class="mono">&gt;</span>)</span>
+          </div>
+          <div class="stagger stagger-2 card p-3.5 border-l-4 border-rose-500 flex items-center gap-3">
+            <span class="text-2xl">✅</span>
+            <span class="font-bold text-slate-800 text-base sm:text-lg">মাইনাস বসলে বড়-ছোট উল্টে যায়</span>
+          </div>
+          <div class="stagger stagger-2 card p-3.5 border-l-4 border-amber-500 flex items-center gap-3">
+            <span class="text-2xl">✅</span>
+            <span class="font-bold text-slate-800 text-base sm:text-lg"><span class="mono">0</span> সব মাইনাসের চেয়ে বড়, আর <span class="mono">−1</span> সবচেয়ে বড় ঋণাত্মক পূর্ণসংখ্যা</span>
+          </div>
+          <div class="stagger stagger-3 card p-3.5 border-l-4 border-indigo-500 flex items-center gap-3">
+            <span class="text-2xl">✅</span>
+            <span class="font-bold text-slate-800 text-base sm:text-lg">বিপরীত সংখ্যা দুটি মিলে সবসময় <span class="mono">0</span> হয়</span>
+          </div>
+          <div class="stagger stagger-3 card p-3.5 border-l-4 border-violet-500 flex items-center gap-3 sm:col-span-2">
+            <span class="text-2xl">✅</span>
+            <span class="font-bold text-slate-800 text-base sm:text-lg"><span class="mono">| |</span> মানে <span class="mono">0</span> থেকে শুধু দূরত্ব (সবসময় ধনাত্মক বা <span class="mono">0</span>)</span>
+          </div>
+        </div>
+
+        <div class="stagger stagger-4 w-full card p-4 bg-indigo-50 border-2 border-indigo-200 text-center">
+          <div class="text-xs sm:text-sm font-bold text-indigo-600 uppercase tracking-wider">পরের ক্লাস</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-indigo-950 mt-1">
+            পার্ট C: হাতে-কলমে সমাধান ও মজার অনুশীলন
+          </div>
+        </div>
+
+        <button onclick="goToSlide(1)"
+          class="stagger stagger-4 btn-tap px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base sm:text-lg shadow">
+          ↺ আবার পার্ট B প্রথম থেকে দেখো
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="w-full px-3 sm:px-6 py-2.5 bg-white/95 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0 z-20">
+    <button id="prevBtn" onclick="prevSlide()"
+      class="btn-tap px-3.5 sm:px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-sm sm:text-base border border-slate-300">
+      ← আগের স্লাইড
+    </button>
+
+    <div id="bottomDots" class="hidden sm:flex items-center gap-1.5"></div>
+    <span id="mobileCounter" class="sm:hidden text-sm font-bold text-slate-600">1 / 10</span>
+
+    <button id="nextBtn" onclick="nextSlide()"
+      class="btn-tap px-3.5 sm:px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white font-extrabold text-sm sm:text-base shadow">
+      পরের স্লাইড →
+    </button>
+  </footer>
+
+  <script>
+    // ==================== SAFE WEB AUDIO CHIMES ====================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function playTone(freq = 520, duration = 0.08, type = 'sine', gainVal = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playClick() { playTone(560, 0.06, 'triangle', 0.06); }
+    function playSuccess() {
+      playTone(523, 0.1, 'sine', 0.08);
+      setTimeout(() => playTone(659, 0.14, 'sine', 0.08), 80);
+    }
+    function playError() { playTone(210, 0.16, 'sawtooth', 0.05); }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'সাউন্ড' : 'মিউট';
+    }
+
+    // ==================== HELPER: FORMAT SIGNED NUMBER ====================
+    function fmtNum(n) {
+      if (n > 0) return `+${n}`;
+      if (n < 0) return `−${Math.abs(n)}`;
+      return '0';
+    }
+
+    // ==================== SLIDE NAVIGATION ====================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+    let activeTimers = [];
+
+    function clearAllTimers() {
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+    }
+
+    function buildDots() {
+      const box = document.getElementById('bottomDots');
+      box.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const d = document.createElement('button');
+        d.setAttribute('aria-label', `স্লাইড ${i}`);
+        d.onclick = () => goToSlide(i);
+        d.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+          (i === currentSlide ? 'w-7 bg-indigo-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400');
+        box.appendChild(d);
+      }
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      clearAllTimers();
+      playClick();
+      slides.forEach((s, idx) => {
+        const num = idx + 1;
+        s.classList.remove('active', 'prev-out');
+        if (num === n) s.classList.add('active');
+        else if (num < n) s.classList.add('prev-out');
+      });
+      currentSlide = n;
+      document.getElementById('headerSlideBadge').textContent = `স্লাইড ${n} / ${totalSlides}`;
+      document.getElementById('mobileCounter').textContent = `${n} / ${totalSlides}`;
+      document.getElementById('topProgressBar').style.width = `${(n / totalSlides) * 100}%`;
+      document.getElementById('prevBtn').disabled = n === 1;
+      document.getElementById('nextBtn').disabled = n === totalSlides;
+      buildDots();
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 1) goToSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    // ==================== SLIDE 1: MINI SVG TICKS ====================
+    function renderS1Ticks() {
+      const g = document.getElementById('s1Ticks');
+      g.innerHTML = '';
+      for (let i = -5; i <= 5; i++) {
+        const x = 60 + ((i + 5) / 10) * 640;
+        const isZero = i === 0;
+        const color = i < 0 ? '#dc2626' : isZero ? '#d97706' : '#059669';
+        g.innerHTML += `
+          <circle cx="${x}" cy="50" r="${isZero ? 11 : 7}" fill="${color}" stroke="#ffffff" stroke-width="3"/>
+          <text x="${x}" y="88" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="${isZero ? 22 : 18}" fill="${color}">${fmtNum(i)}</text>
+        `;
+      }
+    }
+
+    // ==================== SLIDE 2: NUMBER LINE COMPARATOR ====================
+    let s2A = -7, s2B = -2, s2NextTurn = 'A';
+
+    function setS2Pair(a, b) {
+      s2A = a; s2B = b;
+      playClick();
+      renderS2();
+    }
+
+    function clickS2Tick(val) {
+      if (s2NextTurn === 'A') { s2A = val; s2NextTurn = 'B'; }
+      else { s2B = val; s2NextTurn = 'A'; }
+      playClick();
+      renderS2();
+    }
+
+    function renderS2() {
+      const svg = document.getElementById('s2Svg');
+      const xOf = (n) => 42 + ((n + 8) / 16) * 736;
+      const xA = xOf(s2A), xB = xOf(s2B);
+
+      let html = `
+        <line x1="26" y1="86" x2="794" y2="86" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+      `;
+      // Bridge arrow between A and B
+      if (s2A !== s2B) {
+        const leftX = Math.min(xA, xB), rightX = Math.max(xA, xB);
+        html += `
+          <line x1="${leftX}" y1="54" x2="${rightX - 10}" y2="54" stroke="#059669" stroke-width="5" stroke-dasharray="7 5"/>
+          <polygon points="${rightX},54 ${rightX - 14},46 ${rightX - 14},62" fill="#059669"/>
+        `;
+      }
+
+      for (let i = -8; i <= 8; i++) {
+        const x = xOf(i);
+        const col = i < 0 ? '#dc2626' : i === 0 ? '#d97706' : '#059669';
+        html += `
+          <g style="cursor:pointer" onclick="clickS2Tick(${i})">
+            <circle cx="${x}" cy="86" r="16" fill="transparent"/>
+            <line x1="${x}" y1="77" x2="${x}" y2="95" stroke="${col}" stroke-width="${i === 0 ? 4 : 2.5}"/>
+            <text x="${x}" y="118" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="14" fill="${col}">${fmtNum(i)}</text>
+          </g>
+        `;
+      }
+
+      // Pins
+      const aWins = s2A > s2B, bWins = s2B > s2A;
+      html += `
+        <g>
+          <circle cx="${xA}" cy="86" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>
+          <rect x="${xA - 18}" y="16" width="36" height="24" rx="8" fill="#0284c7"/>
+          <text x="${xA}" y="33" text-anchor="middle" font-family="Hind Siliguri" font-weight="800" font-size="14" fill="#fff">${aWins ? '👑 A' : 'A'}</text>
+        </g>
+        <g>
+          <circle cx="${xB}" cy="86" r="11" fill="#7c3aed" stroke="#ffffff" stroke-width="3"/>
+          <rect x="${xB - 18}" y="16" width="36" height="24" rx="8" fill="#7c3aed"/>
+          <text x="${xB}" y="33" text-anchor="middle" font-family="Hind Siliguri" font-weight="800" font-size="14" fill="#fff">${bWins ? '👑 B' : 'B'}</text>
+        </g>
+      `;
+      svg.innerHTML = html;
+
+      // Update comparison box
+      document.getElementById('s2ValA').textContent = fmtNum(s2A);
+      document.getElementById('s2ValB').textContent = fmtNum(s2B);
+      const sym = document.getElementById('s2Symbol');
+      const logic = document.getElementById('s2LogicText');
+
+      if (s2A > s2B) {
+        sym.textContent = '>';
+        logic.innerHTML = `<span class="mono font-extrabold text-sky-700">${fmtNum(s2A)}</span> ডানদিকে আছে, তাই <span class="mono font-extrabold text-emerald-700">${fmtNum(s2A)}</span> বড় (<span class="mono font-extrabold">${fmtNum(s2A)} &gt; ${fmtNum(s2B)}</span>)।`;
+      } else if (s2A < s2B) {
+        sym.textContent = '<';
+        if (s2A < 0 && s2B < 0) {
+          logic.innerHTML = `₹${Math.abs(s2B)} দেনা থাকা ভালো, নাকি ₹${Math.abs(s2A)} দেনা? অবশ্যই ₹${Math.abs(s2B)} দেনা! তাই <span class="mono font-extrabold text-emerald-700">${fmtNum(s2B)}</span> বড় (<span class="mono font-extrabold">${fmtNum(s2B)} &gt; ${fmtNum(s2A)}</span>)।`;
+        } else {
+          logic.innerHTML = `<span class="mono font-extrabold text-violet-700">${fmtNum(s2B)}</span> ডানদিকে আছে, তাই <span class="mono font-extrabold text-emerald-700">${fmtNum(s2B)}</span> বড় (<span class="mono font-extrabold">${fmtNum(s2A)} &lt; ${fmtNum(s2B)}</span>)।`;
+        }
+      } else {
+        sym.textContent = '=';
+        logic.innerHTML = `দুটি সংখ্যাই ঠিক একই জায়গায় আছে! তাই <span class="mono font-extrabold">${fmtNum(s2A)} = ${fmtNum(s2B)}</span>।`;
+      }
+    }
+
+    // ==================== SLIDE 3: MINUS SWITCH ====================
+    let s3Low = 2, s3High = 8, s3Negative = false;
+
+    function setS3Base(low, high) {
+      s3Low = low; s3High = high;
+      ['2_8', '3_10', '1_5'].forEach(k => {
+        const el = document.getElementById(`s3Pair_${k}`);
+        el.className = 'btn-tap px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 font-bold mono text-sm sm:text-base';
+      });
+      document.getElementById(`s3Pair_${low}_${high}`).className = 'btn-tap px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold mono text-sm sm:text-base';
+      playClick();
+      renderS3();
+    }
+
+    function toggleS3Sign() {
+      s3Negative = !s3Negative;
+      playTone(s3Negative ? 320 : 620, 0.14, 'triangle', 0.08);
+      renderS3();
+    }
+
+    function renderS3() {
+      const svg = document.getElementById('s3Svg');
+      const baseY = 135;
+      const hLow = (s3Low / 10) * 105;
+      const hHigh = (s3High / 10) * 105;
+
+      const yLow = s3Negative ? baseY : baseY - hLow;
+      const yHigh = s3Negative ? baseY : baseY - hHigh;
+      const color = s3Negative ? '#dc2626' : '#059669';
+      const fillSoft = s3Negative ? '#fee2e2' : '#d1fae5';
+
+      svg.innerHTML = `
+        <!-- Sky / Ground tint -->
+        <rect x="10" y="10" width="440" height="125" rx="12" fill="${s3Negative ? '#f8fafc' : '#ecfdf5'}" opacity="0.7"/>
+        <rect x="10" y="135" width="440" height="125" rx="12" fill="${s3Negative ? '#fef2f2' : '#f8fafc'}" opacity="0.8"/>
+        <!-- Baseline 0 -->
+        <line x1="20" y1="${baseY}" x2="440" y2="${baseY}" stroke="#d97706" stroke-width="4" stroke-dasharray="8 4"/>
+        <text x="230" y="${baseY - 7}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="14" fill="#b45309">সীমানা = 0</text>
+        <!-- Left Tower -->
+        <rect x="85" y="${yLow}" width="90" height="${hLow}" rx="10" fill="${fillSoft}" stroke="${color}" stroke-width="4" style="transition: all 0.55s cubic-bezier(0.34,1.56,0.64,1);"/>
+        <text x="130" y="${s3Negative ? yLow + hLow + 22 : yLow - 10}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="22" fill="${color}">${s3Negative ? '−' + s3Low : '+' + s3Low}</text>
+        <!-- Right Tower -->
+        <rect x="285" y="${yHigh}" width="90" height="${hHigh}" rx="10" fill="${fillSoft}" stroke="${color}" stroke-width="4" style="transition: all 0.55s cubic-bezier(0.34,1.56,0.64,1);"/>
+        <text x="330" y="${s3Negative ? yHigh + hHigh + 22 : yHigh - 10}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="22" fill="${color}">${s3Negative ? '−' + s3High : '+' + s3High}</text>
+      `;
+
+      const modeBadge = document.getElementById('s3ModeBadge');
+      const leftEq = document.getElementById('s3LeftEq');
+      const rightEq = document.getElementById('s3RightEq');
+      const op = document.getElementById('s3Op');
+      const exp = document.getElementById('s3Explain');
+      const btn = document.getElementById('s3FlipBtn');
+
+      if (!s3Negative) {
+        modeBadge.className = 'inline-block mx-auto px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm';
+        modeBadge.textContent = 'প্লাস মোড (জমা টাকা ↑)';
+        leftEq.textContent = `+${s3Low}`; leftEq.className = 'text-emerald-700';
+        rightEq.textContent = `+${s3High}`; rightEq.className = 'text-emerald-700';
+        op.textContent = '<';
+        op.style.transform = 'rotate(0deg)';
+        exp.innerHTML = `${s3High} টাকা জমা &gt; ${s3Low} টাকা জমা! তাই <span class="mono text-emerald-700">+${s3High}</span> বড়।`;
+        btn.className = 'btn-tap px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-extrabold text-base sm:text-lg shadow-lg flex items-center gap-2';
+      } else {
+        modeBadge.className = 'inline-block mx-auto px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-bold text-sm';
+        modeBadge.textContent = 'মাইনাস মোড (ধার বা গভীরতা ↓)';
+        leftEq.textContent = `−${s3Low}`; leftEq.className = 'text-rose-700';
+        rightEq.textContent = `−${s3High}`; rightEq.className = 'text-rose-700';
+        op.textContent = '>';
+        op.style.transform = 'rotate(360deg)';
+        exp.innerHTML = `মাইনাস চিহ্ন বসলেই বড়-ছোটর খেলা উল্টে যায়! তাই <span class="mono text-emerald-700">−${s3Low}</span> বড়।`;
+        btn.className = 'btn-tap px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg flex items-center gap-2';
+      }
+    }
+
+    // ==================== SLIDE 4: ZERO POWER & BALANCE ====================
+    function renderS4Line() {
+      const svg = document.getElementById('s4LineSvg');
+      let html = `<line x1="25" y1="36" x2="735" y2="36" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>`;
+      for (let i = -5; i <= 4; i++) {
+        const x = 50 + ((i + 5) / 9) * 660;
+        const isKing = i === -1, isZero = i === 0, isPos1 = i === 1;
+        const col = i < 0 ? '#dc2626' : isZero ? '#d97706' : '#059669';
+        const r = (isKing || isZero || isPos1) ? 10 : 6;
+        html += `
+          <circle cx="${x}" cy="36" r="${r}" fill="${col}" stroke="#fff" stroke-width="2.5"/>
+          <text x="${x}" y="68" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="${(isKing || isZero || isPos1) ? 18 : 15}" fill="${col}">${fmtNum(i)}</text>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    function setS4Scale(a, b) {
+      playClick();
+      document.getElementById('s4PanLeft').textContent = fmtNum(a);
+      document.getElementById('s4PanRight').textContent = fmtNum(b);
+      const beam = document.getElementById('s4Beam');
+      const txt = document.getElementById('s4ScaleText');
+      if (a > b) {
+        beam.style.transform = 'rotate(-10deg)';
+        txt.innerHTML = `<span class="mono font-extrabold">${fmtNum(a)}</span> বড় ও ভারী! তাই <span class="mono font-extrabold">${fmtNum(a)} &gt; ${fmtNum(b)}</span>`;
+      } else {
+        beam.style.transform = 'rotate(10deg)';
+        txt.innerHTML = `<span class="mono font-extrabold">${fmtNum(b)}</span> বড় ও ভারী! তাই <span class="mono font-extrabold">${fmtNum(a)} &lt; ${fmtNum(b)}</span>`;
+      }
+    }
+
+    // ==================== SLIDE 5: FROG / ORB HOPPER ====================
+    let s5Pos = -5, s5Prev = -5;
+
+    function s5SetPos(n) {
+      s5Prev = s5Pos; s5Pos = n;
+      playClick();
+      renderS5(false);
+      document.getElementById('s5Formula').innerHTML = `এখন অবস্থান: <span class="mono text-indigo-700">${fmtNum(s5Pos)}</span> — ডানে বা বাঁয়ে লাফ দিয়ে দেখো!`;
+    }
+
+    function s5Hop(delta) {
+      const next = Math.max(-8, Math.min(8, s5Pos + delta));
+      if (next === s5Pos) return;
+      s5Prev = s5Pos; s5Pos = next;
+      playTone(delta > 0 ? 640 : 420, 0.1, 'sine', 0.08);
+      renderS5(true);
+      const word = delta > 0 ? 'পরবর্তী' : 'পূর্ববর্তী';
+      const opStr = delta > 0 ? '+ 1' : '− 1';
+      document.getElementById('s5Formula').innerHTML =
+        `<span class="mono text-indigo-700">${fmtNum(s5Prev)} ${opStr} = ${fmtNum(s5Pos)}</span> &nbsp;(${fmtNum(s5Prev)}-এর ${word} সংখ্যা হলো <span class="mono text-emerald-700">${fmtNum(s5Pos)}</span>)`;
+    }
+
+    function renderS5(showArc) {
+      const svg = document.getElementById('s5Svg');
+      const xOf = (n) => 42 + ((n + 8) / 16) * 736;
+      const xCur = xOf(s5Pos), xOld = xOf(s5Prev);
+      let html = `<line x1="26" y1="108" x2="794" y2="108" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>`;
+
+      if (showArc && s5Prev !== s5Pos) {
+        const midX = (xOld + xCur) / 2;
+        html += `<path d="M ${xOld} 96 Q ${midX} 20 ${xCur} 96" fill="none" stroke="#4f46e5" stroke-width="4" stroke-dasharray="6 5"/>`;
+      }
+
+      for (let i = -8; i <= 8; i++) {
+        const x = xOf(i);
+        const col = i < 0 ? '#dc2626' : i === 0 ? '#d97706' : '#059669';
+        html += `
+          <g style="cursor:pointer" onclick="s5SetPos(${i})">
+            <circle cx="${x}" cy="108" r="14" fill="transparent"/>
+            <line x1="${x}" y1="99" x2="${x}" y2="117" stroke="${col}" stroke-width="${i === 0 ? 4 : 2.5}"/>
+            <text x="${x}" y="140" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="14" fill="${col}">${fmtNum(i)}</text>
+          </g>
+        `;
+      }
+      // Orb / Frog
+      html += `
+        <g transform="translate(${xCur}, 78)" style="transition: transform 0.38s cubic-bezier(0.34,1.56,0.64,1);">
+          <circle cx="0" cy="0" r="20" fill="#4f46e5" stroke="#ffffff" stroke-width="3"/>
+          <text x="0" y="7" text-anchor="middle" font-size="22">🐸</text>
+        </g>
+      `;
+      svg.innerHTML = html;
+    }
+
+    // ==================== SLIDE 6: MIRROR MAGIC ====================
+    let s6Dist = 4, s6Merged = false;
+
+    function setS6Dist(val) {
+      s6Dist = parseInt(val, 10);
+      s6Merged = false;
+      document.getElementById('s6DistLabel').textContent = s6Dist;
+      renderS6();
+    }
+
+    function mergeS6() {
+      if (s6Merged) return;
+      s6Merged = true;
+      playSuccess();
+      renderS6();
+      // Sparkle burst
+      const box = document.getElementById('s6SparkleBox');
+      box.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        const angle = (i / 16) * Math.PI * 2;
+        const r = 45 + Math.random() * 45;
+        sp.style.setProperty('--dx', `${Math.cos(angle) * r}px`);
+        sp.style.setProperty('--dy', `${Math.sin(angle) * r}px`);
+        sp.style.background = i % 2 === 0 ? '#f59e0b' : '#4f46e5';
+        box.appendChild(sp);
+      }
+    }
+
+    function resetS6() {
+      s6Merged = false;
+      document.getElementById('s6SparkleBox').innerHTML = '';
+      playClick();
+      renderS6();
+    }
+
+    function renderS6() {
+      const svg = document.getElementById('s6Svg');
+      const xOf = (n) => 42 + ((n + 8) / 16) * 736;
+      const xZero = xOf(0);
+      const xPos = s6Merged ? xZero : xOf(s6Dist);
+      const xNeg = s6Merged ? xZero : xOf(-s6Dist);
+
+      let html = `
+        <!-- Mirror beam at 0 -->
+        <line x1="${xZero}" y1="12" x2="${xZero}" y2="122" stroke="#f59e0b" stroke-width="5" stroke-dasharray="6 4"/>
+        <text x="${xZero}" y="14" text-anchor="middle" font-family="Hind Siliguri" font-weight="800" font-size="13" fill="#b45309">আয়না (0)</text>
+        <line x1="26" y1="108" x2="794" y2="108" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+      `;
+
+      if (!s6Merged) {
+        const mLeft = (xNeg + xZero) / 2, mRight = (xZero + xPos) / 2;
+        html += `
+          <path d="M ${xNeg} 98 Q ${mLeft} 28 ${xZero} 98" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>
+          <path d="M ${xZero} 98 Q ${mRight} 28 ${xPos} 98" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="5 4"/>
+          <text x="${mLeft}" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#dc2626">${s6Dist} ঘর দূরে</text>
+          <text x="${mRight}" y="54" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="14" fill="#059669">${s6Dist} ঘর দূরে</text>
+        `;
+      }
+
+      for (let i = -8; i <= 8; i++) {
+        const x = xOf(i);
+        const col = i < 0 ? '#dc2626' : i === 0 ? '#d97706' : '#059669';
+        html += `
+          <line x1="${x}" y1="100" x2="${x}" y2="116" stroke="${col}" stroke-width="${i === 0 ? 4 : 2}"/>
+          <text x="${x}" y="138" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13" fill="${col}">${fmtNum(i)}</text>
+        `;
+      }
+
+      html += `
+        <circle cx="${xNeg}" cy="108" r="14" fill="#dc2626" stroke="#fff" stroke-width="3" style="transition: cx 0.65s ease-in-out;"/>
+        <circle cx="${xPos}" cy="108" r="14" fill="#059669" stroke="#fff" stroke-width="3" style="transition: cx 0.65s ease-in-out;"/>
+      `;
+      if (s6Merged) {
+        html += `<circle cx="${xZero}" cy="108" r="18" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+                 <text x="${xZero}" y="114" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="16" fill="#fff">0</text>`;
+      }
+      svg.innerHTML = html;
+
+      document.getElementById('s6Eq').innerHTML =
+        `<span class="text-emerald-700">(+${s6Dist})</span> + <span class="text-rose-700">(−${s6Dist})</span> = <span class="text-amber-600">0</span>`;
+      document.getElementById('s6Example').textContent =
+        `${s6Dist} সিঁড়ি ওঠা + ${s6Dist} সিঁড়ি নামা = ঠিক আগের জায়গা (0)!`;
+    }
+
+    // ==================== SLIDE 7: ABSOLUTE VALUE MACHINE ====================
+    let s7Target = -6;
+
+    function selectS7(val) {
+      clearAllTimers();
+      s7Target = val;
+      playClick();
+      document.getElementById('s7CageIn').textContent = fmtNum(val);
+      document.getElementById('s7CageOut').textContent = `${Math.abs(val)} ঘর`;
+      document.getElementById('s7CountStatus').textContent = '“দূরত্ব মাপো!” বোতামে ক্লিক করে ধাপগুলো গোনো!';
+      renderS7(0);
+    }
+
+    function measureS7() {
+      clearAllTimers();
+      const abs = Math.abs(s7Target);
+      if (abs === 0) {
+        playSuccess();
+        document.getElementById('s7CountStatus').textContent = '০ থেকে ০-এর দূরত্ব = 0 ঘর!';
+        renderS7(0);
+        return;
+      }
+      for (let step = 1; step <= abs; step++) {
+        const t = setTimeout(() => {
+          playTone(420 + step * 55, 0.08, 'sine', 0.07);
+          renderS7(step);
+          document.getElementById('s7CountStatus').textContent = `মাপছি... ${step} ঘর!`;
+          if (step === abs) {
+            document.getElementById('s7CountStatus').textContent = `মোট দূরত্ব = ${abs} ঘর (সবসময় ধনাত্মক!)`;
+          }
+        }, step * 280);
+        activeTimers.push(t);
+      }
+    }
+
+    function renderS7(stepsShown) {
+      const svg = document.getElementById('s7Svg');
+      const xOf = (n) => 36 + ((n + 7) / 14) * 628;
+      let html = `<line x1="22" y1="92" x2="678" y2="92" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>`;
+
+      // Animated arcs from 0 toward s7Target
+      const dir = s7Target >= 0 ? 1 : -1;
+      for (let s = 1; s <= stepsShown; s++) {
+        const a = (s - 1) * dir, b = s * dir;
+        const x1 = xOf(a), x2 = xOf(b), mid = (x1 + x2) / 2;
+        html += `
+          <path d="M ${x1} 85 Q ${mid} 36 ${x2} 85" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+          <text x="${mid}" y="52" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="13" fill="#4f46e5">${s}</text>
+        `;
+      }
+
+      for (let i = -7; i <= 7; i++) {
+        const x = xOf(i);
+        const col = i < 0 ? '#dc2626' : i === 0 ? '#d97706' : '#059669';
+        const isTarget = i === s7Target;
+        html += `
+          <circle cx="${x}" cy="92" r="${isTarget ? 10 : i === 0 ? 8 : 4.5}" fill="${isTarget ? '#4f46e5' : col}" stroke="#fff" stroke-width="2"/>
+          <text x="${x}" y="118" text-anchor="middle" font-family="JetBrains Mono" font-weight="${isTarget ? 800 : 600}" font-size="${isTarget ? 15 : 12}" fill="${isTarget ? '#4f46e5' : col}">${fmtNum(i)}</text>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    // ==================== SLIDE 8: ASCENDING SORTING GAME ====================
+    const s8Rounds = [
+      [3, -7, 0, -2, 5],
+      [-1, -9, -4, 2, 0],
+      [-6, 6, -3, -8, 1]
+    ];
+    let s8RoundIdx = 0;
+    let s8Remaining = [];
+    let s8Sorted = [];
+
+    function loadS8Round(idx) {
+      clearAllTimers();
+      s8RoundIdx = idx;
+      s8Remaining = [...s8Rounds[idx]];
+      s8Sorted = [];
+      [0, 1, 2].forEach(i => {
+        document.getElementById(`s8R${i}`).className =
+          i === idx
+            ? 'btn-tap px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-sm'
+            : 'btn-tap px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm';
+      });
+      document.getElementById('s8Feedback').textContent = 'শুরু করো! সবচেয়ে বাঁদিকের (সবচেয়ে ছোট) সংখ্যা কোনটি?';
+      document.getElementById('s8Feedback').className = 'text-sm sm:text-base font-bold text-indigo-700 text-center';
+      renderS8();
+    }
+
+    function nextS8Round() {
+      loadS8Round((s8RoundIdx + 1) % s8Rounds.length);
+    }
+
+    function pickS8Tile(val, btnEl) {
+      const smallest = Math.min(...s8Remaining);
+      if (val === smallest) {
+        playSuccess();
+        s8Remaining = s8Remaining.filter(v => v !== val);
+        s8Sorted.push(val);
+        if (s8Remaining.length === 0) {
+          document.getElementById('s8Feedback').innerHTML = `🎉 দারুণ! সঠিক ক্রম: <span class="mono font-extrabold text-emerald-700">${s8Sorted.map(fmtNum).join(' &lt; ')}</span>`;
+          document.getElementById('s8Feedback').className = 'text-base sm:text-lg font-extrabold text-emerald-700 text-center pop-in';
+        } else {
+          document.getElementById('s8Feedback').textContent = `সঠিক! ${fmtNum(val)} বসে গেছে। এবার বাকিগুলোর মধ্যে সবচেয়ে ছোটটা খোঁজো!`;
+          document.getElementById('s8Feedback').className = 'text-sm sm:text-base font-bold text-emerald-700 text-center';
+        }
+        renderS8();
+      } else {
+        playError();
+        if (btnEl) {
+          btnEl.classList.remove('shake');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('shake');
+        }
+        document.getElementById('s8Feedback').textContent = 'আরেকটু বাঁদিকে খুঁজো! এর চেয়েও ছোট সংখ্যা বাকি আছে।';
+        document.getElementById('s8Feedback').className = 'text-sm sm:text-base font-bold text-rose-600 text-center';
+      }
+    }
+
+    function autoSolveS8() {
+      clearAllTimers();
+      const order = [...s8Remaining].sort((a, b) => a - b);
+      order.forEach((val, idx) => {
+        const t = setTimeout(() => pickS8Tile(val, null), idx * 360);
+        activeTimers.push(t);
+      });
+    }
+
+    function renderS8() {
+      // Reference line (-9 to +7)
+      const svg = document.getElementById('s8Svg');
+      const xOf = (n) => 36 + ((n + 9) / 16) * 748;
+      let html = `<line x1="20" y1="42" x2="800" y2="42" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>`;
+      for (let i = -9; i <= 7; i++) {
+        const x = xOf(i);
+        const col = i < 0 ? '#dc2626' : i === 0 ? '#d97706' : '#059669';
+        const isPlaced = s8Sorted.includes(i);
+        html += `
+          <circle cx="${x}" cy="42" r="${isPlaced ? 10 : 4}" fill="${isPlaced ? col : '#94a3b8'}" stroke="${isPlaced ? '#fff' : 'none'}" stroke-width="2"/>
+          <text x="${x}" y="68" text-anchor="middle" font-family="JetBrains Mono" font-weight="${isPlaced ? 800 : 600}" font-size="${isPlaced ? 14 : 11}" fill="${isPlaced ? col : '#64748b'}">${fmtNum(i)}</text>
+        `;
+      }
+      svg.innerHTML = html;
+
+      // Pool
+      const pool = document.getElementById('s8Pool');
+      pool.innerHTML = '';
+      s8Remaining.forEach(val => {
+        const b = document.createElement('button');
+        const colCls = val < 0 ? 'bg-rose-50 border-rose-400 text-rose-700' : val === 0 ? 'bg-amber-50 border-amber-400 text-amber-800' : 'bg-emerald-50 border-emerald-400 text-emerald-700';
+        b.className = `btn-tap px-5 py-2.5 rounded-2xl border-2 mono text-xl font-extrabold shadow-sm ${colCls}`;
+        b.textContent = fmtNum(val);
+        b.onclick = () => pickS8Tile(val, b);
+        pool.appendChild(b);
+      });
+
+      // Slots
+      const slots = document.getElementById('s8Slots');
+      slots.innerHTML = '';
+      const total = s8Rounds[s8RoundIdx].length;
+      for (let i = 0; i < total; i++) {
+        if (i > 0) {
+          slots.innerHTML += `<span class="mono font-black text-slate-400 text-xl">&lt;</span>`;
+        }
+        if (i < s8Sorted.length) {
+          const val = s8Sorted[i];
+          const colCls = val < 0 ? 'bg-rose-600 text-white' : val === 0 ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white';
+          slots.innerHTML += `<div class="pop-in w-14 h-12 rounded-xl mono text-xl font-extrabold flex items-center justify-center shadow ${colCls}">${fmtNum(val)}</div>`;
+        } else {
+          slots.innerHTML += `<div class="w-14 h-12 rounded-xl border-2 border-dashed border-slate-300 bg-white flex items-center justify-center text-slate-400 font-bold">?</div>`;
+        }
+      }
+    }
+
+    // ==================== SLIDE 9: 5 TRAP FLIP CARDS ====================
+    const trapsData = [
+      { wrong: '−9 > −3', right: '−9 < −3', why: '−9 অনেক বেশি বাঁদিকে (বেশি দেনা)' },
+      { wrong: '−4-এর পরের সংখ্যা −5', right: '−3', why: 'পরের সংখ্যা মানে ১ ঘর ডানদিকে' },
+      { wrong: '0 < −100', right: '0 > −100', why: 'দেনা না থাকা, ₹100 দেনার চেয়ে ভালো' },
+      { wrong: '−1 সবচেয়ে ছোট মাইনাস', right: '−1 সবচেয়ে বড়!', why: '−1 হলো সবচেয়ে বড় ঋণাত্মক পূর্ণসংখ্যা' },
+      { wrong: '+0 ও −0 আলাদা সংখ্যা', right: '0 নিরপেক্ষ!', why: 'শূন্যের কোনো প্লাস বা মাইনাস চিহ্ন নেই' }
+    ];
+
+    function renderS9() {
+      const grid = document.getElementById('s9Grid');
+      grid.innerHTML = '';
+      trapsData.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = 'trap-card';
+        card.onclick = () => { card.classList.toggle('revealed'); playClick(); };
+        card.innerHTML = `
+          <div class="trap-inner">
+            <div class="trap-face bg-rose-50 border-2 border-rose-300 shadow-sm">
+              <div class="text-xs font-bold text-rose-600 mb-1">❌ সাধারণ ভুল #${idx + 1} (ক্লিক করো)</div>
+              <div class="text-lg sm:text-xl font-extrabold text-rose-800 line-through">${t.wrong}</div>
+            </div>
+            <div class="trap-face trap-back bg-emerald-50 border-2 border-emerald-400 shadow-sm">
+              <div class="text-xs font-bold text-emerald-700 mb-1">✅ সঠিক উত্তর</div>
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-900">${t.right}</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">${t.why}</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function revealAllTraps() {
+      playSuccess();
+      document.querySelectorAll('.trap-card').forEach((c, i) => {
+        setTimeout(() => c.classList.add('revealed'), i * 100);
+      });
+    }
+
+    // ==================== INITIALIZE ALL ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      buildDots();
+      renderS1Ticks();
+      renderS2();
+      renderS3();
+      renderS4Line();
+      renderS5(false);
+      renderS6();
+      renderS7(0);
+      loadS8Round(0);
+      renderS9();
+    });
+  </script>
+</body>
+</html>

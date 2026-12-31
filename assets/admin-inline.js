@@ -63,6 +63,194 @@
   }
 
   /* ------------------------------------------------------------------------
+     0. Smart Auto Title & Description Extractor (100% Client-Side, Instant)
+     Reads .html / .htm / .txt / .md files or pasted HTML and generates a
+     clean, professional Title, Description, Content Type & Chapter hint.
+     ------------------------------------------------------------------------ */
+  function toEnDigits(s) {
+    return String(s == null ? "" : s).replace(/[\u09e6-\u09ef]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x09e6);
+    });
+  }
+
+  function cleanMetaText(s) {
+    return toEnDigits(String(s || ""))
+      .replace(/somenath\s*das|সোমনাথ\s*দাস/gi, "")
+      .replace(/[\r\n\t]+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function stripBrandNoise(title) {
+    return cleanMetaText(title)
+      .replace(/\s*[|•·—–-]\s*(?:time\s*tale\s*(?:learning|india)|agragami(?:\s*classes)?|interactive\s*(?:ppt|slides?|deck|html)).*$/i, "")
+      .replace(/^(?:time\s*tale\s*(?:learning|india)|agragami(?:\s*classes)?)\s*[×x|—–:\-]\s*/i, "")
+      .replace(/\s*×\s*agragami.*$/i, "")
+      .replace(/\.(?:html?|txt|md|pdf)$/i, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/^[|\-:·,\s]+|[|\-:·,\s]+$/g, "")
+      .trim();
+  }
+
+  function cleanFilename(name) {
+    const base = String(name || "")
+      .replace(/\.(?:html?|txt|md|pdf)$/i, "")
+      .replace(/^agragami[-_]+/i, "")
+      .replace(/\(\d+\)$/, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    if (!base) return "";
+    return toEnDigits(base).replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); })
+      .replace(/\bCh\s*(\d+)/gi, "Ch $1")
+      .replace(/\bPpt\b/gi, "")
+      .replace(/\bHtml\b/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function clipWords(text, maxLen) {
+    const s = cleanMetaText(text);
+    if (s.length <= maxLen) return s;
+    const cut = s.slice(0, maxLen - 1);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut).replace(/[.,;:\-\s]+$/, "") + "…";
+  }
+
+  function sanitizePublicDesc(desc) {
+    return cleanMetaText(desc)
+      .replace(/\b(?:works on|ready for)\s+(?:tv|phone|tablet|mobile|desktop)[^.।]*/gi, "")
+      .replace(/\b\d+\s+(?:animated\s+)?slides?\b/gi, "")
+      .replace(/\s*\(\s*\)\s*/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .replace(/^[|\-:·,\s]+/, "")
+      .trim();
+  }
+
+  function extractMetadata(rawContent, filename) {
+    const raw = String(rawContent || "").trim();
+    const fname = String(filename || "").trim();
+    const isHtml = /<(?:!doctype|html|head|body|title|h[1-3]|p|div|section|meta)\b/i.test(raw) || /\.html?$/i.test(fname);
+
+    let title = "";
+    let desc = "";
+    let detectedType = /ppt|slide|deck/i.test(fname) ? "ppt" : (/pdf/i.test(fname) ? "pdf" : "notes");
+    let chapterNum = null;
+    let partLabel = "";
+    const topics = [];
+
+    if (isHtml && raw && typeof DOMParser !== "undefined") {
+      try {
+        const doc = new DOMParser().parseFromString(raw, "text/html");
+        // Check if slide deck
+        const slideCount = doc.querySelectorAll(".slide, [data-slide], .ppt-slide, .deck-slide, section.slide").length;
+        if (slideCount >= 2) detectedType = "ppt";
+
+        const metaTitle = doc.querySelector('meta[property="og:title"]');
+        const metaDesc = doc.querySelector('meta[name="description"], meta[property="og:description"]');
+
+        // Clean body clone for safe text extraction (no scripts/styles/svgs)
+        const bodyClone = doc.body ? doc.body.cloneNode(true) : null;
+        if (bodyClone) {
+          bodyClone.querySelectorAll("script,style,noscript,svg,iframe,nav,button").forEach(function (n) { n.remove(); });
+        }
+
+        const rawDocTitle = doc.title ? stripBrandNoise(doc.title) : "";
+        const h1El = bodyClone ? bodyClone.querySelector("h1, .hero-title, .slide-title, .title") : null;
+        const h1Text = h1El ? stripBrandNoise(h1El.textContent) : "";
+        const ogTitle = metaTitle ? stripBrandNoise(metaTitle.getAttribute("content")) : "";
+
+        // Pick sharpest, most descriptive title
+        const titleCandidates = [h1Text, rawDocTitle, ogTitle, cleanFilename(fname)].filter(function (t) {
+          return t && t.length >= 4 && !/^(?:document|untitled|index|page|slides?)$/i.test(t);
+        });
+        title = titleCandidates[0] || cleanFilename(fname) || "Study Lesson";
+
+        // Collect unique section headings (h2 / h3) for summarizing decks/guides
+        if (bodyClone) {
+          const seen = new Set([title.toLowerCase()]);
+          bodyClone.querySelectorAll("h2, h3").forEach(function (el) {
+            if (topics.length >= 5) return;
+            const txt = stripBrandNoise(el.textContent);
+            if (!txt || txt.length < 4 || txt.length > 70) return;
+            const key = txt.toLowerCase();
+            if (seen.has(key)) return;
+            if (/^(?:menu|contents?|table of|answer|solution|quiz|summary|note|tip)$/i.test(txt)) return;
+            seen.add(key);
+            topics.push(txt);
+          });
+        }
+
+        // Description priority: clean meta desc -> lead/sub paragraph -> summarized topics
+        const rawMetaDesc = metaDesc ? sanitizePublicDesc(metaDesc.getAttribute("content")) : "";
+        if (rawMetaDesc && rawMetaDesc.length >= 25) {
+          desc = rawMetaDesc;
+        } else if (bodyClone) {
+          const leadEl = bodyClone.querySelector(".lead, .subtitle, .sub, .hero p, header p");
+          const leadTxt = leadEl ? sanitizePublicDesc(leadEl.textContent) : "";
+          if (leadTxt && leadTxt.length >= 25) {
+            desc = leadTxt;
+          } else {
+            const pList = bodyClone.querySelectorAll("p");
+            for (let i = 0; i < pList.length; i++) {
+              const pTxt = sanitizePublicDesc(pList[i].textContent);
+              if (pTxt && pTxt.length >= 30 && pTxt.toLowerCase() !== title.toLowerCase()) {
+                desc = pTxt;
+                break;
+              }
+            }
+          }
+        }
+      } catch {}
+    } else if (raw) {
+      // Plain text / Markdown support
+      const lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      const mdH1 = lines.find(function (l) { return /^#\s+/.test(l); });
+      title = stripBrandNoise(mdH1 ? mdH1.replace(/^#+\s*/, "") : (lines[0] || cleanFilename(fname)));
+      lines.forEach(function (l) {
+        if (/^##\s+/.test(l) && topics.length < 4) topics.push(stripBrandNoise(l.replace(/^#+\s*/, "")));
+      });
+      const firstPara = lines.find(function (l) {
+        return !/^#/.test(l) && l.length >= 30;
+      });
+      if (firstPara) desc = sanitizePublicDesc(firstPara);
+    }
+
+    if (!title) title = cleanFilename(fname) || "Study Lesson";
+    title = clipWords(title, 110);
+
+    if (!desc || desc.length < 22) {
+      if (topics.length >= 2) {
+        const list = topics.slice(0, 4).join(", ");
+        desc = "Covers " + list + " with clear concept explanations and guided practice.";
+      } else if (topics.length === 1) {
+        desc = "Clear visual study lesson covering " + topics[0] + " with examples and practice.";
+      } else {
+        desc = "Structured, step-by-step study resource covering " + title + " with clear examples and revision support.";
+      }
+    }
+    desc = clipWords(desc, 165);
+
+    // Hint chapter number & part label from filename + title
+    const hintSrc = toEnDigits(fname + " " + title);
+    const chM = hintSrc.match(/(?:chapter|ch|lesson|অধ্যায়)[_\s.\-]*(\d+)/i);
+    if (chM) chapterNum = Number(chM[1]);
+    const partLetterM = hintSrc.match(/\bpart[_\s\-]*([a-d])\b/i);
+    const partNumM = hintSrc.match(/(?:part|পর্ব)[_\s\-]*(\d+)/i);
+    if (partLetterM) partLabel = "Part " + partLetterM[1].toUpperCase();
+    else if (partNumM) partLabel = "Part " + partNumM[1];
+
+    return {
+      title: title,
+      description: desc,
+      content_type: detectedType,
+      chapter_num: chapterNum,
+      part_label: partLabel,
+      topics: topics
+    };
+  }
+
+  /* ------------------------------------------------------------------------
      1. School Chapter Notes Modal (chapter_contents)
      ------------------------------------------------------------------------ */
   function ensureModal() {
@@ -99,7 +287,7 @@
             '</div>' +
             '<div class="ttl-adm-field"><label>Lesson Title *</label><input name="title" required placeholder="e.g. Part 1: Concept &amp; Examples"></div>' +
             '<div class="ttl-adm-field"><label>Short Description (optional)</label><input name="description" placeholder="Brief summary for students &amp; SEO"></div>' +
-            '<div class="ttl-adm-field"><label>Upload .html File (recommended)</label><input type="file" id="ttl-adm-file" accept=".html,.htm,text/html"><div class="ttl-adm-file-info" id="ttl-adm-file-info"></div></div>' +
+            '<div class="ttl-adm-field"><label>Upload .html / .txt / .md File (auto-fills Title &amp; Description)</label><input type="file" id="ttl-adm-file" accept=".html,.htm,.txt,.md,text/html,text/plain"><div class="ttl-adm-file-row"><span class="ttl-adm-file-info" id="ttl-adm-file-info"></span><button type="button" class="ttl-adm-gen-btn" id="ttl-adm-autogen"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Generate</button></div></div>' +
             '<div class="ttl-adm-field"><label>Or Paste HTML Code (optional when editing)</label><textarea name="html_content" rows="4" placeholder="Paste full HTML here..."></textarea></div>' +
             '<div class="ttl-adm-grid">' +
               '<div class="ttl-adm-field"><label>External Video URL (optional)</label><input name="video_url" type="url" placeholder="https://youtube.com/..."></div>' +
@@ -130,15 +318,37 @@
     modalEl.addEventListener("click", function (ev) { if (ev.target === modalEl) close(); });
 
     const fileInput = document.getElementById("ttl-adm-file");
+    function applySchoolAutoMeta(raw, fname) {
+      const meta = extractMetadata(raw, fname);
+      formEl.title.value = meta.title;
+      formEl.description.value = meta.description;
+      if (meta.content_type === "ppt" || meta.content_type === "notes") {
+        formEl.content_type.value = meta.content_type;
+      }
+      if (!editingId && meta.chapter_num != null && (!formEl.chapter_num.value || formEl.chapter_num.value === "1")) {
+        formEl.chapter_num.value = String(meta.chapter_num);
+      }
+      fileInfoEl.textContent = "✨ Auto-filled Title & Description" + (fname ? (" from " + fname) : "") + " — edit anytime!";
+    }
     fileInput.addEventListener("change", function () {
       const f = fileInput.files && fileInput.files[0];
       if (!f) { pendingHtml = ""; fileInfoEl.textContent = ""; return; }
       const reader = new FileReader();
       reader.onload = function () {
         pendingHtml = String(reader.result || "");
-        fileInfoEl.textContent = "✓ Loaded " + f.name + " (" + Math.round(pendingHtml.length / 1024) + " KB)";
+        applySchoolAutoMeta(pendingHtml, f.name);
       };
       reader.readAsText(f, "utf-8");
+    });
+    document.getElementById("ttl-adm-autogen").addEventListener("click", function () {
+      const raw = pendingHtml || String(formEl.html_content.value || "");
+      const fname = (fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : "";
+      if (!raw.trim() && !fname) {
+        showBanner(msgEl, "Upload a file or paste HTML first.", true);
+        return;
+      }
+      showBanner(msgEl, "", false);
+      applySchoolAutoMeta(raw, fname);
     });
 
     formEl.addEventListener("submit", handleSave);
@@ -508,7 +718,7 @@
             '</div>' +
             '<div class="ttl-adm-field"><label>Lesson Title *</label><input name="title" required placeholder="e.g. Plus-Minus Sign Rules Complete Guide"></div>' +
             '<div class="ttl-adm-field"><label>Short Description (optional)</label><input name="description" placeholder="Brief summary shown under the title"></div>' +
-            '<div class="ttl-adm-field"><label>Upload .html File (recommended)</label><input type="file" id="ttl-cl-file" accept=".html,.htm,text/html"><div class="ttl-adm-file-info" id="ttl-cl-file-info"></div></div>' +
+            '<div class="ttl-adm-field"><label>Upload .html / .txt / .md File (auto-fills Title &amp; Description)</label><input type="file" id="ttl-cl-file" accept=".html,.htm,.txt,.md,text/html,text/plain"><div class="ttl-adm-file-row"><span class="ttl-adm-file-info" id="ttl-cl-file-info"></span><button type="button" class="ttl-adm-gen-btn" id="ttl-cl-autogen"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Generate</button></div></div>' +
             '<div class="ttl-adm-field"><label>Or Paste HTML Code (optional when editing)</label><textarea name="html_content" rows="4" placeholder="Paste full HTML here..."></textarea></div>' +
             '<div class="ttl-adm-grid">' +
               '<div class="ttl-adm-field"><label>External Video URL (optional)</label><input name="video_url" type="url" placeholder="https://youtube.com/..."></div>' +
@@ -540,15 +750,40 @@
     clModalEl.addEventListener("click", function (ev) { if (ev.target === clModalEl) closeCourseLesson(); });
 
     const fileInput = document.getElementById("ttl-cl-file");
+    function applyCourseAutoMeta(raw, fname) {
+      const meta = extractMetadata(raw, fname);
+      clFormEl.title.value = meta.title;
+      clFormEl.description.value = meta.description;
+      if (meta.content_type === "ppt" || meta.content_type === "notes") {
+        clFormEl.content_type.value = meta.content_type;
+      }
+      if (!editingClId && meta.chapter_num != null && (!clFormEl.chapter_num.value || clFormEl.chapter_num.value === "1")) {
+        clFormEl.chapter_num.value = String(meta.chapter_num);
+      }
+      if (meta.part_label && !clFormEl.part_label.value.trim()) {
+        clFormEl.part_label.value = meta.part_label;
+      }
+      clFileInfoEl.textContent = "✨ Auto-filled Title & Description" + (fname ? (" from " + fname) : "") + " — edit anytime!";
+    }
     fileInput.addEventListener("change", function () {
       const f = fileInput.files && fileInput.files[0];
       if (!f) { clPendingHtml = ""; clFileInfoEl.textContent = ""; return; }
       const reader = new FileReader();
       reader.onload = function () {
         clPendingHtml = String(reader.result || "");
-        clFileInfoEl.textContent = "✓ Loaded " + f.name + " (" + Math.round(clPendingHtml.length / 1024) + " KB)";
+        applyCourseAutoMeta(clPendingHtml, f.name);
       };
       reader.readAsText(f, "utf-8");
+    });
+    document.getElementById("ttl-cl-autogen").addEventListener("click", function () {
+      const raw = clPendingHtml || String(clFormEl.html_content.value || "");
+      const fname = (fileInput.files && fileInput.files[0]) ? fileInput.files[0].name : "";
+      if (!raw.trim() && !fname) {
+        showBanner(clMsgEl, "Upload a file or paste HTML first.", true);
+        return;
+      }
+      showBanner(clMsgEl, "", false);
+      applyCourseAutoMeta(raw, fname);
     });
 
     clFormEl.addEventListener("submit", handleSaveCourseLesson);
@@ -696,6 +931,7 @@
   }
 
   window.TTL_ADMIN_INLINE = {
+    extractMetadata: extractMetadata,
     open: open,
     remove: remove,
     close: close,

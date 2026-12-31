@@ -869,15 +869,50 @@
     if (trSt) trSt.addEventListener("change", function () { state.trackerStatus = trSt.value || ""; renderTracker(); });
     if (trSearch) trSearch.addEventListener("input", function () { state.trackerSearch = trSearch.value || ""; renderTracker(); });
 
-    // HTML file picker -> auto-read into textarea
+    // HTML file picker -> auto-read into textarea & auto-generate professional Title + Description
     const vFile = document.getElementById("v-file");
+    const vFileInfo = document.getElementById("v-file-info");
+    const vAutoGenBtn = document.getElementById("v-auto-gen");
+    function applyVaultAutoMeta(raw, fname, forceOverwrite) {
+      if (!window.TTL_ADMIN_INLINE || !window.TTL_ADMIN_INLINE.extractMetadata) return;
+      const meta = window.TTL_ADMIN_INLINE.extractMetadata(raw, fname);
+      const tEl = document.getElementById("v-title");
+      const dEl = document.getElementById("v-desc");
+      const cEl = document.getElementById("v-ctype");
+      const chEl = document.getElementById("v-chnum");
+      if (tEl && (forceOverwrite || !tEl.value.trim())) tEl.value = meta.title;
+      if (dEl && (forceOverwrite || !dEl.value.trim())) dEl.value = meta.description;
+      if (cEl && (meta.content_type === "ppt" || meta.content_type === "notes")) cEl.value = meta.content_type;
+      if (chEl && meta.chapter_num != null && (!chEl.value || chEl.value === "1" || forceOverwrite)) {
+        chEl.value = String(meta.chapter_num);
+      }
+      if (vFileInfo) {
+        vFileInfo.textContent = "✨ Auto-filled Title & Description" + (fname ? (" from " + fname) : "") + " — edit anytime!";
+      }
+      showToast("✨ Auto-generated Title & Description!");
+    }
     if (vFile) {
       vFile.addEventListener("change", function () {
         const f = vFile.files && vFile.files[0];
-        if (!f) return;
+        if (!f) { if (vFileInfo) vFileInfo.textContent = ""; return; }
         const reader = new FileReader();
-        reader.onload = function () { document.getElementById("v-html").value = String(reader.result || ""); };
-        reader.readAsText(f);
+        reader.onload = function () {
+          const raw = String(reader.result || "");
+          document.getElementById("v-html").value = raw;
+          applyVaultAutoMeta(raw, f.name, true);
+        };
+        reader.readAsText(f, "utf-8");
+      });
+    }
+    if (vAutoGenBtn) {
+      vAutoGenBtn.addEventListener("click", function () {
+        const raw = document.getElementById("v-html").value;
+        const fname = (vFile && vFile.files && vFile.files[0]) ? vFile.files[0].name : "";
+        if (!raw.trim() && !fname) {
+          showToast("Upload a file or paste HTML first.", true);
+          return;
+        }
+        applyVaultAutoMeta(raw, fname, true);
       });
     }
 

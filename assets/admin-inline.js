@@ -122,8 +122,11 @@
       .replace(/\b(?:works on|ready for)\s+(?:tv|phone|tablet|mobile|desktop)[^.।]*/gi, "")
       .replace(/\b\d+\s+(?:animated\s+)?slides?\b/gi, "")
       .replace(/\s*\(\s*\)\s*/g, " ")
+      .replace(/\s*[·•,;:\-]+\s*(?=[.।]|$)/g, "")
+      .replace(/\.{2,}/g, ".")
       .replace(/\s{2,}/g, " ")
-      .replace(/^[|\-:·,\s]+/, "")
+      .replace(/^[|\-:·,.\s]+/, "")
+      .replace(/[\s·•,;:\-]+$/, "")
       .trim();
   }
 
@@ -235,8 +238,8 @@
     const hintSrc = toEnDigits(fname + " " + title);
     const chM = hintSrc.match(/(?:chapter|ch|lesson|অধ্যায়)[_\s.\-]*(\d+)/i);
     if (chM) chapterNum = Number(chM[1]);
-    const partLetterM = hintSrc.match(/\bpart[_\s\-]*([a-d])\b/i);
-    const partNumM = hintSrc.match(/(?:part|পর্ব)[_\s\-]*(\d+)/i);
+    const partLetterM = hintSrc.match(/(?:^|[^a-z0-9])part[_\s\-]*([a-d])(?:[^a-z0-9]|$)/i);
+    const partNumM = hintSrc.match(/(?:^|[^a-z0-9])(?:part|পর্ব)[_\s\-]*(\d+)(?:[^a-z0-9]|$)/i);
     if (partLetterM) partLabel = "Part " + partLetterM[1].toUpperCase();
     else if (partNumM) partLabel = "Part " + partNumM[1];
 

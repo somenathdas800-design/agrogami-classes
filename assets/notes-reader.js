@@ -14,6 +14,9 @@
 
   const qs = new URLSearchParams(window.location.search);
   let activeId = qs.get("id") || "";
+  const courseLessonId = qs.get("course_lesson") || "";
+  const courseSlug = qs.get("course") || "";
+  const isCourseMode = Boolean(courseLessonId);
   let playlist = [];
   let activeItem = null;
   let activeRawHtml = "";
@@ -83,6 +86,11 @@
   }
 
   function backUrlFor(it) {
+    if (isCourseMode) {
+      const slug = (it && it.course_slug) || courseSlug || "";
+      if (slug === "algebra-foundation") return "../../algebra-foundation/";
+      return slug ? ("../../courses/?slug=" + encodeURIComponent(slug)) : "../../courses/";
+    }
     const p = new URLSearchParams();
     const cls = (it && it.class_level) || qs.get("class") || "";
     const brd = (it && it.board) || qs.get("board") || "";
@@ -97,6 +105,10 @@
   }
 
   function readerUrlFor(it) {
+    if (isCourseMode) {
+      const slug = it.course_slug || courseSlug || "";
+      return "./?course_lesson=" + encodeURIComponent(it.id) + (slug ? ("&course=" + encodeURIComponent(slug)) : "");
+    }
     const p = new URLSearchParams({ id: it.id });
     if (it.class_level) p.set("class", String(it.class_level));
     if (it.board) p.set("board", String(it.board));
@@ -236,8 +248,9 @@
     const fbMount = document.getElementById("nr-fb-mount");
     const likeEl = document.getElementById("nr-fb-like");
     const starEl = document.getElementById("nr-fb-star");
-    if (fbMount && window.TTL_FEEDBACK && activeId) {
-      fbHandle = await window.TTL_FEEDBACK.mount(fbMount, activeId, {
+    const fbKey = isCourseMode ? ("course_lesson:" + courseLessonId) : activeId;
+    if (fbMount && window.TTL_FEEDBACK && fbKey) {
+      fbHandle = await window.TTL_FEEDBACK.mount(fbMount, fbKey, {
         dark: true,
         onStats: function (st) {
           if (likeEl) likeEl.textContent = String(Number(st.likes_count || 0));
@@ -247,6 +260,26 @@
     }
   }
 
+  function buildMediaFallbackHtml(item) {
+    const vid = String(item.video_url || "").trim();
+    const doc = String(item.file_url || "").trim();
+    const title = esc(item.title || "Course Resource");
+    const desc = esc(item.description || "");
+    const parts = [];
+    if (vid) {
+      const yt = vid.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) {
+        parts.push('<div style="aspect-ratio:16/9;width:100%;max-width:900px;margin:0 auto 18px;border-radius:16px;overflow:hidden;border:1px solid rgba(8,223,156,0.3);"><iframe src="https://www.youtube.com/embed/' + yt[1] + '" style="width:100%;height:100%;border:0;" allowfullscreen></iframe></div>');
+      } else {
+        parts.push('<a href="' + esc(vid) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#08df9c;color:#010704;font-weight:800;text-decoration:none;margin:6px;">Open Video Lecture →</a>');
+      }
+    }
+    if (doc) {
+      parts.push('<a href="' + esc(doc) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,0.12);color:#ffffff;border:1px solid rgba(8,223,156,0.45);font-weight:700;text-decoration:none;margin:6px;">Open Document →</a>');
+    }
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#04160f;color:#eef8f4;font-family:system-ui,sans-serif;padding:24px;text-align:center;}h1{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 10px;}p{color:#a8cdc0;max-width:60ch;margin:0 auto 20px;line-height:1.6;}</style></head><body><div style="width:100%;max-width:940px;"><h1>' + title + '</h1>' + (desc ? '<p>' + desc + '</p>' : '') + parts.join("") + '</div></body></html>';
+  }
+
   function setDrawer(open) {
     elDrawer.hidden = !open;
     elDrawerBg.hidden = !open;
@@ -254,6 +287,59 @@
   }
 
   async function loadPage() {
+    if (isCourseMode) {
+      showOnly("loading");
+      try {
+        await window.TTL.ensureFreshSession();
+        const itemRes = await window.TTL.sbRpc("get_course_lesson_item", { p_id: courseLessonId });
+        if (!itemRes || itemRes.error === "not_found") {
+          throw new Error("এই কোর্স লেসনটি পাওয়া যায়নি।");
+        }
+        const slug = itemRes.course_slug || courseSlug;
+        const indexRows = slug
+          ? await window.TTL.sbRpc("get_course_lessons_index", { p_course_slug: slug }).catch(function () { return []; })
+          : [];
+
+        activeId = courseLessonId;
+        activeItem = Object.assign({}, itemRes, { id: courseLessonId, course_slug: slug });
+
+        const backHref = backUrlFor(activeItem);
+        elBack.href = backHref;
+        elErrBack.href = backHref;
+
+        const isSlide = String(activeItem.content_type || "").toLowerCase() === "ppt";
+        elType.textContent = isSlide ? "স্লাইড ডেক" : (activeItem.content_type === "video" ? "ভিডিও" : "কোর্স গাইড");
+        elType.className = "nr-type-pill" + (isSlide ? " is-slide" : "");
+        const niceTitle = activeItem.title || "Course Lesson";
+        elTitle.textContent = niceTitle;
+        document.title = niceTitle + " | Time Tale Learning × Agragami Classes";
+
+        playlist = Array.isArray(indexRows) ? indexRows : [];
+        updateNavAndDrawer();
+
+        if (itemRes.is_locked) {
+          showOnly("locked");
+          return;
+        }
+        if (itemRes.html_content) {
+          activeRawHtml = itemRes.html_content;
+          elIframe.srcdoc = buildInjectedHtml(activeRawHtml);
+        } else if (itemRes.video_url || itemRes.file_url) {
+          activeRawHtml = buildMediaFallbackHtml(itemRes);
+          elIframe.srcdoc = activeRawHtml;
+        } else {
+          throw new Error("এই কোর্স লেসনটি এখনও প্রস্তুত নয়।");
+        }
+        showOnly("frame");
+        elIframe.onload = applyZoomToLiveIframe;
+        syncReaderAdminAndFeedback();
+      } catch (err) {
+        elErrMsg.textContent = (err && err.message) || "ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।";
+        showOnly("error");
+      }
+      return;
+    }
+
     if (!activeId) {
       elErrMsg.textContent = "কোনো নোট বা স্লাইড নির্বাচন করা হয়নি।";
       showOnly("error");
@@ -399,12 +485,20 @@
     const admEdit = document.getElementById("nr-adm-edit");
     const admDel = document.getElementById("nr-adm-del");
     if (admEdit) admEdit.addEventListener("click", function () {
-      if (window.TTL_ADMIN_INLINE && activeId) {
+      if (!window.TTL_ADMIN_INLINE) return;
+      if (isCourseMode && courseLessonId) {
+        window.TTL_ADMIN_INLINE.openCourseLesson({ id: courseLessonId, courseSlug: (activeItem && activeItem.course_slug) || courseSlug, onSaved: loadPage });
+      } else if (activeId) {
         window.TTL_ADMIN_INLINE.open({ id: activeId, onSaved: loadPage });
       }
     });
     if (admDel) admDel.addEventListener("click", function () {
-      if (window.TTL_ADMIN_INLINE && activeId) {
+      if (!window.TTL_ADMIN_INLINE) return;
+      if (isCourseMode && courseLessonId) {
+        window.TTL_ADMIN_INLINE.removeCourseLesson(courseLessonId, elTitle.textContent || "", function () {
+          window.location.href = elBack.href || "../../courses/";
+        });
+      } else if (activeId) {
         window.TTL_ADMIN_INLINE.remove(activeId, elTitle.textContent || "", function () {
           window.location.href = elBack.href || "../";
         });

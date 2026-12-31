@@ -112,6 +112,7 @@
   <link rel="stylesheet" href="../assets/premium-home.css?v=20261230ennum1">
   <link rel="stylesheet" href="../assets/algebra-course.css?v=20261230ennum1">
   <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231fb1">
+  <link rel="stylesheet" href="../assets/courses.css?v=20261231crs1">
 </head>
 <body data-base="../" data-page="algebra">
   <div id="site-header-mount"></div>
@@ -300,6 +301,11 @@
       </div>
     </section>
 
+    <!-- 5b. Uploaded Course Notes & Additional Lessons (Admin can upload here) -->
+    <section class="alg-section" style="padding-top:0;" data-nav-tone="light" id="course-notes">
+      <div class="alg-wrap" id="alg-course-extras"></div>
+    </section>
+
     <!-- 6. Student Reviews, 5-Star Ratings & Comments -->
     <section class="alg-section" style="padding-top:0;" data-nav-tone="light" id="student-reviews">
       <div class="alg-wrap">
@@ -318,6 +324,8 @@
   <script src="../assets/editorial.js?v=20261230ennum1"></script>
   <script src="../assets/algebra-course.js?v=20261230ennum1"></script>
   <script src="../assets/lesson-feedback.js?v=20261231fb1"></script>
-  <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_FEEDBACK)window.TTL_FEEDBACK.mount(document.getElementById("alg-feedback-mount"),"algebra:foundation-course",{dark:false});});</script>
+  <script src="../assets/admin-inline.js?v=20261231crs1"></script>
+  <script src="../assets/courses.js?v=20261231crs1"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_FEEDBACK)window.TTL_FEEDBACK.mount(document.getElementById("alg-feedback-mount"),"algebra:foundation-course",{dark:false});if(window.TTL_COURSES)window.TTL_COURSES.mountCourseExtras(document.getElementById("alg-course-extras"),"algebra-foundation");});</script>
 </body>
 </html>

@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r21">
   <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r21">
   <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231fb1">
+  <link rel="stylesheet" href="../assets/courses.css?v=20261231crs1">
 </head>
 <body data-base="../" data-page="admin">
   <div id="site-header-mount"></div>
@@ -39,7 +41,7 @@
           <div>
             <span class="ta-badge"><i class="fa-solid fa-shield-check"></i> Verified Teacher Account</span>
             <h1 class="ta-title">Teacher Admin Panel</h1>
-            <p class="ta-sub" id="ta-teacher-email">Manage students, fees, HTML notes, batches, exams, notices &amp; reviews.</p>
+            <p class="ta-sub" id="ta-teacher-email">Manage students, fees, courses, HTML notes, batches, exams, notices &amp; reviews.</p>
           </div>
           <div class="ta-header-actions">
             <button type="button" class="ttl-btn-glass" id="ta-refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh Data</button>
@@ -49,6 +51,7 @@
 
         <nav class="ta-tabs" role="tablist" aria-label="Admin sections">
           <button type="button" class="ta-tab is-active" data-ta-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+          <button type="button" class="ta-tab" data-ta-tab="courses"><i class="fa-solid fa-graduation-cap"></i> Courses</button>
           <button type="button" class="ta-tab" data-ta-tab="tracker"><i class="fa-solid fa-list-check"></i> Syllabus Tracker</button>
           <button type="button" class="ta-tab" data-ta-tab="vault"><i class="fa-solid fa-code"></i> HTML Notes</button>
           <button type="button" class="ta-tab" data-ta-tab="pdfs"><i class="fa-solid fa-file-pdf"></i> PDF Notes</button>
@@ -69,7 +72,8 @@
           <div class="ta-panel">
             <div class="ta-panel-head"><h2>Quick Actions</h2></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" class="ttl-btn-mint" data-jump-tab="tracker"><i class="fa-solid fa-list-check"></i> Open Class 1–10 Syllabus Tracker</button>
+              <button type="button" class="ttl-btn-mint" data-jump-tab="courses"><i class="fa-solid fa-graduation-cap"></i> Add / Manage Courses &amp; Course Notes</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="tracker"><i class="fa-solid fa-list-check"></i> Open Class 1–10 Syllabus Tracker</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="vault"><i class="fa-solid fa-upload"></i> Upload HTML Chapter</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="videos"><i class="fa-solid fa-circle-play"></i> Add YouTube Video</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="students"><i class="fa-solid fa-indian-rupee-sign"></i> Mark Offline Fee Paid</button>
@@ -77,6 +81,11 @@
               <button type="button" class="ttl-btn-glass" data-jump-tab="notices"><i class="fa-solid fa-bullhorn"></i> Post Notice</button>
             </div>
           </div>
+        </div>
+
+        <!-- TAB: COURSES & COURSE NOTES -->
+        <div class="ta-pane" data-ta-pane="courses" hidden>
+          <div id="ta-courses-manager"></div>
         </div>
 
         <!-- TAB: SYLLABUS TRACKER (Class 1–10 WBBSE / WBBPE) -->
@@ -320,5 +329,8 @@
   <script src="../assets/editorial.js?v=20261228r21"></script>
   <script src="../assets/wbbse-syllabus.js?v=20261229r27"></script>
   <script src="../assets/teacher-admin.js?v=20261228r21"></script>
+  <script src="../assets/admin-inline.js?v=20261231crs1"></script>
+  <script src="../assets/courses.js?v=20261231crs1"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_COURSES)window.TTL_COURSES.mountAdminManager(document.getElementById("ta-courses-manager"));});</script>
 </body>
 </html>

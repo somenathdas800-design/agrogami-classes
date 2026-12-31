@@ -71,10 +71,10 @@
     return isBn() ? (SUBJECT_BN[s] || s) : s;
   }
   function toBnDigits(s) {
-    return UTIL.toBnDigits ? UTIL.toBnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return "0123456789"[d]; });
+    return String(s == null ? "" : s).replace(/[\u09e6-\u09ef]/g, function (d) { return String(d.charCodeAt(0) - 0x09e6); });
   }
   function bnToEnDigits(s) {
-    return UTIL.bnToEnDigits ? UTIL.bnToEnDigits(s) : String(s).replace(/[0-9]/g, function (d) { return String("0123456789".indexOf(d)); });
+    return UTIL.bnToEnDigits ? UTIL.bnToEnDigits(s) : String(s == null ? "" : s).replace(/[\u09e6-\u09ef]/g, function (d) { return String(d.charCodeAt(0) - 0x09e6); });
   }
 
   function normalizeSubject(s, cls) {
@@ -148,8 +148,8 @@
     const parenMatch = rawTitle.match(/\(([^)]{2,40})\)\s*[:：\-]?/);
     if (parenMatch) {
       const inner = parenMatch[1];
-      const pgM = inner.match(/(?:পৃ\.|পৃষ্ঠা|pp?\.?)\s*([0-90-9]+\s*[–—\-]\s*[0-90-9]+)/i);
-      const actM = inner.match(/Activities?\s*([0-90-9]+\s*[–—\-]\s*[0-90-9]+)/i);
+      const pgM = inner.match(/(?:পৃ\.|পৃষ্ঠা|pp?\.?)\s*([0-9\u09e6-\u09ef]+\s*[–—\-]\s*[0-9\u09e6-\u09ef]+)/i);
+      const actM = inner.match(/Activities?\s*([0-9\u09e6-\u09ef]+\s*[–—\-]\s*[0-9\u09e6-\u09ef]+)/i);
       if (pgM) {
         pageTag = (isBn() ? "পৃ. " : "pp. ") + toDisplayDigits(pgM[1].replace(/\s*-\s*/, "–"));
       } else if (actM) {
@@ -182,8 +182,8 @@
       const numVal = parseFloat(codeNum) || 0;
       const cleanTitle = rawTitle
         .replace(/\(WBBSE[^)]*\)/gi, "")
-        .replace(/^কষে দেখি\s*[0-90-9.]+\s*[:：\-]?\s*/i, "")
-        .replace(/^পর্ব\s*[0-90-9]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
+        .replace(/^কষে দেখি\s*[0-9\u09e6-\u09ef.]+\s*[:：\-]?\s*/i, "")
+        .replace(/^পর্ব\s*[0-9\u09e6-\u09ef]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
         .replace(/^\([^)]{2,40}\)\s*[:：\-]?\s*/, "")
         .trim();
       return {
@@ -201,7 +201,7 @@
       const pNum = Number(partMatch[1]);
       const pPad = pNum < 10 ? "0" + pNum : String(pNum);
       const cleanTitle = rawTitle
-        .replace(/^(?:পর্ব|Part)\s*[0-90-9]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
+        .replace(/^(?:পর্ব|Part)\s*[0-9\u09e6-\u09ef]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
         .replace(/^\([^)]{2,40}\)\s*[:：\-]?\s*/, "")
         .trim();
       return {

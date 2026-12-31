@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="../assets/editorial.css?v=20261228r21">
   <link rel="stylesheet" href="../assets/theme-zebeyond.css?v=20261228r21">
   <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r21">
-  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261228r21">
-  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261228r21">
+  <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261231fix1">
+  <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261231fix1">
   <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231fb1">
   <link rel="stylesheet" href="../assets/courses.css?v=20261231crs1">
 </head>
@@ -44,24 +44,35 @@
             <p class="ta-sub" id="ta-teacher-email">Manage students, fees, courses, HTML notes, batches, exams, notices &amp; reviews.</p>
           </div>
           <div class="ta-header-actions">
-            <button type="button" class="ttl-btn-glass" id="ta-refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh Data</button>
-            <a class="ttl-btn-mint" href="../notes/"><i class="fa-solid fa-book-open"></i> Open Vault</a>
+            <button type="button" class="ttl-btn-glass" data-open-auth="edit"><i class="fa-solid fa-user-pen"></i> My Profile</button>
+            <button type="button" class="ttl-btn-glass" id="ta-refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            <a class="ttl-btn-mint" href="../notes/"><i class="fa-solid fa-book-open"></i> Open Library</a>
           </div>
         </header>
 
-        <nav class="ta-tabs" role="tablist" aria-label="Admin sections">
-          <button type="button" class="ta-tab is-active" data-ta-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
-          <button type="button" class="ta-tab" data-ta-tab="courses"><i class="fa-solid fa-graduation-cap"></i> Courses</button>
-          <button type="button" class="ta-tab" data-ta-tab="tracker"><i class="fa-solid fa-list-check"></i> Syllabus Tracker</button>
-          <button type="button" class="ta-tab" data-ta-tab="vault"><i class="fa-solid fa-code"></i> HTML Notes</button>
-          <button type="button" class="ta-tab" data-ta-tab="pdfs"><i class="fa-solid fa-file-pdf"></i> PDF Notes</button>
-          <button type="button" class="ta-tab" data-ta-tab="videos"><i class="fa-solid fa-circle-play"></i> Videos</button>
-          <button type="button" class="ta-tab" data-ta-tab="admissions"><i class="fa-solid fa-user-clock"></i> Admissions</button>
-          <button type="button" class="ta-tab" data-ta-tab="students"><i class="fa-solid fa-users"></i> Students &amp; Fees</button>
-          <button type="button" class="ta-tab" data-ta-tab="batches"><i class="fa-solid fa-school"></i> Batches</button>
-          <button type="button" class="ta-tab" data-ta-tab="notices"><i class="fa-solid fa-bullhorn"></i> Notices</button>
-          <button type="button" class="ta-tab" data-ta-tab="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
-          <button type="button" class="ta-tab" data-ta-tab="careers"><i class="fa-solid fa-seedling"></i> Careers</button>
+        <!-- Simplified 5-Group Primary Navigation -->
+        <nav class="ta-group-nav" role="tablist" aria-label="Admin sections">
+          <button type="button" class="ta-grp-btn is-active" data-ta-group="home"><i class="fa-solid fa-house"></i> Home</button>
+          <button type="button" class="ta-grp-btn" data-ta-group="students"><i class="fa-solid fa-users"></i> Students</button>
+          <button type="button" class="ta-grp-btn" data-ta-group="content"><i class="fa-solid fa-graduation-cap"></i> Courses &amp; Notes</button>
+          <button type="button" class="ta-grp-btn" data-ta-group="academy"><i class="fa-solid fa-school"></i> Batches &amp; Notices</button>
+          <button type="button" class="ta-grp-btn" data-ta-group="more"><i class="fa-solid fa-ellipsis"></i> More</button>
+        </nav>
+
+        <!-- Contextual Sub-Tabs (Only shown for multi-item groups) -->
+        <nav class="ta-subtabs" id="ta-subtabs" aria-label="Section views" hidden>
+          <button type="button" class="ta-tab" data-ta-tab="overview" data-group="home" hidden>Overview</button>
+          <button type="button" class="ta-tab" data-ta-tab="students" data-group="students"><i class="fa-solid fa-users"></i> Students &amp; Fees</button>
+          <button type="button" class="ta-tab" data-ta-tab="admissions" data-group="students"><i class="fa-solid fa-user-clock"></i> Admissions</button>
+          <button type="button" class="ta-tab" data-ta-tab="courses" data-group="content"><i class="fa-solid fa-graduation-cap"></i> Courses</button>
+          <button type="button" class="ta-tab" data-ta-tab="tracker" data-group="content"><i class="fa-solid fa-list-check"></i> Syllabus Tracker</button>
+          <button type="button" class="ta-tab" data-ta-tab="vault" data-group="content"><i class="fa-solid fa-code"></i> HTML Notes</button>
+          <button type="button" class="ta-tab" data-ta-tab="pdfs" data-group="content"><i class="fa-solid fa-file-pdf"></i> PDF Notes</button>
+          <button type="button" class="ta-tab" data-ta-tab="videos" data-group="content"><i class="fa-solid fa-circle-play"></i> Videos</button>
+          <button type="button" class="ta-tab" data-ta-tab="batches" data-group="academy"><i class="fa-solid fa-school"></i> Batches</button>
+          <button type="button" class="ta-tab" data-ta-tab="notices" data-group="academy"><i class="fa-solid fa-bullhorn"></i> Notices</button>
+          <button type="button" class="ta-tab" data-ta-tab="reviews" data-group="more"><i class="fa-solid fa-star"></i> Reviews</button>
+          <button type="button" class="ta-tab" data-ta-tab="careers" data-group="more"><i class="fa-solid fa-seedling"></i> Teacher CVs</button>
         </nav>
 
         <div id="ta-global-msg" class="ta-toast ok" hidden></div>
@@ -72,12 +83,11 @@
           <div class="ta-panel">
             <div class="ta-panel-head"><h2>Quick Actions</h2></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" class="ttl-btn-mint" data-jump-tab="courses"><i class="fa-solid fa-graduation-cap"></i> Add / Manage Courses &amp; Course Notes</button>
-              <button type="button" class="ttl-btn-glass" data-jump-tab="tracker"><i class="fa-solid fa-list-check"></i> Open Class 1–10 Syllabus Tracker</button>
-              <button type="button" class="ttl-btn-glass" data-jump-tab="vault"><i class="fa-solid fa-upload"></i> Upload HTML Chapter</button>
-              <button type="button" class="ttl-btn-glass" data-jump-tab="videos"><i class="fa-solid fa-circle-play"></i> Add YouTube Video</button>
-              <button type="button" class="ttl-btn-glass" data-jump-tab="students"><i class="fa-solid fa-indian-rupee-sign"></i> Mark Offline Fee Paid</button>
-              <button type="button" class="ttl-btn-glass" data-jump-tab="admissions"><i class="fa-solid fa-inbox"></i> Review Demo Requests</button>
+              <button type="button" class="ttl-btn-mint" data-jump-tab="courses"><i class="fa-solid fa-graduation-cap"></i> Courses &amp; Course Notes</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="vault"><i class="fa-solid fa-upload"></i> Upload HTML Note</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="students"><i class="fa-solid fa-user-pen"></i> Students &amp; Fees</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="admissions"><i class="fa-solid fa-inbox"></i> Demo Leads</button>
+              <button type="button" class="ttl-btn-glass" data-jump-tab="tracker"><i class="fa-solid fa-list-check"></i> Syllabus Tracker</button>
               <button type="button" class="ttl-btn-glass" data-jump-tab="notices"><i class="fa-solid fa-bullhorn"></i> Post Notice</button>
             </div>
           </div>
@@ -321,14 +331,55 @@
     </div>
   </div>
 
+  <!-- Edit Student Profile Modal (Admin Only) -->
+  <div class="ttl-adm-bg" id="ta-student-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ta-stu-title">
+    <div class="ttl-adm-dialog">
+      <div class="ttl-adm-head">
+        <h3 id="ta-stu-title">Edit Student Profile</h3>
+        <button type="button" class="ttl-adm-close" id="ta-stu-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="ta-stu-form">
+        <input type="hidden" id="ta-stu-id">
+        <div class="ttl-adm-grid">
+          <div class="ttl-adm-field"><label>Full Name *</label><input id="ta-stu-name" required></div>
+          <div class="ttl-adm-field"><label>Phone (10 digits)</label><input id="ta-stu-phone" type="tel" maxlength="14"></div>
+        </div>
+        <div class="ttl-adm-grid">
+          <div class="ttl-adm-field"><label>Class</label><select id="ta-stu-class">
+            <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option>
+          </select></div>
+          <div class="ttl-adm-field"><label>Board</label><select id="ta-stu-board"><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>
+        </div>
+        <div class="ttl-adm-grid">
+          <div class="ttl-adm-field"><label>Batch Mode</label><select id="ta-stu-mode"><option value="Offline">Offline (Paid unlocks all)</option><option value="Online">Online (₹49/mo plan)</option></select></div>
+          <div class="ttl-adm-field"><label>Monthly Fee (₹)</label><input id="ta-stu-fee" type="number" min="0" step="10"></div>
+        </div>
+        <div class="ttl-adm-grid">
+          <div class="ttl-adm-field"><label>Online Access Until</label><input id="ta-stu-until" type="date"></div>
+          <div class="ttl-adm-field"><label>Status</label><select id="ta-stu-status"><option value="Active">Active</option><option value="Pending">Pending</option><option value="Inactive">Inactive</option></select></div>
+        </div>
+        <div class="ttl-adm-grid">
+          <div class="ttl-adm-field"><label>School Name</label><input id="ta-stu-school"></div>
+          <div class="ttl-adm-field"><label>Guardian Name</label><input id="ta-stu-guardian"></div>
+        </div>
+        <div class="ttl-adm-field"><label>Address</label><input id="ta-stu-address"></div>
+        <div class="ttl-adm-msg" id="ta-stu-msg" hidden></div>
+        <div class="ttl-adm-actions">
+          <button type="button" class="ttl-adm-btn-cancel" id="ta-stu-cancel">Cancel</button>
+          <button type="submit" class="ttl-adm-btn-save" id="ta-stu-save"><i class="fa-solid fa-floppy-disk"></i> Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/config.js?v=20261228r21"></script>
-  <script src="../assets/i18n.js?v=20261228r21"></script>
-  <script src="../assets/app.js?v=20261228r21"></script>
-  <script src="../assets/editorial.js?v=20261228r21"></script>
-  <script src="../assets/wbbse-syllabus.js?v=20261229r27"></script>
-  <script src="../assets/teacher-admin.js?v=20261228r21"></script>
+  <script src="../assets/config.js?v=20261231fix1"></script>
+  <script src="../assets/i18n.js?v=20261231fix1"></script>
+  <script src="../assets/app.js?v=20261231fix1"></script>
+  <script src="../assets/editorial.js?v=20261231fix1"></script>
+  <script src="../assets/wbbse-syllabus.js?v=20261231fix1"></script>
+  <script src="../assets/teacher-admin.js?v=20261231fix1"></script>
   <script src="../assets/admin-inline.js?v=20261231crs1"></script>
   <script src="../assets/courses.js?v=20261231crs1"></script>
   <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_COURSES)window.TTL_COURSES.mountAdminManager(document.getElementById("ta-courses-manager"));});</script>

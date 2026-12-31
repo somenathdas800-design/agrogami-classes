@@ -203,30 +203,135 @@
   }
 
   function sbSignOut() {
+    const s = readRawSession();
+    if (s && s.access_token) {
+      try {
+        fetch(CFG.SUPABASE_URL + "/auth/v1/logout", {
+          method: "POST",
+          headers: authHeaders({}, s)
+        }).catch(function () {});
+      } catch {}
+    }
+    verifyPromise = null;
     saveSession(null);
     emitAuthChange();
   }
 
-  async function verifyTeacherRole() {
-    const s = await ensureFreshSession();
-    if (!s || !s.access_token || !s.user) return false;
-    try {
-      const metaRole = s.user.app_metadata && s.user.app_metadata.role;
-      if (metaRole === "teacher") {
-        s.isTeacher = true;
+  let verifyPromise = null;
+
+  async function verifyTeacherRole(forceFresh) {
+    if (verifyPromise && !forceFresh) return verifyPromise;
+    verifyPromise = (async function () {
+      const s = await ensureFreshSession();
+      if (!s || !s.access_token || !s.user) return false;
+      const prevTeacher = Boolean(s.isTeacher);
+      const prevName = (s.user.user_metadata && s.user.user_metadata.full_name) || "";
+      try {
+        const metaRole = s.user.app_metadata && s.user.app_metadata.role;
+        const uid = s.user.id;
+        let isTeacher = metaRole === "teacher";
+        let profName = "";
+        if (uid) {
+          const rows = await sbRest("/rest/v1/profiles?or=(id.eq." + encodeURIComponent(uid) + ",auth_user_id.eq." + encodeURIComponent(uid) + ")&select=role,full_name&limit=1");
+          if (Array.isArray(rows) && rows.length > 0) {
+            isTeacher = isTeacher || rows[0].role === "teacher";
+            if (rows[0].full_name) profName = String(rows[0].full_name).trim();
+          } else if (metaRole !== "teacher") {
+            isTeacher = false;
+          }
+        }
+        s.isTeacher = isTeacher;
+        if (profName) {
+          s.user.user_metadata = Object.assign({}, s.user.user_metadata || {}, { full_name: profName });
+        }
         saveSession(s);
-        return true;
+        if (prevTeacher !== isTeacher || (profName && profName !== prevName)) {
+          emitAuthChange();
+        }
+        return isTeacher;
+      } catch {
+        return Boolean(s.isTeacher);
+      } finally {
+        verifyPromise = null;
       }
-      const uid = s.user.id;
-      if (!uid) return false;
-      const rows = await sbRest("/rest/v1/profiles?or=(id.eq." + encodeURIComponent(uid) + ",auth_user_id.eq." + encodeURIComponent(uid) + ")&select=role,full_name&limit=1");
-      const isTeacher = Array.isArray(rows) && rows.length > 0 && rows[0].role === "teacher";
-      s.isTeacher = isTeacher;
-      saveSession(s);
-      return isTeacher;
-    } catch {
-      return Boolean(s.isTeacher);
+    })();
+    return verifyPromise;
+  }
+
+  async function loadOwnProfile() {
+    const s = await ensureFreshSession();
+    if (!s || !s.access_token || !s.user || !s.user.id) return null;
+    const uid = s.user.id;
+    const rows = await sbRest(
+      "/rest/v1/profiles?or=(id.eq." + encodeURIComponent(uid) + ",auth_user_id.eq." + encodeURIComponent(uid) + ")" +
+      "&select=id,full_name,email,phone,role,student_code,class_level,board,batch_mode,student_category,monthly_fee,online_access_until,online_fee_status,school_name,guardian_name,address,status&limit=1"
+    );
+    return Array.isArray(rows) && rows[0] ? rows[0] : null;
+  }
+
+  async function saveOwnProfile(fields) {
+    const s = await ensureFreshSession();
+    if (!s || !s.access_token || !s.user || !s.user.id) {
+      throw new Error("Please sign in first.");
     }
+    const cleanName = String(fields.full_name || "").trim();
+    const rawDigits = String(fields.phone || "").replace(/\D/g, "");
+    const cleanDigits = (rawDigits.length === 12 && rawDigits.startsWith("91"))
+      ? rawDigits.slice(2)
+      : (rawDigits.length === 11 && rawDigits.startsWith("0") ? rawDigits.slice(1) : rawDigits);
+    if (cleanName.length < 2) throw new Error("Please enter your full name.");
+    if (cleanDigits && cleanDigits.length !== 10) throw new Error("Phone number must be 10 digits.");
+
+    const existing = await loadOwnProfile();
+    const payload = {
+      full_name: cleanName,
+      phone: cleanDigits || null,
+      school_name: String(fields.school_name || "").trim() || null,
+      guardian_name: String(fields.guardian_name || "").trim() || null,
+      address: String(fields.address || "").trim() || null
+    };
+    const clsNum = Number(fields.class_level);
+    if (clsNum >= 1 && clsNum <= 10) payload.class_level = clsNum;
+    const brd = String(fields.board || "").toUpperCase().trim();
+    if (brd === "WBBSE" || brd === "CBSE" || brd === "ICSE") payload.board = brd;
+
+    let saved = null;
+    if (existing && existing.id) {
+      const res = await sbRest("/rest/v1/profiles?id=eq." + encodeURIComponent(existing.id), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify(payload)
+      });
+      saved = Array.isArray(res) && res[0] ? res[0] : Object.assign({}, existing, payload);
+    } else {
+      const insertBody = Object.assign({
+        id: s.user.id,
+        auth_user_id: s.user.id,
+        email: s.user.email || null,
+        role: "student",
+        class_level: payload.class_level || 9,
+        board: payload.board || "WBBSE"
+      }, payload);
+      const res = await sbRest("/rest/v1/profiles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify(insertBody)
+      });
+      saved = Array.isArray(res) && res[0] ? res[0] : insertBody;
+    }
+
+    // Sync full_name back into auth user_metadata and local session
+    s.user.user_metadata = Object.assign({}, s.user.user_metadata || {}, { full_name: cleanName });
+    saveSession(s);
+    try {
+      await fetch(CFG.SUPABASE_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: authHeaders({ "Content-Type": "application/json" }, s),
+        body: JSON.stringify({ data: { full_name: cleanName } })
+      });
+    } catch {}
+    emitAuthChange();
+    return saved;
   }
 
   const GENDER_KEY_PREFIX = "ttl_profile_gender_v1_";
@@ -982,6 +1087,7 @@
               '<h4 class="ttl-profile-name" id="auth-user-name">Account</h4>' +
               '<p class="ttl-profile-email" id="auth-user-email">student@example.com</p>' +
               '<span class="ttl-profile-role" id="auth-user-role">Student Account</span>' +
+              '<div class="ttl-profile-meta" id="auth-profile-meta"></div>' +
             '</div>' +
             '<div class="ttl-gender-block">' +
               '<span class="ttl-gender-lbl" id="auth-profile-gender-lbl">Choose Profile Avatar (Male / Female)</span>' +
@@ -991,6 +1097,27 @@
               '</div>' +
               '<div class="ttl-gender-msg" id="auth-gender-msg"></div>' +
             '</div>' +
+            '<button type="button" class="ttl-prof-toggle" id="auth-prof-toggle" aria-expanded="false"><i class="fa-solid fa-user-pen"></i> <span id="auth-prof-toggle-lbl">Edit Profile Details</span></button>' +
+            '<form class="ttl-prof-form" id="auth-prof-form" hidden>' +
+              '<div class="ttl-prof-grid">' +
+                '<div class="field"><label for="pf-name">Full Name *</label><input id="pf-name" type="text" required placeholder="Your full name"></div>' +
+                '<div class="field"><label for="pf-phone">Phone (10 digits)</label><input id="pf-phone" type="tel" maxlength="14" placeholder="8620083601"></div>' +
+              '</div>' +
+              '<div class="ttl-prof-grid" id="pf-student-row">' +
+                '<div class="field"><label for="pf-class">Class</label><select id="pf-class">' +
+                  [1,2,3,4,5,6,7,8,9,10].map(function (c) { return '<option value="' + c + '">Class ' + c + '</option>'; }).join("") +
+                '</select></div>' +
+                '<div class="field"><label for="pf-board">Board</label><select id="pf-board"><option value="WBBSE">WBBSE</option><option value="CBSE">CBSE</option><option value="ICSE">ICSE</option></select></div>' +
+              '</div>' +
+              '<div class="ttl-prof-grid">' +
+                '<div class="field"><label for="pf-school">School / Center</label><input id="pf-school" type="text" placeholder="School name"></div>' +
+                '<div class="field"><label for="pf-guardian">Guardian / Alt Contact</label><input id="pf-guardian" type="text" placeholder="Parent / guardian name"></div>' +
+              '</div>' +
+              '<div class="field"><label for="pf-address">Address / City</label><input id="pf-address" type="text" placeholder="Naihati, West Bengal"></div>' +
+              '<p class="ttl-prof-note" id="pf-readonly-note"></p>' +
+              '<div id="auth-prof-msg" class="form-msg" hidden></div>' +
+              '<button type="submit" class="ttl-btn-mint" id="auth-prof-save" style="width:100%;justify-content:center;"><i class="fa-solid fa-floppy-disk"></i> <span id="auth-prof-save-lbl">Save Profile</span></button>' +
+            '</form>' +
             '<div class="ttl-account-actions">' +
               '<a class="ttl-btn-mint" href="' + base + 'teacher-admin/" data-teacher-only hidden><i class="fa-solid fa-shield-halved"></i> <span>Open Teacher Admin Panel</span></a>' +
               '<a class="ttl-btn-glass" href="' + base + 'notes/"><i class="fa-solid fa-book-open"></i> <span data-i18n="funnel.chip.notes">Important Notes &amp; PYQ</span></a>' +
@@ -1027,10 +1154,54 @@
     let signupGender = "";
     const userNameEl = document.getElementById("auth-user-name");
     const userRoleEl = document.getElementById("auth-user-role");
+    const profileMetaEl = document.getElementById("auth-profile-meta");
     const avatarCoreEl = document.getElementById("auth-avatar-core");
     const genderMsgEl = document.getElementById("auth-gender-msg");
     const modalTitleEl = document.getElementById("auth-modal-title");
     const modalSubEl = document.getElementById("auth-modal-sub");
+    const profToggleBtn = document.getElementById("auth-prof-toggle");
+    const profToggleLbl = document.getElementById("auth-prof-toggle-lbl");
+    const profForm = document.getElementById("auth-prof-form");
+    const profMsg = document.getElementById("auth-prof-msg");
+    const pfReadonlyNote = document.getElementById("pf-readonly-note");
+    const pfStudentRow = document.getElementById("pf-student-row");
+
+    async function hydrateProfileDetails(s) {
+      const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+      try {
+        const prof = await loadOwnProfile();
+        if (!prof) {
+          document.getElementById("pf-name").value = getUserDisplayName(s);
+          return;
+        }
+        if (prof.full_name && userNameEl) userNameEl.textContent = prof.full_name;
+        const chips = [];
+        if (prof.role === "teacher") {
+          chips.push('<span class="ttl-profile-chip is-mint"><i class="fa-solid fa-shield-check"></i> Full Admin Access</span>');
+        } else {
+          if (prof.student_code) chips.push('<span class="ttl-profile-chip is-mint">' + esc(prof.student_code) + '</span>');
+          if (prof.class_level) chips.push('<span class="ttl-profile-chip">Class ' + esc(prof.class_level) + (prof.board ? ' · ' + esc(prof.board) : '') + '</span>');
+          if (prof.batch_mode) chips.push('<span class="ttl-profile-chip">' + esc(prof.batch_mode) + '</span>');
+          if (prof.online_access_until) chips.push('<span class="ttl-profile-chip is-mint">Access till ' + esc(String(prof.online_access_until).slice(0, 10)) + '</span>');
+        }
+        if (profileMetaEl) profileMetaEl.innerHTML = chips.join("");
+        document.getElementById("pf-name").value = prof.full_name || getUserDisplayName(s);
+        document.getElementById("pf-phone").value = prof.phone || "";
+        document.getElementById("pf-class").value = String(prof.class_level || 9);
+        document.getElementById("pf-board").value = prof.board || "WBBSE";
+        document.getElementById("pf-school").value = prof.school_name || "";
+        document.getElementById("pf-guardian").value = prof.guardian_name || "";
+        document.getElementById("pf-address").value = prof.address || "";
+        if (pfStudentRow) pfStudentRow.hidden = prof.role === "teacher";
+        if (pfReadonlyNote) {
+          pfReadonlyNote.textContent = prof.role === "teacher"
+            ? (isBn ? "টিচার/অ্যাডমিন অ্যাকাউন্ট — আপনার সব কন্টেন্ট ও কোর্স ম্যানেজমেন্ট অ্যাক্সেস চালু আছে।" : "Teacher / Admin account — full course & content management enabled.")
+            : (isBn ? "নিরাপত্তার জন্য ফি, রোল, ব্যাচ মোড ও ভ্যালিডিটি কেবল অ্যাডমিন পরিবর্তন করতে পারবেন।" : "Fee status, role, batch mode & access validity can only be updated by Teacher/Admin.");
+        }
+      } catch {
+        document.getElementById("pf-name").value = getUserDisplayName(s);
+      }
+    }
 
     function renderProfileView(s, animatePop) {
       const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
@@ -1038,10 +1209,13 @@
       const dispName = getUserDisplayName(s);
       const src = avatarImgSrc(gender, base);
       if (modalTitleEl) modalTitleEl.textContent = isBn ? "আমার প্রোফাইল" : "My Profile";
-      if (modalSubEl) modalSubEl.textContent = isBn ? "আপনার অবতার, অ্যাকাউন্ট ও দ্রুত অ্যাক্সেস ম্যানেজ করুন।" : "Manage your avatar, account & quick access.";
+      if (modalSubEl) modalSubEl.textContent = isBn ? "আপনার অবতার, প্রোফাইল তথ্য ও দ্রুত অ্যাক্সেস ম্যানেজ করুন।" : "Manage your avatar, profile details & quick access.";
       if (userNameEl) userNameEl.textContent = dispName;
       if (userEmailEl) userEmailEl.textContent = (s.user && s.user.email) || "";
       if (userRoleEl) userRoleEl.textContent = s.isTeacher ? (isBn ? "✓ ভেরিফায়েড টিচার / অ্যাডমিন" : "✓ Verified Teacher · Admin") : (isBn ? "স্টুডেন্ট অ্যাকাউন্ট" : "Student Account");
+      if (profToggleLbl) profToggleLbl.textContent = isBn ? "প্রোফাইল তথ্য এডিট করুন" : "Edit Profile Details";
+      const saveLbl = document.getElementById("auth-prof-save-lbl");
+      if (saveLbl) saveLbl.textContent = isBn ? "তথ্য সেভ করুন" : "Save Profile";
       if (avatarCoreEl) {
         avatarCoreEl.innerHTML = src
           ? '<img src="' + esc(src) + '" alt="' + esc(dispName) + '">'
@@ -1065,10 +1239,15 @@
       const s = readSession();
       const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
       if (genderMsgEl) genderMsgEl.textContent = "";
+      if (profMsg) profMsg.hidden = true;
       if (s && s.user) {
         guestView.hidden = true;
         userView.hidden = false;
+        const showForm = mode === "edit";
+        if (profForm) profForm.hidden = !showForm;
+        if (profToggleBtn) profToggleBtn.setAttribute("aria-expanded", String(showForm));
         renderProfileView(s, false);
+        hydrateProfileDetails(s);
       } else {
         if (modalTitleEl) modalTitleEl.textContent = isBn ? "স্টুডেন্ট ও টিচার পোর্টাল" : "Student & Teacher Portal";
         if (modalSubEl) modalSubEl.textContent = isBn ? "নোটস ও অধ্যায় আনলক করতে লগইন বা অ্যাকাউন্ট খুলুন।" : "Sign in or create a free account to access your notes & chapters.";
@@ -1078,6 +1257,47 @@
       }
       modal.hidden = false;
       document.body.style.overflow = "hidden";
+    }
+
+    if (profToggleBtn && profForm) {
+      profToggleBtn.addEventListener("click", function () {
+        const willOpen = profForm.hidden;
+        profForm.hidden = !willOpen;
+        profToggleBtn.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen && profMsg) profMsg.hidden = true;
+      });
+      profForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        const isBn = window.TTL_I18N && window.TTL_I18N.getLang() === "bn";
+        const btn = document.getElementById("auth-prof-save");
+        btn.disabled = true;
+        profMsg.hidden = true;
+        try {
+          await saveOwnProfile({
+            full_name: document.getElementById("pf-name").value,
+            phone: document.getElementById("pf-phone").value,
+            class_level: document.getElementById("pf-class").value,
+            board: document.getElementById("pf-board").value,
+            school_name: document.getElementById("pf-school").value,
+            guardian_name: document.getElementById("pf-guardian").value,
+            address: document.getElementById("pf-address").value
+          });
+          profMsg.hidden = false;
+          profMsg.className = "form-msg ok";
+          profMsg.textContent = isBn ? "✓ প্রোফাইল তথ্য সফলভাবে আপডেট হয়েছে!" : "✓ Profile details updated!";
+          const cur = readSession();
+          if (cur && cur.user) {
+            renderProfileView(cur, false);
+            hydrateProfileDetails(cur);
+          }
+        } catch (err) {
+          profMsg.hidden = false;
+          profMsg.className = "form-msg err";
+          profMsg.textContent = (err && err.message) || (isBn ? "আপডেট করা যায়নি।" : "Could not update profile.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
     }
 
     modal.querySelectorAll("[data-signup-gender]").forEach(function (btn) {
@@ -1217,6 +1437,8 @@
     sbSignUp: sbSignUp,
     sbSignOut: sbSignOut,
     verifyTeacherRole: verifyTeacherRole,
+    loadOwnProfile: loadOwnProfile,
+    saveOwnProfile: saveOwnProfile,
     readSession: readSession,
     ensureFreshSession: ensureFreshSession,
     refreshSession: refreshSession,

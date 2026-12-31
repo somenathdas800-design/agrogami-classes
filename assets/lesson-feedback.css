@@ -1,0 +1,680 @@
+/* ==========================================================================
+   Time Tale Learning × Agragami Classes
+   Student Lesson Feedback (Like + 5-Star Rating + Comments) &
+   Verified Teacher/Admin Inline Upload / Edit / Delete UI
+   Palette: ZeBeyond Obsidian (#051c13) · Emerald (#0e6f4f) · Mint (#08df9c)
+   ========================================================================== */
+
+/* ---------- Feedback Card (Embedded on pages & inside reader drawer) ---------- */
+.ttl-fb-card {
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #d5e3dc;
+  padding: 20px;
+  color: #0b221a;
+  font-family: 'Hind Siliguri', 'Geist', system-ui, sans-serif;
+  box-shadow: 0 14px 30px -22px rgba(7, 25, 18, 0.22);
+}
+
+.ttl-fb-card.is-dark {
+  background: #061b13;
+  border-color: rgba(8, 223, 156, 0.28);
+  color: #e8f5ef;
+  box-shadow: none;
+}
+
+.ttl-fb-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e4eee9;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-top {
+  border-bottom-color: rgba(161, 184, 178, 0.18);
+}
+
+.ttl-fb-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.ttl-fb-avg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttl-fb-avg i {
+  color: #f59e0b;
+  font-size: 16px;
+}
+
+.ttl-fb-avg small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4f6b60;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-avg small {
+  color: #9ec0b3;
+}
+
+.ttl-fb-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid #c5dbd0;
+  background: #f5faf7;
+  color: #0e3828;
+  font: 700 13.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.ttl-fb-like-btn:hover {
+  border-color: #0e6f4f;
+  background: #e3f7ee;
+}
+
+.ttl-fb-like-btn.is-liked {
+  border-color: #e11d48;
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-like-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(161, 184, 178, 0.3);
+  color: #e8f5ef;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-like-btn.is-liked {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: #fb7185;
+  color: #fecdd3;
+}
+
+.ttl-fb-like-btn:active {
+  transform: scale(0.95);
+}
+
+/* 5-Star Rating Picker */
+.ttl-fb-rate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.ttl-fb-rate-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: #214034;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-rate-lbl {
+  color: #c2dfd4;
+}
+
+.ttl-fb-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ttl-fb-star {
+  border: 0;
+  background: transparent;
+  padding: 2px 3px;
+  font-size: 22px;
+  line-height: 1;
+  color: #cbd5d0;
+  cursor: pointer;
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-star {
+  color: rgba(161, 184, 178, 0.38);
+}
+
+.ttl-fb-star.is-on,
+.ttl-fb-star:hover {
+  color: #f59e0b;
+  transform: scale(1.12);
+}
+
+.ttl-fb-my-rating {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d7a55;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-my-rating {
+  color: #6df5c8;
+}
+
+/* Comment Composer */
+.ttl-fb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.ttl-fb-textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid #cbdcd4;
+  background: #f8fcfa;
+  color: #0a1f17;
+  font: 500 14px/1.5 'Hind Siliguri', 'Geist', sans-serif;
+  resize: vertical;
+  outline: none;
+}
+
+.ttl-fb-textarea:focus {
+  border-color: #0e6f4f;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 223, 156, 0.2);
+}
+
+.ttl-fb-card.is-dark .ttl-fb-textarea {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(161, 184, 178, 0.28);
+  color: #ffffff;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-textarea:focus {
+  border-color: #08df9c;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.ttl-fb-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ttl-fb-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0b6e4c;
+  min-height: 18px;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-msg {
+  color: #6df5c8;
+}
+
+.ttl-fb-msg.is-err {
+  color: #b91c1c;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-msg.is-err {
+  color: #fca5a5;
+}
+
+.ttl-fb-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  background: #08df9c;
+  color: #010704;
+  font: 700 13.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.ttl-fb-submit:hover { background: #18d770; }
+.ttl-fb-submit:disabled { opacity: 0.6; cursor: wait; }
+
+/* Comments List */
+.ttl-fb-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ttl-fb-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: #f5faf7;
+  border: 1px solid #e1eee7;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(161, 184, 178, 0.18);
+}
+
+.ttl-fb-av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0b2e22;
+  color: #08df9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(8, 223, 156, 0.45);
+}
+
+.ttl-fb-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ttl-fb-item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ttl-fb-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.ttl-fb-item-head strong {
+  font-size: 13.5px;
+  color: #071912;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-item-head strong {
+  color: #ffffff;
+}
+
+.ttl-fb-item-stars {
+  font-size: 12px;
+  color: #f59e0b;
+  letter-spacing: 0.5px;
+}
+
+.ttl-fb-item-date {
+  font-size: 11px;
+  color: #5c786d;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-item-date {
+  color: #96b8ab;
+}
+
+.ttl-fb-item-txt {
+  margin: 4px 0 0;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: #1c382d;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-item-txt {
+  color: #d9ece4;
+}
+
+.ttl-fb-del {
+  border: 0;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 12.5px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ttl-fb-del:hover { background: #fee2e2; }
+.ttl-fb-card.is-dark .ttl-fb-del { color: #fca5a5; }
+.ttl-fb-card.is-dark .ttl-fb-del:hover { background: rgba(239, 68, 68, 0.22); }
+
+.ttl-fb-empty {
+  font-size: 13px;
+  color: #527065;
+  padding: 6px 2px 2px;
+}
+
+.ttl-fb-card.is-dark .ttl-fb-empty {
+  color: #96b8ab;
+}
+
+/* ---------- Reader Bottom Feedback Pill & Slide-Up Drawer ---------- */
+.nr-fb-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(8, 223, 156, 0.42);
+  background: rgba(8, 223, 156, 0.14);
+  color: #a7f3d0;
+  font: 700 11.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nr-fb-trigger:hover {
+  background: rgba(8, 223, 156, 0.26);
+  color: #ffffff;
+}
+
+.nr-fb-trigger .fa-star { color: #fbbf24; }
+.nr-fb-trigger .fa-heart { color: #fb7185; }
+
+.nr-fb-drawer-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 7, 4, 0.62);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+}
+
+.nr-fb-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(680px, 100vw);
+  max-height: 82dvh;
+  overflow-y: auto;
+  background: #04160f;
+  border: 1px solid rgba(8, 223, 156, 0.34);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  padding: 14px 14px 24px;
+  z-index: 95;
+  box-shadow: 0 -20px 44px rgba(0, 0, 0, 0.5);
+}
+
+.nr-fb-drawer[hidden], .nr-fb-drawer-bg[hidden] {
+  display: none !important;
+}
+
+.nr-fb-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px 10px;
+}
+
+.nr-fb-drawer-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* ---------- Inline Admin Controls (Notes Library & Reader) ---------- */
+.nl-admin-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 0;
+  background: #08df9c;
+  color: #010704;
+  font: 700 12.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nl-admin-upload-btn:hover { background: #18d770; }
+
+.nl-admin-ch-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #0e6f4f;
+  background: #e6fbf3;
+  color: #085c3f;
+  font: 700 11.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nl-admin-ch-add:hover { background: #0e6f4f; color: #ffffff; }
+
+.nl-row-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.nl-adm-ico {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  border: 1px solid #c6dcd2;
+  background: #ffffff;
+  color: #0e4d37;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nl-adm-ico:hover { background: #e6fbf3; border-color: #0e6f4f; }
+.nl-adm-ico.is-del { color: #b91c1c; border-color: #fecaca; background: #fff5f5; }
+.nl-adm-ico.is-del:hover { background: #fee2e2; border-color: #ef4444; }
+
+.nl-fb-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #46665a;
+  font-variant-numeric: tabular-nums;
+}
+
+.nl-fb-mini .fa-star { color: #d97706; }
+.nl-fb-mini .fa-heart { color: #e11d48; }
+
+/* Admin Upload / Edit Modal */
+.ttl-adm-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 7, 4, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 120;
+}
+
+.ttl-adm-bg[hidden] { display: none !important; }
+
+.ttl-adm-dialog {
+  width: min(620px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #061610;
+  border: 1px solid rgba(8, 223, 156, 0.36);
+  color: #eef8f4;
+  padding: 20px;
+  font-family: 'Hind Siliguri', 'Geist', system-ui, sans-serif;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+}
+
+.ttl-adm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ttl-adm-head h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.ttl-adm-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ttl-adm-close:hover { background: #08df9c; color: #010704; }
+
+.ttl-adm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ttl-adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.ttl-adm-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b8d8cb;
+}
+
+.ttl-adm-field input,
+.ttl-adm-field select,
+.ttl-adm-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(161, 184, 178, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font: 500 13.5px/1.4 'Hind Siliguri', 'Geist', sans-serif;
+  outline: none;
+}
+
+.ttl-adm-field select option {
+  background: #061610;
+  color: #ffffff;
+}
+
+.ttl-adm-field input:focus,
+.ttl-adm-field select:focus,
+.ttl-adm-field textarea:focus {
+  border-color: #08df9c;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ttl-adm-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: #dcebe5;
+}
+
+.ttl-adm-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.ttl-adm-file-info {
+  font-size: 12px;
+  color: #6df5c8;
+  min-height: 16px;
+}
+
+.ttl-adm-msg {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.ttl-adm-msg.ok { background: rgba(8, 223, 156, 0.16); color: #6df5c8; }
+.ttl-adm-msg.err { background: rgba(239, 68, 68, 0.2); color: #fecaca; }
+
+.ttl-adm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.ttl-adm-btn-save {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: #08df9c;
+  color: #010704;
+  font: 700 13.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+}
+
+.ttl-adm-btn-cancel {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(161, 184, 178, 0.34);
+  background: transparent;
+  color: #e8f5ef;
+  font: 600 13.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .ttl-adm-grid { grid-template-columns: 1fr; }
+  .ttl-fb-card { padding: 15px; }
+  .nr-pos { display: none; }
+}

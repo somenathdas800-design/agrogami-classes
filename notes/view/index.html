@@ -11,6 +11,7 @@
   <meta name="theme-color" content="#03120c">
   <link rel="icon" type="image/png" href="../../images/logo.png">
   <link rel="stylesheet" href="../../assets/notes-reader.css?v=20261229r29">
+  <link rel="stylesheet" href="../../assets/lesson-feedback.css?v=20261231fb1">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://portal.timetalelearning.workers.dev/notes/">
 </head>
@@ -33,6 +34,8 @@
         <span class="nr-zoom-val" id="nr-zoom-val">100%</span>
         <button type="button" class="nr-icon-btn" id="nr-font-up" title="লেখা বড় করুন" aria-label="Increase font size">A+</button>
       </div>
+      <button type="button" class="nr-icon-btn" id="nr-adm-edit" hidden title="Edit lesson" aria-label="Edit lesson"><i class="fa-solid fa-pen"></i></button>
+      <button type="button" class="nr-icon-btn" id="nr-adm-del" hidden title="Delete lesson" aria-label="Delete lesson" style="color:#fca5a5;border-color:rgba(248,113,113,0.45);"><i class="fa-solid fa-trash-can"></i></button>
       <button type="button" class="nr-btn nr-btn-index" id="nr-drawer-btn" aria-expanded="false" aria-controls="nr-drawer">
         <i class="fa-solid fa-list-ul"></i>
         <span class="nr-lbl">অধ্যায় সূচি</span>
@@ -52,7 +55,7 @@
     <div class="nr-state nr-state-card" id="nr-locked" hidden>
       <div class="nr-lock-ico"><i class="fa-solid fa-crown"></i></div>
       <h2>এই অধ্যায়টি প্রিমিয়াম</h2>
-      <p>অধ্যায় ১ সম্পূর্ণ ফ্রি। অধ্যায় ২+ দেখতে আপনার স্টুডেন্ট অ্যাকাউন্টে লগইন করুন (অফলাইন শিক্ষার্থীদের সব ফ্রি) অথবা অনলাইন প্ল্যান চালু করুন।</p>
+      <p>অধ্যায় 1 সম্পূর্ণ ফ্রি। অধ্যায় 2+ দেখতে আপনার স্টুডেন্ট অ্যাকাউন্টে লগইন করুন (অফলাইন শিক্ষার্থীদের সব ফ্রি) অথবা অনলাইন প্ল্যান চালু করুন।</p>
       <div class="nr-state-actions">
         <button type="button" class="nr-cta" id="nr-login-open"><i class="fa-solid fa-right-to-bracket"></i> লগইন করুন</button>
         <a class="nr-cta-ghost" href="https://wa.me/918620083601?text=Hello%20Time%20Tale%20Learning%2C%20I%20want%20to%20unlock%20online%20notes%20plan." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> প্ল্যান নিন</a>
@@ -77,7 +80,7 @@
       <i class="fa-solid fa-chevron-left"></i>
       <span class="nr-nav-txt"><small>আগের</small><strong id="nr-prev-lbl">—</strong></span>
     </a>
-    <div class="nr-pos" id="nr-pos">— / —</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;"><button type="button" class="nr-fb-trigger" id="nr-fb-btn" aria-expanded="false" aria-controls="nr-fb-drawer"><i class="fa-solid fa-heart"></i> <span id="nr-fb-like">0</span> · <i class="fa-solid fa-star"></i> <span id="nr-fb-star">0.0</span> · <i class="fa-solid fa-comment-dots"></i></button><div class="nr-pos" id="nr-pos" style="font-size:10px;line-height:1;">— / —</div></div>
     <a class="nr-nav-btn is-next" id="nr-next" aria-disabled="true">
       <span class="nr-nav-txt"><small>পরের</small><strong id="nr-next-lbl">—</strong></span>
       <i class="fa-solid fa-chevron-right"></i>
@@ -99,6 +102,17 @@
     <div class="nr-drawer-body" id="nr-drawer-list"></div>
   </aside>
 
+
+  <!-- Student Like, 5-Star Rating & Comments Drawer -->
+  <div class="nr-fb-drawer-bg" id="nr-fb-drawer-bg" hidden></div>
+  <section class="nr-fb-drawer" id="nr-fb-drawer" hidden aria-label="Student reviews and comments">
+    <div class="nr-fb-drawer-head">
+      <h3><i class="fa-solid fa-star" style="color:#fbbf24;margin-right:6px;"></i> লাইক, 5-স্টার রেটিং ও মন্তব্য</h3>
+      <button type="button" class="nr-icon-btn" id="nr-fb-close" aria-label="Close reviews"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="nr-fb-mount"></div>
+  </section>
+
   <!-- Inline Sign-In Modal -->
   <div class="nr-modal-bg" id="nr-login-modal" hidden>
     <div class="nr-modal">
@@ -119,6 +133,8 @@
   <script src="../../assets/i18n.js?v=20261229r29"></script>
   <script src="../../assets/app.js?v=20261229r29"></script>
   <script src="../../assets/wbbse-syllabus.js?v=20261229r29"></script>
-  <script src="../../assets/notes-reader.js?v=20261229r29"></script>
+  <script src="../../assets/lesson-feedback.js?v=20261231fb1"></script>
+  <script src="../../assets/admin-inline.js?v=20261231fb1"></script>
+  <script src="../../assets/notes-reader.js?v=20261231fb1"></script>
 </body>
 </html>

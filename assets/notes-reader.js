@@ -213,6 +213,40 @@
     }).join("");
   }
 
+
+  let fbHandle = null;
+  function setFbDrawer(open) {
+    const d = document.getElementById("nr-fb-drawer");
+    const bg = document.getElementById("nr-fb-drawer-bg");
+    const btn = document.getElementById("nr-fb-btn");
+    if (!d || !bg || !btn) return;
+    d.hidden = !open;
+    bg.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  async function syncReaderAdminAndFeedback() {
+    const edBtn = document.getElementById("nr-adm-edit");
+    const delBtn = document.getElementById("nr-adm-del");
+    const hasSession = Boolean(window.TTL && window.TTL.readSession());
+    const isTeacher = hasSession ? await window.TTL.verifyTeacherRole().catch(function () { return false; }) : false;
+    if (edBtn) edBtn.hidden = !isTeacher;
+    if (delBtn) delBtn.hidden = !isTeacher;
+
+    const fbMount = document.getElementById("nr-fb-mount");
+    const likeEl = document.getElementById("nr-fb-like");
+    const starEl = document.getElementById("nr-fb-star");
+    if (fbMount && window.TTL_FEEDBACK && activeId) {
+      fbHandle = await window.TTL_FEEDBACK.mount(fbMount, activeId, {
+        dark: true,
+        onStats: function (st) {
+          if (likeEl) likeEl.textContent = String(Number(st.likes_count || 0));
+          if (starEl) starEl.textContent = Number(st.rating_count || 0) > 0 ? Number(st.avg_rating || 0).toFixed(1) : "0.0";
+        }
+      });
+    }
+  }
+
   function setDrawer(open) {
     elDrawer.hidden = !open;
     elDrawerBg.hidden = !open;
@@ -278,6 +312,7 @@
       elIframe.srcdoc = buildInjectedHtml(activeRawHtml);
       showOnly("frame");
       elIframe.onload = applyZoomToLiveIframe;
+      syncReaderAdminAndFeedback();
     } catch (err) {
       elErrMsg.textContent = (err && err.message) || "ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।";
       showOnly("error");
@@ -334,7 +369,34 @@
           document.getElementById("nr-login-pass").value
         );
         elLoginModal.hidden = true;
-        loadPage();
+        const fbBtn = document.getElementById("nr-fb-btn");
+    const fbClose = document.getElementById("nr-fb-close");
+    const fbBg = document.getElementById("nr-fb-drawer-bg");
+    if (fbBtn) fbBtn.addEventListener("click", function () {
+      const d = document.getElementById("nr-fb-drawer");
+      setFbDrawer(d && d.hidden);
+    });
+    if (fbClose) fbClose.addEventListener("click", function () { setFbDrawer(false); });
+    if (fbBg) fbBg.addEventListener("click", function () { setFbDrawer(false); });
+
+    const admEdit = document.getElementById("nr-adm-edit");
+    const admDel = document.getElementById("nr-adm-del");
+    if (admEdit) admEdit.addEventListener("click", function () {
+      if (window.TTL_ADMIN_INLINE && activeId) {
+        window.TTL_ADMIN_INLINE.open({ id: activeId, onSaved: loadPage });
+      }
+    });
+    if (admDel) admDel.addEventListener("click", function () {
+      if (window.TTL_ADMIN_INLINE && activeId) {
+        window.TTL_ADMIN_INLINE.remove(activeId, elTitle.textContent || "", function () {
+          window.location.href = elBack.href || "../";
+        });
+      }
+    });
+
+    window.addEventListener("ttl:authchange", syncReaderAdminAndFeedback);
+
+    loadPage();
       } catch (err) {
         msg.hidden = false;
         msg.textContent = (err && err.message) || "লগইন ব্যর্থ হয়েছে।";
@@ -346,6 +408,7 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") {
         setDrawer(false);
+        setFbDrawer(false);
         elLoginModal.hidden = true;
       }
     });

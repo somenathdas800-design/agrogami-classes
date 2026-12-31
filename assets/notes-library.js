@@ -280,6 +280,7 @@
     openChapters: initPref.openChapters,
     items: [],
     isTeacher: false,
+    feedbackStats: {},
     activeHtml: ""
   };
 
@@ -430,6 +431,9 @@
       const hasSession = Boolean(session && session.access_token);
 
       state.isTeacher = hasSession ? await window.TTL.verifyTeacherRole().catch(function () { return false; }) : false;
+      state.feedbackStats = (window.TTL_FEEDBACK && window.TTL_FEEDBACK.fetchAllStatsMap)
+        ? await window.TTL_FEEDBACK.fetchAllStatsMap()
+        : {};
 
       const normalized = [];
       const htmlNotebookChapters = new Set();
@@ -674,13 +678,28 @@
       ? '<a class="nl-srow-title" href="' + esc(href) + '">' + esc(meta.label) + '</a>'
       : '<span class="nl-srow-title">' + esc(meta.label) + '</span>';
 
+    const fbStat = (it.raw_id && state.feedbackStats) ? state.feedbackStats[String(it.raw_id)] : null;
+    const fbMini = fbStat && (Number(fbStat.likes_count) > 0 || Number(fbStat.rating_count) > 0)
+      ? '<span class="nl-fb-mini">' +
+          (Number(fbStat.rating_count) > 0 ? '<span><i class="fa-solid fa-star"></i> ' + Number(fbStat.avg_rating).toFixed(1) + '</span>' : '') +
+          (Number(fbStat.likes_count) > 0 ? '<span><i class="fa-solid fa-heart"></i> ' + fbStat.likes_count + '</span>' : '') +
+        '</span>'
+      : '';
+    const admControls = (state.isTeacher && it.raw_id)
+      ? '<div class="nl-row-admin">' +
+          '<button type="button" class="nl-adm-ico" data-adm-edit="' + esc(it.raw_id) + '" title="' + (isBn() ? "এডিট" : "Edit") + '" aria-label="Edit"><i class="fa-solid fa-pen"></i></button>' +
+          '<button type="button" class="nl-adm-ico is-del" data-adm-del="' + esc(it.raw_id) + '" data-adm-del-title="' + esc(it.title || "") + '" title="' + (isBn() ? "মুছুন" : "Delete") + '" aria-label="Delete"><i class="fa-solid fa-trash-can"></i></button>' +
+        '</div>'
+      : '';
+
     return (
       '<div class="nl-srow nl-srow-' + variant + (it.isLocked ? ' is-locked' : '') + '">' +
         '<span class="nl-srow-ico"><i class="' + (icoMap[variant] || "fa-solid fa-book") + '"></i></span>' +
         '<div class="nl-srow-main">' +
           titleHtml +
-          (subLine ? '<small>' + esc(subLine) + '</small>' : '') +
+          ((subLine || fbMini) ? '<small>' + esc(subLine) + fbMini + '</small>' : '') +
         '</div>' +
+        admControls +
         renderSimpleAction(it) +
       '</div>'
     );
@@ -757,12 +776,15 @@
             : (isBn() ? 'এই বিষয়ে এখনও কোনো নোটস আপলোড হয়নি' : 'No chapters uploaded for this subject yet')) +
         '</span>' +
       '</div>' +
-      (readyChapters.length > 1
-        ? '<div class="nl-summary-actions">' +
-            '<button type="button" class="nl-link-btn" id="nl-expand-all">' + (isBn() ? "সব খুলুন" : "Open All") + '</button>' +
-            '<button type="button" class="nl-link-btn" id="nl-collapse-all">' + (isBn() ? "বন্ধ" : "Close") + '</button>' +
-          '</div>'
-        : '');
+      '<div class="nl-summary-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        (state.isTeacher
+          ? '<button type="button" class="nl-admin-upload-btn" data-adm-upload-any><i class="fa-solid fa-cloud-arrow-up"></i> ' + (isBn() ? "নতুন নোট / HTML আপলোড" : "+ Upload Lesson") + '</button>'
+          : '') +
+        (readyChapters.length > 1
+          ? '<button type="button" class="nl-link-btn" id="nl-expand-all">' + (isBn() ? "সব খুলুন" : "Open All") + '</button>' +
+            '<button type="button" class="nl-link-btn" id="nl-collapse-all">' + (isBn() ? "বন্ধ" : "Close") + '</button>'
+          : '') +
+      '</div>';
 
     function renderReadyChapter(ch, idx) {
       const isOpen = Boolean(q) ||
@@ -781,8 +803,12 @@
       let bodyHtml = "";
       if (isOpen) {
         const g = categorizeResources(ch.items, ch.chNum);
+        const chAddBtn = state.isTeacher
+          ? '<div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button type="button" class="nl-admin-ch-add" data-adm-upload-ch="' + esc(ch.chNum) + '" data-adm-upload-name="' + esc(ch.titleBn || ch.titleEn || ("Ch " + ch.chNum)) + '"><i class="fa-solid fa-plus"></i> ' + (isBn() ? ("অধ্যায় " + ch.chNum + "-এ আপলোড") : ("Add to Ch " + ch.chNum)) + '</button></div>'
+          : '';
         bodyHtml =
           '<div class="nl-sbody">' +
+            chAddBtn +
             renderSimpleGroup(isBn() ? "সমাধান গাইড" : "Study Guides", g.guides, "guide") +
             renderSimpleGroup(isBn() ? "ইন্টারেক্টিভ স্লাইড" : "Interactive Slides", g.slides, "slide") +
             renderSimpleGroup(isBn() ? "নোটস ও PYQ" : "Notes & PYQ", g.pdfs, "pdf") +
@@ -829,7 +855,7 @@
               : (isBn() ? "টপিক" : "Topic");
             const waReq = "https://wa.me/918620083601?text=" + encodeURIComponent("Hello Time Tale Learning, please upload Class " + state.selectedClass + " " + state.selectedBoard + " " + state.selectedSubject + " - Ch " + ch.chNum + ": " + ch.titleBn);
             const act = state.isTeacher
-              ? '<a class="nl-row-btn is-guide" href="' + esc(buildAdminUploadUrl(ch, "vault")) + '">' + (isBn() ? "আপলোড" : "Upload") + '</a>'
+              ? '<button type="button" class="nl-row-btn is-guide" data-adm-upload-ch="' + esc(ch.chNum) + '" data-adm-upload-name="' + esc(ch.titleBn || ch.titleEn || ("Ch " + ch.chNum)) + '"><i class="fa-solid fa-upload"></i> ' + (isBn() ? "আপলোড" : "Upload") + '</button>'
               : '<a class="nl-row-btn is-ghost" href="' + waReq + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + (isBn() ? "চান" : "Request") + '</a>';
             return (
               '<div class="nl-up-row">' +
@@ -933,6 +959,54 @@
           persistSelection(key);
         }
         renderChapters();
+        return;
+      }
+      const upAny = ev.target.closest("[data-adm-upload-any]");
+      if (upAny && window.TTL_ADMIN_INLINE) {
+        window.TTL_ADMIN_INLINE.open({
+          defaults: {
+            class_level: Number(state.selectedClass || 10),
+            board: state.selectedBoard || "WBBSE",
+            subject: state.selectedSubject || "Mathematics",
+            chapter_num: 1,
+            is_free_demo: true
+          },
+          onSaved: loadAllResources
+        });
+        return;
+      }
+      const upCh = ev.target.closest("[data-adm-upload-ch]");
+      if (upCh && window.TTL_ADMIN_INLINE) {
+        const cn = Number(upCh.getAttribute("data-adm-upload-ch") || 1);
+        const cname = upCh.getAttribute("data-adm-upload-name") || ("Chapter " + cn);
+        window.TTL_ADMIN_INLINE.open({
+          defaults: {
+            class_level: Number(state.selectedClass || 10),
+            board: state.selectedBoard || "WBBSE",
+            subject: state.selectedSubject || "Mathematics",
+            chapter_num: cn,
+            chapter_name: cname,
+            is_free_demo: cn <= 1
+          },
+          onSaved: loadAllResources
+        });
+        return;
+      }
+      const edBtn = ev.target.closest("[data-adm-edit]");
+      if (edBtn && window.TTL_ADMIN_INLINE) {
+        window.TTL_ADMIN_INLINE.open({
+          id: edBtn.getAttribute("data-adm-edit"),
+          onSaved: loadAllResources
+        });
+        return;
+      }
+      const delBtn = ev.target.closest("[data-adm-del]");
+      if (delBtn && window.TTL_ADMIN_INLINE) {
+        window.TTL_ADMIN_INLINE.remove(
+          delBtn.getAttribute("data-adm-del"),
+          delBtn.getAttribute("data-adm-del-title") || "",
+          loadAllResources
+        );
         return;
       }
       if (ev.target.closest("[data-nl-jump-c10]")) {

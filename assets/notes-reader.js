@@ -369,7 +369,24 @@
           document.getElementById("nr-login-pass").value
         );
         elLoginModal.hidden = true;
-        const fbBtn = document.getElementById("nr-fb-btn");
+        loadPage();
+      } catch (err) {
+        msg.hidden = false;
+        msg.textContent = (err && err.message) || "লগইন ব্যর্থ হয়েছে।";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        setDrawer(false);
+        setFbDrawer(false);
+        elLoginModal.hidden = true;
+      }
+    });
+
+    const fbBtn = document.getElementById("nr-fb-btn");
     const fbClose = document.getElementById("nr-fb-close");
     const fbBg = document.getElementById("nr-fb-drawer-bg");
     if (fbBtn) fbBtn.addEventListener("click", function () {
@@ -396,23 +413,7 @@
 
     window.addEventListener("ttl:authchange", syncReaderAdminAndFeedback);
 
-    loadPage();
-      } catch (err) {
-        msg.hidden = false;
-        msg.textContent = (err && err.message) || "লগইন ব্যর্থ হয়েছে।";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        setDrawer(false);
-        setFbDrawer(false);
-        elLoginModal.hidden = true;
-      }
-    });
-
+    syncReaderAdminAndFeedback();
     loadPage();
   });
 })();

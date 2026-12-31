@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../assets/premium-home.css?v=20261228r21">
   <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261231fix1">
   <link rel="stylesheet" href="../assets/teacher-admin.css?v=20261231fix1">
-  <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231fb1">
+  <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231meta1">
   <link rel="stylesheet" href="../assets/courses.css?v=20261231crs1">
 </head>
 <body data-base="../" data-page="admin">
@@ -175,9 +175,9 @@
                 <div class="ta-field"><label>Subject *</label><input id="v-subject" required placeholder="Physical Science / Life Science / Math"></div>
                 <div class="ta-field"><label>Chapter No. *</label><input id="v-chnum" type="number" min="1" value="1" required></div>
                 <div class="ta-field"><label>Chapter Name *</label><input id="v-chname" required placeholder="e.g. গ্যাসের আচরণ"></div>
-                <div class="ta-field"><label>Title *</label><input id="v-title" required placeholder="পর্ব ১: ..."></div>
-                <div class="ta-field ta-span-2"><label>Description</label><input id="v-desc" placeholder="Optional short summary"></div>
-                <div class="ta-field"><label>Choose .html File</label><input id="v-file" type="file" accept=".html,.htm,text/html"></div>
+                <div class="ta-field"><label>Title *</label><input id="v-title" required placeholder="Auto-generated when you pick a file..."></div>
+                <div class="ta-field ta-span-2"><label>Description</label><input id="v-desc" placeholder="Auto-generated summary for students &amp; SEO"></div>
+                <div class="ta-field"><label>Choose .html / .txt / .md File</label><input id="v-file" type="file" accept=".html,.htm,.txt,.md,text/html,text/plain"><div class="ttl-adm-file-row"><span class="ttl-adm-file-info" id="v-file-info"></span><button type="button" class="ttl-adm-gen-btn" id="v-auto-gen"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Generate</button></div></div>
                 <div class="ta-field ta-span-3"><label>HTML Content (auto-filled when you pick a .html file, or paste here)</label><textarea id="v-html" placeholder="<!DOCTYPE html>..."></textarea></div>
               </div>
               <div class="ta-checks">
@@ -379,8 +379,8 @@
   <script src="../assets/app.js?v=20261231fix1"></script>
   <script src="../assets/editorial.js?v=20261231fix1"></script>
   <script src="../assets/wbbse-syllabus.js?v=20261231fix1"></script>
-  <script src="../assets/teacher-admin.js?v=20261231fix1"></script>
-  <script src="../assets/admin-inline.js?v=20261231crs1"></script>
+  <script src="../assets/teacher-admin.js?v=20261231meta1"></script>
+  <script src="../assets/admin-inline.js?v=20261231meta1"></script>
   <script src="../assets/courses.js?v=20261231crs1"></script>
   <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_COURSES)window.TTL_COURSES.mountAdminManager(document.getElementById("ta-courses-manager"));});</script>
 </body>

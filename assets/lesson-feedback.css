@@ -673,6 +673,36 @@
   cursor: pointer;
 }
 
+.ttl-adm-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ttl-adm-gen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(8, 223, 156, 0.45);
+  background: rgba(8, 223, 156, 0.14);
+  color: #6df5c8;
+  font: 700 11.5px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ttl-adm-gen-btn:hover {
+  background: #08df9c;
+  color: #010704;
+}
+
 @media (max-width: 600px) {
   .ttl-adm-grid { grid-template-columns: 1fr; }
   .ttl-fb-card { padding: 15px; }

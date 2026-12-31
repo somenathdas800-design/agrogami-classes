@@ -53,11 +53,11 @@
   }
 
   function bnToEnDigits(s) {
-    return String(s || "").replace(/[0-9]/g, function (d) { return String("0123456789".indexOf(d)); });
+    return String(s == null ? "" : s).replace(/[\u09e6-\u09ef]/g, function (d) { return String(d.charCodeAt(0) - 0x09e6); });
   }
 
   function toBnDigits(s) {
-    return String(s || "").replace(/[0-9]/g, function (d) { return "0123456789"[d]; });
+    return bnToEnDigits(s);
   }
 
   function normalizeSubj(s, cls) {
@@ -80,7 +80,7 @@
     return String(raw || "")
       .replace(/\(WBBSE[^)]*\)/gi, "")
       .replace(/Complete\s*Solved\s*(?:Workbook|Study\s*Guide)/i, "সমাধান গাইড")
-      .replace(/^(?:পর্ব|Part)\s*[0-90-9]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
+      .replace(/^(?:পর্ব|Part)\s*[0-9\u09e6-\u09ef]+\s*(?:\([^)]*\))?\s*[:：\-]?\s*/i, "")
       .replace(/^\([^)]{2,40}\)\s*[:：\-]?\s*/, "")
       .trim() || String(raw || "Study Item");
   }
@@ -186,10 +186,15 @@
     }
 
     const chNum = Math.floor(Number(activeItem.chapter_num || 0));
-    elPos.textContent = "অধ্যায় " + toBnDigits(chNum) + " · " + toBnDigits(idx + 1) + "/" + toBnDigits(playlist.length);
+    elPos.textContent = "Ch " + chNum + " · " + (idx + 1) + "/" + playlist.length;
 
-    elDrawerMeta.textContent = (activeItem.board || "WBBSE") + " · ক্লাস " + toBnDigits(activeItem.class_level || "");
-    elDrawerTitle.textContent = normalizeSubj(activeItem.subject, activeItem.class_level);
+    if (isCourseMode) {
+      elDrawerMeta.textContent = "SPECIAL COURSE";
+      elDrawerTitle.textContent = String((activeItem.course_slug || courseSlug || "Course").replace(/-/g, " ")).toUpperCase();
+    } else {
+      elDrawerMeta.textContent = (activeItem.board || "WBBSE") + " · Class " + (activeItem.class_level || "");
+      elDrawerTitle.textContent = normalizeSubj(activeItem.subject, activeItem.class_level);
+    }
 
     const groups = [];
     playlist.forEach(function (it) {
@@ -205,14 +210,15 @@
     elDrawerList.innerHTML = groups.map(function (g) {
       return (
         '<div class="nr-d-group">' +
-          '<div class="nr-d-ch">অধ্যায় ' + toBnDigits(g.ch) + ' — ' + esc(g.name.replace(/^Lesson\s*\d+:\s*/i, "").trim()) + '</div>' +
+          '<div class="nr-d-ch">Ch ' + g.ch + ' — ' + esc(g.name.replace(/^Lesson\s*\d+:\s*/i, "").trim()) + '</div>' +
           g.items.map(function (it) {
             const isAct = String(it.id) === String(activeItem.id);
-            const isSlide = String(it.content_type || "").toLowerCase() !== "notes";
-            const ico = it.locked
+            const isSlide = String(it.content_type || "").toLowerCase() === "ppt";
+            const isLock = Boolean(it.locked || it.is_locked);
+            const ico = isLock
               ? "fa-solid fa-crown"
               : (isSlide ? "fa-solid fa-circle-play" : "fa-solid fa-book-open-reader");
-            const cls = "nr-d-item" + (isAct ? " is-active" : "") + (isSlide ? " is-slide" : "") + (it.locked ? " is-lock" : "");
+            const cls = "nr-d-item" + (isAct ? " is-active" : "") + (isSlide ? " is-slide" : "") + (isLock ? " is-lock" : "");
             return (
               '<a class="' + cls + '" href="' + esc(readerUrlFor(it)) + '">' +
                 '<i class="' + ico + '"></i>' +

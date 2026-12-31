@@ -1484,5 +1484,97 @@ body.lang-bn {
   .ttl-avatar-ring, .ttl-avatar-core, .ttl-avatar-spark { animation: none !important; }
 }
 
+/* ---------- Profile Details Summary & Edit Form ---------- */
+.ttl-profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ttl-profile-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(161, 184, 178, 0.24);
+  color: #d8ece4;
+}
+.ttl-profile-chip.is-mint {
+  background: rgba(8, 223, 156, 0.14);
+  border-color: rgba(8, 223, 156, 0.36);
+  color: #6df5c8;
+}
+.ttl-prof-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 40px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(8, 223, 156, 0.36);
+  background: rgba(8, 223, 156, 0.1);
+  color: #6df5c8;
+  font: 700 13px/1 'Hind Siliguri', 'Geist', sans-serif;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.ttl-prof-toggle:hover {
+  background: rgba(8, 223, 156, 0.2);
+  color: #ffffff;
+}
+.ttl-prof-form {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  margin: 0 0 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(161, 184, 178, 0.22);
+}
+.ttl-prof-form[hidden] { display: none !important; }
+.ttl-prof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ttl-prof-form .field { margin: 0; }
+.ttl-prof-form label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b8d8cb;
+  margin-bottom: 4px;
+}
+.ttl-prof-form input,
+.ttl-prof-form select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(161, 184, 178, 0.28);
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  font: 500 13px/1.35 'Hind Siliguri', 'Geist', sans-serif;
+  outline: none;
+}
+.ttl-prof-form select option { background: #061610; color: #ffffff; }
+.ttl-prof-form input:focus,
+.ttl-prof-form select:focus {
+  border-color: #08df9c;
+  background: rgba(255, 255, 255, 0.11);
+}
+.ttl-prof-note {
+  font-size: 11px;
+  color: #9ec0b3;
+  margin: 0;
+  line-height: 1.45;
+}
+@media (max-width: 480px) {
+  .ttl-prof-grid { grid-template-columns: 1fr; }
+}
+
 
 

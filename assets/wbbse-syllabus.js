@@ -1232,14 +1232,14 @@
   };
 
   function bnToEnDigits(s) {
-    return String(s == null ? "" : s).replace(/[0-9]/g, function (d) {
-      return String("0123456789".indexOf(d));
+    return String(s == null ? "" : s).replace(/[\u09e6-\u09ef]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x09e6);
     });
   }
 
   function toBnDigits(s) {
-    return String(s == null ? "" : s).replace(/[0-9]/g, function (d) {
-      return "0123456789"[d];
+    return String(s == null ? "" : s).replace(/[\u09e6-\u09ef]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x09e6);
     });
   }
 

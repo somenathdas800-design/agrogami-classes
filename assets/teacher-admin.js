@@ -54,8 +54,41 @@
     urlParamsApplied: false
   };
 
+  const TAB_GROUPS = {
+    overview: "home",
+    students: "students",
+    admissions: "students",
+    courses: "content",
+    tracker: "content",
+    vault: "content",
+    pdfs: "content",
+    videos: "content",
+    batches: "academy",
+    notices: "academy",
+    reviews: "more",
+    careers: "more"
+  };
+
+  const GROUP_DEFAULT = {
+    home: "overview",
+    students: "students",
+    content: "courses",
+    academy: "batches",
+    more: "reviews"
+  };
+
   function setActiveTab(name) {
+    const grp = TAB_GROUPS[name] || "home";
+    document.querySelectorAll("[data-ta-group]").forEach(function (g) {
+      g.classList.toggle("is-active", g.getAttribute("data-ta-group") === grp);
+    });
+    const subWrap = document.getElementById("ta-subtabs");
+    if (subWrap) {
+      subWrap.hidden = grp === "home";
+    }
     document.querySelectorAll("[data-ta-tab]").forEach(function (b) {
+      const bGrp = b.getAttribute("data-group");
+      if (bGrp) b.hidden = bGrp !== grp;
       b.classList.toggle("is-active", b.getAttribute("data-ta-tab") === name);
     });
     document.querySelectorAll("[data-ta-pane]").forEach(function (p) {
@@ -160,7 +193,7 @@
   async function loadAllData() {
     try {
       const results = await Promise.all([
-        sbRest("/rest/v1/profiles?select=id,full_name,email,phone,role,student_code,class_level,board,batch_mode,status,monthly_fee,online_access_until,online_fee_status&order=created_at.desc"),
+        sbRest("/rest/v1/profiles?select=id,full_name,email,phone,role,student_code,class_level,board,batch_mode,student_category,school_name,guardian_name,address,status,monthly_fee,online_access_until,online_fee_status&order=created_at.desc"),
         sbRest("/rest/v1/fee_payments?select=id,student_id,billing_month,amount,status,paid_at&order=billing_month.desc"),
         sbRest("/rest/v1/demo_bookings?select=id,tracking_code,student_name,guardian_name,class_level,board,phone,mode,status,created_at&order=created_at.desc"),
         sbRest("/rest/v1/chapter_contents?select=id,class_level,board,subject,chapter_num,chapter_name,title,description,is_free_demo,teacher_only,html_content,created_at&order=class_level.asc,chapter_num.asc,created_at.desc"),
@@ -329,13 +362,15 @@
       const fee = state.fees.find(function (f) { return f.student_id === s.id && f.billing_month === state.month; });
       const isPaid = fee && String(fee.status || "").toLowerCase() === "paid";
       const access = s.online_access_until ? String(s.online_access_until).slice(0, 10) : "—";
+      const modeLbl = s.batch_mode || s.student_category || "Offline";
       return '<tr>' +
-        '<td><strong>' + esc(s.full_name || "Unnamed") + '</strong><br><small>' + esc(s.student_code || s.role) + '</small></td>' +
-        '<td>' + esc(s.batch_mode || "offline") + ' · Class ' + esc(s.class_level || "—") + ' (' + esc(s.board || "—") + ')</td>' +
+        '<td><strong>' + esc(s.full_name || "Unnamed") + '</strong><br><small>' + esc(s.student_code || s.role) + (s.status && s.status !== "Active" ? ' · ' + esc(s.status) : '') + '</small></td>' +
+        '<td>' + esc(modeLbl) + ' · Class ' + esc(s.class_level || "—") + ' (' + esc(s.board || "—") + ')</td>' +
         '<td>' + esc(s.phone || "—") + '<br><small>' + esc(s.email || "") + '</small></td>' +
         '<td><span class="ta-pill ' + (isPaid ? 'ta-pill-ok' : 'ta-pill-warn') + '">' + (isPaid ? 'Paid' : 'Pending') + '</span></td>' +
         '<td>' + esc(access) + '</td>' +
         '<td><div class="ta-row-actions">' +
+          '<button type="button" class="ta-mini-btn" data-stu-edit="' + esc(s.id) + '"><i class="fa-solid fa-pen"></i> Edit</button>' +
           '<button type="button" class="ta-mini-btn ' + (isPaid ? '' : 'is-mint') + '" data-fee-toggle="' + esc(s.id) + '" data-fee-id="' + esc(fee ? fee.id : "") + '" data-paid="' + (isPaid ? "1" : "0") + '" data-amt="' + esc(s.monthly_fee || 1000) + '">' + (isPaid ? "Mark Pending" : "Mark Paid") + '</button>' +
           '<button type="button" class="ta-mini-btn" data-extend-online="' + esc(s.id) + '">+30d Online</button>' +
         '</div></td></tr>';
@@ -358,6 +393,7 @@
         '<td>' + badge + '</td>' +
         '<td><div class="ta-row-actions">' +
           '<button type="button" class="ta-mini-btn is-mint" data-vault-preview="' + esc(v.id) + '">Preview</button>' +
+          '<button type="button" class="ta-mini-btn" data-vault-edit="' + esc(v.id) + '"><i class="fa-solid fa-pen"></i> Edit</button>' +
           '<button type="button" class="ta-mini-btn" data-vault-free="' + esc(v.id) + '" data-val="' + (v.is_free_demo ? "1" : "0") + '">' + (v.is_free_demo ? "Lock" : "Make Free") + '</button>' +
           '<button type="button" class="ta-mini-btn is-danger" data-vault-del="' + esc(v.id) + '"><i class="fa-solid fa-trash"></i></button>' +
         '</div></td></tr>';
@@ -578,6 +614,12 @@
 
   // ==================== WIRE EVENTS ====================
   document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-ta-group]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const g = btn.getAttribute("data-ta-group");
+        setActiveTab(GROUP_DEFAULT[g] || "overview");
+      });
+    });
     document.querySelectorAll("[data-ta-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () { setActiveTab(btn.getAttribute("data-ta-tab")); });
     });
@@ -676,18 +718,56 @@
           return await loadAllData();
         }
 
-        // Extend online access +30 days
+        // Edit student profile details modal
+        const stuEdit = ev.target.closest("[data-stu-edit]");
+        if (stuEdit) {
+          const st = state.profiles.find(function (p) { return String(p.id) === stuEdit.dataset.stuEdit; });
+          const modal = document.getElementById("ta-student-modal");
+          if (st && modal) {
+            document.getElementById("ta-stu-id").value = st.id;
+            document.getElementById("ta-stu-name").value = st.full_name || "";
+            document.getElementById("ta-stu-phone").value = st.phone || "";
+            document.getElementById("ta-stu-class").value = String(st.class_level || 9);
+            document.getElementById("ta-stu-board").value = st.board || "WBBSE";
+            const modeVal = String(st.batch_mode || st.student_category || "Offline").toLowerCase() === "online" ? "Online" : "Offline";
+            document.getElementById("ta-stu-mode").value = modeVal;
+            document.getElementById("ta-stu-fee").value = String(st.monthly_fee != null ? st.monthly_fee : (modeVal === "Online" ? 49 : 1000));
+            document.getElementById("ta-stu-until").value = st.online_access_until ? String(st.online_access_until).slice(0, 10) : "";
+            document.getElementById("ta-stu-status").value = st.status || "Active";
+            document.getElementById("ta-stu-school").value = st.school_name || "";
+            document.getElementById("ta-stu-guardian").value = st.guardian_name || "";
+            document.getElementById("ta-stu-address").value = st.address || "";
+            const msgEl = document.getElementById("ta-stu-msg");
+            if (msgEl) msgEl.hidden = true;
+            modal.hidden = false;
+            document.body.style.overflow = "hidden";
+          }
+          return;
+        }
+
+        // Extend online access +30 days (stacks onto remaining paid days!)
         const ext = ev.target.closest("[data-extend-online]");
         if (ext) {
-          const d = new Date();
+          const sid = ext.dataset.extendOnline;
+          const st = state.profiles.find(function (p) { return String(p.id) === sid; });
+          const existingMs = st && st.online_access_until ? Date.parse(st.online_access_until) : 0;
+          const baseMs = Math.max(Date.now(), Number.isFinite(existingMs) ? existingMs : 0);
+          const d = new Date(baseMs);
           d.setDate(d.getDate() + 30);
-          await sbRest("/rest/v1/profiles?id=eq." + encodeURIComponent(ext.dataset.extendOnline), {
+          await sbRest("/rest/v1/profiles?id=eq." + encodeURIComponent(sid), {
             method: "PATCH",
             headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
             body: JSON.stringify({ online_access_until: d.toISOString(), online_fee_status: "Paid" })
           });
-          showToast("Online access extended +30 days!");
+          showToast("Online access extended +30 days (until " + d.toISOString().slice(0, 10) + ")!");
           return await loadAllData();
+        }
+
+        // Edit HTML vault item using unified inline modal
+        const vEdit = ev.target.closest("[data-vault-edit]");
+        if (vEdit && window.TTL_ADMIN_INLINE) {
+          window.TTL_ADMIN_INLINE.open({ id: vEdit.dataset.vaultEdit, onSaved: loadAllData });
+          return;
         }
 
         // Preview HTML vault item
@@ -946,6 +1026,65 @@
         await loadAllData();
       } catch (err) { showToast("Failed: " + err.message, true); }
     });
+
+    // Student Profile Edit modal wiring
+    const stuModal = document.getElementById("ta-student-modal");
+    const stuForm = document.getElementById("ta-stu-form");
+    function closeStuModal() {
+      if (!stuModal) return;
+      stuModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+    if (document.getElementById("ta-stu-close")) document.getElementById("ta-stu-close").addEventListener("click", closeStuModal);
+    if (document.getElementById("ta-stu-cancel")) document.getElementById("ta-stu-cancel").addEventListener("click", closeStuModal);
+    if (stuModal) stuModal.addEventListener("click", function (ev) { if (ev.target === stuModal) closeStuModal(); });
+    if (stuForm) {
+      stuForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        const sid = document.getElementById("ta-stu-id").value;
+        const msgEl = document.getElementById("ta-stu-msg");
+        const saveBtn = document.getElementById("ta-stu-save");
+        const modeVal = document.getElementById("ta-stu-mode").value === "Online" ? "Online" : "Offline";
+        const untilVal = document.getElementById("ta-stu-until").value;
+        const rawPhone = String(document.getElementById("ta-stu-phone").value || "").replace(/\D/g, "");
+        const cleanPhone = rawPhone.length === 12 && rawPhone.startsWith("91") ? rawPhone.slice(2) : (rawPhone.length === 11 && rawPhone.startsWith("0") ? rawPhone.slice(1) : rawPhone);
+        if (cleanPhone && cleanPhone.length !== 10) {
+          msgEl.hidden = false; msgEl.className = "ttl-adm-msg err"; msgEl.textContent = "Phone must be 10 digits.";
+          return;
+        }
+        saveBtn.disabled = true;
+        msgEl.hidden = true;
+        try {
+          await sbRest("/rest/v1/profiles?id=eq." + encodeURIComponent(sid), {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+            body: JSON.stringify({
+              full_name: document.getElementById("ta-stu-name").value.trim(),
+              phone: cleanPhone || null,
+              class_level: Number(document.getElementById("ta-stu-class").value) || 9,
+              board: document.getElementById("ta-stu-board").value,
+              batch_mode: modeVal,
+              student_category: modeVal.toLowerCase(),
+              monthly_fee: Number(document.getElementById("ta-stu-fee").value) || 0,
+              online_access_until: untilVal ? (untilVal + "T23:59:59Z") : null,
+              status: document.getElementById("ta-stu-status").value || "Active",
+              school_name: document.getElementById("ta-stu-school").value.trim() || null,
+              guardian_name: document.getElementById("ta-stu-guardian").value.trim() || null,
+              address: document.getElementById("ta-stu-address").value.trim() || null
+            })
+          });
+          showToast("Student profile updated!");
+          closeStuModal();
+          await loadAllData();
+        } catch (err) {
+          msgEl.hidden = false;
+          msgEl.className = "ttl-adm-msg err";
+          msgEl.textContent = (err && err.message) || "Failed to save student.";
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+    }
 
     document.getElementById("ta-refresh-btn").addEventListener("click", loadAllData);
     document.getElementById("ta-preview-close").addEventListener("click", function () {

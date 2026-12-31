@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="../assets/notes-library.css?v=20261229r29">
   <link rel="stylesheet" href="../assets/secure-pdf-viewer.css?v=20261229r25">
   <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231fb1">
+  <link rel="stylesheet" href="../assets/courses.css?v=20261231crs1">
   <!-- ttl-seo-start -->
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://portal.timetalelearning.workers.dev/notes/">
@@ -79,6 +80,7 @@
           </div>
           <a class="btn btn-primary btn-sm" href="../algebra-foundation/" style="white-space:nowrap;"><i class="fa-solid fa-square-root-variable"></i> Open Course →</a>
         </div>
+        <div id="notes-dynamic-courses" style="margin-bottom:16px;"></div>
 
         <!-- SEO Internal Links: Class 1–10 Syllabus Hub -->
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;font-size:12px;">
@@ -181,8 +183,10 @@
   <script src="../assets/wbbse-syllabus.js?v=20261229r29"></script>
   <script src="../assets/secure-pdf-viewer.js?v=20261229r25"></script>
   <script src="../assets/lesson-feedback.js?v=20261231fb1"></script>
-  <script src="../assets/admin-inline.js?v=20261231fb1"></script>
+  <script src="../assets/admin-inline.js?v=20261231crs1"></script>
+  <script src="../assets/courses.js?v=20261231crs1"></script>
   <script src="../assets/notes-library.js?v=20261231fb1"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_COURSES)window.TTL_COURSES.mountDynamicCoursesStrip(document.getElementById("notes-dynamic-courses"));});</script>
   <script>
     (function () {
       const elStatus = document.getElementById("account-status");

@@ -137,7 +137,7 @@ body {
   border: 0;
   background: #ffffff;
 }
-.nr-frame[hidden], .nr-state[hidden], .nr-drawer[hidden], .nr-drawer-backdrop[hidden], .nr-modal-bg[hidden] {
+.nr-frame[hidden], .nr-state[hidden], .nr-drawer[hidden], .nr-drawer-backdrop[hidden], .nr-modal-bg[hidden], .nr-icon-btn[hidden], .nr-btn[hidden] {
   display: none !important;
 }
 

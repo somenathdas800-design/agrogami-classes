@@ -111,6 +111,7 @@
   <link rel="stylesheet" href="../assets/cinema-stage.css?v=20261230auth1">
   <link rel="stylesheet" href="../assets/premium-home.css?v=20261230ennum1">
   <link rel="stylesheet" href="../assets/algebra-course.css?v=20261230ennum1">
+  <link rel="stylesheet" href="../assets/lesson-feedback.css?v=20261231fb1">
 </head>
 <body data-base="../" data-page="algebra">
   <div id="site-header-mount"></div>
@@ -298,6 +299,15 @@
         </div>
       </div>
     </section>
+
+    <!-- 6. Student Reviews, 5-Star Ratings & Comments -->
+    <section class="alg-section" style="padding-top:0;" data-nav-tone="light" id="student-reviews">
+      <div class="alg-wrap">
+        <span class="alg-kicker"><i class="fa-solid fa-star" style="color:#d97706;"></i> <span>Student Feedback</span></span>
+        <h2 class="alg-h2" style="margin-bottom:14px;">Like, Rate &amp; Share Your Review</h2>
+        <div id="alg-feedback-mount"></div>
+      </div>
+    </section>
   </main>
 
   <div id="site-footer-mount"></div>
@@ -307,5 +317,7 @@
   <script src="../assets/app.js?v=20261230auth1"></script>
   <script src="../assets/editorial.js?v=20261230ennum1"></script>
   <script src="../assets/algebra-course.js?v=20261230ennum1"></script>
+  <script src="../assets/lesson-feedback.js?v=20261231fb1"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){if(window.TTL_FEEDBACK)window.TTL_FEEDBACK.mount(document.getElementById("alg-feedback-mount"),"algebra:foundation-course",{dark:false});});</script>
 </body>
 </html>
